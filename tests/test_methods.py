@@ -92,6 +92,4 @@ def test_same_input_gives_same_carrier(name: str, tmp_path: Path) -> None:
 
 
 def test_every_method_exists() -> None:
-    missing = sorted(set(METHODS) - set(READY))
-    if missing:
-        pytest.xfail(f"not built yet: {', '.join(missing)}")
+    assert set(READY) == set(METHODS)
