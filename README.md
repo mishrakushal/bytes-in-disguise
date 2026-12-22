@@ -56,8 +56,17 @@ The first command stops if a file in `bench/` or `src/` has uncommitted changes.
 To rebuild the dashboard:
 
 ```bash
-uv run python dashboard/examples.py
-uv run python dashboard/build.py
+uv run python -m dashboard.examples
+uv run python -m dashboard.trace
+uv run python -m dashboard.build
+```
+
+The first command makes the example files. The second one finds the symbols that hold each letter of "Jingle". The third one writes `dashboard/index.html`.
+
+The text of the dashboard also holds the full lyrics, in invisible characters after its words. To read them, copy the whole page, paste it into `page.txt`, and run this command:
+
+```bash
+uv run cds decode zero_width page.txt song.txt
 ```
 
 To run the checks:
@@ -65,7 +74,8 @@ To run the checks:
 ```bash
 uv run pytest -n auto
 uv run ruff check
-uv run mypy src bench dashboard/build.py dashboard/examples.py
+uv run ruff format --check
+uv run mypy src bench dashboard
 ```
 
 ## Limits
@@ -111,3 +121,5 @@ Some methods have limits of their own:
 The sample text is "Jingle Bells" by James Lord Pierpont, published in 1857 and in the public domain. The copy comes from [Wikisource](https://en.wikisource.org/wiki/Jingle_Bells).
 
 The dashboard typeface is Schibsted Grotesk, under the SIL Open Font License. The license is in [`dashboard/font-OFL.txt`](dashboard/font-OFL.txt).
+
+The dashboard icons are from [Lucide](https://lucide.dev), under the ISC License. The license is in [`dashboard/icons/LICENSE`](dashboard/icons/LICENSE).

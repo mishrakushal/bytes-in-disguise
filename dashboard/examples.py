@@ -11,6 +11,7 @@ import colorsys
 import html
 import io
 import json
+import math
 import re
 import stat
 import subprocess
@@ -26,7 +27,17 @@ import mido
 import numpy as np
 from PIL import Image, ImageDraw
 
-from cds.methods import _words, bird_song, bookshelf, christmas_lights, landscape, recipes
+from cds.methods import (
+    _words,
+    bird_song,
+    bookshelf,
+    christmas_lights,
+    color_blinks,
+    landscape,
+    maze,
+    pixel_video,
+    recipes,
+)
 from cds.methods import source_code as code_file
 from cds.registry import METHODS
 
@@ -50,11 +61,14 @@ def pre(body: str, wrap: bool = False) -> str:
     return f'<pre class="{kind}" tabindex="0">{body}</pre>'
 
 
-def picture(png: bytes, size: tuple[int, int], alt: str, overlay: str = "") -> str:
+def picture(
+    png: bytes, size: tuple[int, int], alt: str, overlay: str = "", crisp: bool = False
+) -> str:
     """A picture with an optional layer of the same size on top."""
     w, h = size
+    kind = 'class="crisp" ' if crisp else ""
     return (
-        f'<div class="stage" style="aspect-ratio:{w}/{h}"><img src="{uri(png, "image/png")}" '
+        f'<div class="stage" style="aspect-ratio:{w}/{h}"><img {kind}src="{uri(png, "image/png")}" '
         f'width="{w}" height="{h}" alt="{esc(alt)}">{overlay}</div>'
     )
 
@@ -65,8 +79,8 @@ def png_bytes(image: Image.Image) -> bytes:
     return data.getvalue()
 
 
-def drawing(image: Image.Image, alt: str) -> str:
-    return picture(png_bytes(image), image.size, alt)
+def drawing(image: Image.Image, alt: str, crisp: bool = False) -> str:
+    return picture(png_bytes(image), image.size, alt, crisp=crisp)
 
 
 def svg(width: float, height: float, body: str, kind: str = "ov") -> str:
@@ -169,7 +183,11 @@ def _first(folder: Path) -> Path:
 
 def _image(folder: Path) -> str:
     path = _first(folder)
-    return picture(path.read_bytes(), Image.open(path).size, "The first picture of the carrier")
+    size = Image.open(path).size
+    # The expanded view is up to 2800 device pixels; a smaller grid must be enlarged sharply.
+    return picture(
+        path.read_bytes(), size, "The first picture of the carrier", crisp=size[0] < 2800
+    )
 
 
 def painting(folder: Path) -> str:
@@ -197,12 +215,13 @@ def painting(folder: Path) -> str:
         .repeat(half, axis=1)
     )
     over = Image.fromarray(layer, "RGBA").quantize(4)
-    image = f'<img class="ov" src="{uri(png_bytes(over), "image/png")}" alt="">'
+    image = f'<img class="ov crisp" src="{uri(png_bytes(over), "image/png")}" alt="">'
     return picture(
         path.read_bytes(),
         (wide, high),
         "A flat painting of mountains around a lake, inside a pale mat",
         image,
+        crisp=True,
     )
 
 
@@ -345,26 +364,55 @@ def cubes(path: Path) -> str:
     paint = {"U": "#f8f8f2", "R": "#c23a3a", "F": "#3f9a4b"}
     paint |= {"D": "#e6c93f", "L": "#d97a2b", "B": "#3a64b8"}
     places = {"U": (3, 0), "L": (0, 3), "F": (3, 3), "R": (6, 3), "B": (9, 3), "D": (3, 6)}
-    image = Image.new("RGB", (680, 540), "#272822")
+    image = Image.new("RGB", (1360, 1080), "#272822")
     draw = ImageDraw.Draw(image)
     for n, line in enumerate(path.read_text().splitlines()[:4]):
         for f, face in enumerate("URFDLB"):
             for i, sticker in enumerate(line[9 * f : 9 * f + 9]):
-                x = 16 + n % 2 * 335 + (places[face][0] + i % 3) * 26 + places[face][0] // 3 * 3
-                y = 16 + n // 2 * 262 + (places[face][1] + i // 3) * 26 + places[face][1] // 3 * 3
-                draw.rounded_rectangle((x, y, x + 23, y + 23), 4, paint[sticker])
+                x = 32 + n % 2 * 670 + (places[face][0] + i % 3) * 52 + places[face][0] // 3 * 6
+                y = 32 + n // 2 * 524 + (places[face][1] + i // 3) * 52 + places[face][1] // 3 * 6
+                draw.rounded_rectangle((x, y, x + 47, y + 47), 8, paint[sticker])
     return drawing(image, "Four scrambled cubes, unfolded")
 
 
-def vector(path: Path) -> str:
+def vector(path: Path, overlay: str = "") -> str:
     """An SVG carrier is a picture already."""
     box = ET.fromstring(path.read_text()).get("viewBox", "").split()
     text = path.read_text().replace("\n", "")
     return (
         f'<div class="stage" style="aspect-ratio:{box[2]}/{box[3]}">'
         f'<img src="{uri(text.encode(), "image/svg+xml")}" alt="The carrier, drawn as a picture">'
-        "</div>"
+        f"{overlay}</div>"
     )
+
+
+def solution(svg_text: str) -> list[tuple[int, int]]:
+    """The (column, row) cells of a maze file, from the entrance to the exit."""
+    # One string per row below the top one; "1" is a north wall, so that cell opens west.
+    rows = [f"{maze._value(m[1]):0{maze.WIDTH - 1}b}" for m in maze.ROW.finditer(svg_text)]
+    x, y = maze.WIDTH - 1, len(rows)
+    cells = [(x, y)]
+    while x or y:
+        if x and (not y or rows[y - 1][x - 1] == "1"):
+            x -= 1
+        else:
+            y -= 1
+        cells.append((x, y))
+    return cells[::-1]
+
+
+def labyrinth(path: Path) -> str:
+    text = path.read_text()
+    box = ET.fromstring(text).get("viewBox", "")
+    cells = solution(text)
+    # From half a cell outside the entrance to half a cell outside the exit.
+    points = [(-1, 0), *cells, (cells[-1][0] + 1, cells[-1][1])]
+    line = "L".join(f"{x + 0.5:g} {y + 0.5:g}" for x, y in points)
+    layer = (
+        f'<svg class="solution" viewBox="{box}" aria-hidden="true">'
+        f'<path pathLength="1" d="M{line}"/></svg>'
+    )
+    return vector(path, layer)
 
 
 def sky(path: Path) -> str:
@@ -391,18 +439,18 @@ BEADS = {
 
 def strings(path: Path) -> str:
     lines = [t for t in path.read_text().splitlines() if re.fullmatch(r"[A-Za-z]{20,}", t)][:10]
-    image = Image.new("RGB", (45 * 26 + 40, len(lines) * 38 + 24), "#f5efe0")
+    image = Image.new("RGB", (45 * 52 + 80, len(lines) * 76 + 48), "#f5efe0")
     draw = ImageDraw.Draw(image)
     for r, line in enumerate(lines):
-        y = 31 + r * 38
-        draw.line((0, y, image.width, y), "#8d8874", 2)
+        y = 62 + r * 76
+        draw.line((0, y, image.width, y), "#8d8874", 4)
         for c, bead in enumerate(line):
-            x = 33 + c * 26
-            draw.ellipse((x - 12, y - 12, x + 12, y + 12), BEADS[bead.lower()], "#2b2a24", 1)
+            x = 66 + c * 52
+            draw.ellipse((x - 24, y - 24, x + 24, y + 24), BEADS[bead.lower()], "#2b2a24", 2)
             if bead.islower():  # frosted: a pale veil instead of a glint
-                draw.ellipse((x - 7, y - 7, x + 7, y + 7), None, "#f5efe0", 3)
+                draw.ellipse((x - 14, y - 14, x + 14, y + 14), None, "#f5efe0", 6)
             else:
-                draw.ellipse((x - 6, y - 7, x - 1, y - 3), "#ffffff")
+                draw.ellipse((x - 12, y - 14, x - 2, y - 6), "#ffffff")
     return drawing(image, "Ten strings of coloured glass beads")
 
 
@@ -413,9 +461,8 @@ def cloth(path: Path) -> str:
     cells = np.where(bits[..., None], warp, weft).repeat(5, axis=0).repeat(5, axis=1)
     cells[::5] = (cells[::5] * 0.86).astype(np.uint8)
     cells[:, ::5] = (cells[:, ::5] * 0.86).astype(np.uint8)
-    return drawing(
-        Image.fromarray(cells), "Woven cloth with a random pattern of dark and pale ends"
-    )
+    alt = "Woven cloth with a random pattern of dark and pale ends"
+    return drawing(Image.fromarray(cells), alt, crisp=True)
 
 
 def cords(path: Path) -> str:
@@ -426,35 +473,35 @@ def cords(path: Path) -> str:
         "U": "#a8532a",
     }  # fmt: skip
     lines = [t for t in path.read_text().splitlines() if re.match(r"[A-Z][SZ] \w{66}$", t)][:24]
-    image = Image.new("RGB", (1240, 1000), "#f5efe0")
+    image = Image.new("RGB", (2480, 2000), "#f5efe0")
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((20, 18, 1220, 32), 7, "#6f4a2d")
+    draw.rounded_rectangle((40, 36, 2440, 64), 14, "#6f4a2d")
     for c, line in enumerate(lines):
-        x, y, tint, knots = 46 + c * 50, 34.0, paint[line[0]], []
+        x, y, tint, knots = 92 + c * 100, 68.0, paint[line[0]], []
         for i in range(3, 69, 2):
-            y += 2.2 * ("abcdefghi".index(line[i].lower()) + 1)
+            y += 4.4 * ("abcdefghi".index(line[i].lower()) + 1)
             turns = {"S": 1, "E": 2}.get(line[i + 1]) or int(line[i + 1])
-            knots.append((x - 6, y, x + 6, y + 4 + 1.6 * turns))
+            knots.append((x - 12, y, x + 12, y + 8 + 3.2 * turns))
             y = knots[-1][3]
-        draw.line((x, 32, x, y + 14), tint, 3)
+        draw.line((x, 64, x, y + 28), tint, 6)
         for knot in knots:
-            draw.rounded_rectangle(knot, 2, tint, "#2b2a24")
-        assert y + 14 < image.height
+            draw.rounded_rectangle(knot, 4, tint, "#2b2a24", 2)
+        assert y + 28 < image.height
     return drawing(image, "Coloured cords with many knots, hanging from a bar")
 
 
 def creases(path: Path) -> str:
     sheets = [t for t in path.read_text().splitlines() if t.count("/") == 15][:3]
-    cell, side = 24, 24 * 16
-    image = Image.new("RGB", (3 * (side + 24) + 24, side + 48), "#f5efe0")
+    cell, side = 48, 48 * 16
+    image = Image.new("RGB", (3 * (side + 48) + 48, side + 96), "#f5efe0")
     draw = ImageDraw.Draw(image)
     for n, sheet in enumerate(sheets):
-        left = 24 + n * (side + 24)
-        draw.rectangle((left, 24, left + side, 24 + side), "#fffdf6", "#2b2a24", 2)
+        left = 48 + n * (side + 48)
+        draw.rectangle((left, 48, left + side, 48 + side), "#fffdf6", "#2b2a24", 4)
         for r, group in enumerate(sheet.split("/")):
             bits = f"{int(group, 16):032b}"
             for c in range(16):
-                x, y = left + (c + 1) * cell, 24 + (r + 1) * cell
+                x, y = left + (c + 1) * cell, 48 + (r + 1) * cell
                 if c < 15:
                     _crease(draw, (x, y - cell, x, y), bits[2 * c] == "1")
                 if r < 15:
@@ -465,12 +512,12 @@ def creases(path: Path) -> str:
 def _crease(draw: ImageDraw.ImageDraw, line: tuple[int, int, int, int], up: bool) -> None:
     x0, y0, x1, y1 = line
     if up:
-        draw.line(line, "#b8124a", 2)
+        draw.line(line, "#b8124a", 4)
         return
     for i in range(3):
         a, b = (i + 0.2) / 3, (i + 0.8) / 3
         dash = (x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)
-        draw.line(dash, "#0b6e85", 2)
+        draw.line(dash, "#0b6e85", 4)
 
 
 def piano_roll(path: Path) -> str:
@@ -483,16 +530,16 @@ def piano_roll(path: Path) -> str:
             start, force = open_notes.pop(message.note)
             notes.append((start, ticks, message.note, force))
     bars = 8
-    image = Image.new("RGB", (1300, 420), "#272822")
+    image = Image.new("RGB", (2600, 840), "#272822")
     draw = ImageDraw.Draw(image)
     low, high = min(n[2] for n in notes), max(n[2] for n in notes)
-    unit = 400 / (high - low + 1)
+    unit = 800 / (high - low + 1)
     for start, end, note, force in notes:
         if start < bars * 1920:
-            x0, x1 = (10 + t / (bars * 1920) * 1280 for t in (start, end))
-            y = 410 - (note - low + 1) * unit
+            x0, x1 = (20 + t / (bars * 1920) * 2560 for t in (start, end))
+            y = 820 - (note - low + 1) * unit
             shade = 90 + force
-            draw.rectangle((x0, y + 1, x1 - 1, y + unit - 1), (shade, shade, shade - 12))
+            draw.rectangle((x0, y + 2, x1 - 2, y + unit - 2), (shade, shade, shade - 12))
     return drawing(image, "Piano roll of the first eight bars, four voices, louder notes brighter")
 
 
@@ -503,19 +550,21 @@ def terrain(path: Path) -> str:
     x = (points[:, 0] - points[:, 2]) * 0.87
     y = (points[:, 0] + points[:, 2]) * 0.42 - points[:, 1] * 0.55
     x, y = x - x.min(), y - y.min()
-    scale = 1160 / x.max()
-    image = Image.new("RGB", (1200, int(y.max() * scale) + 40), "#272822")
+    scale = 2320 / x.max()
+    image = Image.new("RGB", (2400, int(y.max() * scale) + 80), "#272822")
     draw = ImageDraw.Draw(image)
     depth = points[:, 0] + points[:, 2]
     for face in sorted(faces, key=lambda f: float(depth[f].sum())):
-        corner = [(20 + float(x[i]) * scale, 20 + float(y[i]) * scale) for i in face]
+        corner = [(40 + float(x[i]) * scale, 40 + float(y[i]) * scale) for i in face]
         a, b = points[face[1]] - points[face[0]], points[face[-1]] - points[face[0]]
         normal = np.cross(a, b)
         light = abs(float(normal[1] * 0.7 + normal[0] * 0.5)) / (
             float(np.linalg.norm(normal)) + 1e-9
         )
         tone = tuple(int(255 * v) for v in colorsys.hsv_to_rgb(0.47, 0.35, 0.25 + 0.6 * light))
-        draw.polygon(corner, tone, "#1a1b17")
+        draw.polygon(corner, tone)
+        # An outline wider than 1 goes inwards, so two faces would double it.
+        draw.line([*corner, corner[0]], "#1a1b17", 2)
     return drawing(image, "The mesh, drawn as a landscape of flat faces")
 
 
@@ -558,7 +607,7 @@ MAKERS: dict[str, Callable[[Path], str]] = {
     "chess_games": chess_book,
     "card_decks": cards,
     "rubiks_cube": cubes,
-    "maze": vector,
+    "maze": labyrinth,
     "sudoku": _lines(35, r"\b[1-9]{9}\b"),
     "knitting": _lines(9, r"(?<=[:,] )(?:P\d|K\d\b|YO|K2tog|SSK|C\d[FB])(?=[,.\n]|$)"),
     "beads": strings,
@@ -577,18 +626,35 @@ MAKERS: dict[str, Callable[[Path], str]] = {
 }
 
 
+def sample(name: str) -> bytes:
+    """The data of one example."""
+    method = {"pixel_video": pixel_video, "color_blinks": color_blinks}.get(name)
+    if not method:
+        return SAMPLE
+    # One copy fits in one data frame, a clip too short to see. 30 data frames are 2 seconds.
+    size = 30 * (method.FRAME_BYTES - pixel_video.META_BYTES)
+    copies: int = math.ceil(size / (1 + method.PARITY) / len(SAMPLE))
+    return SAMPLE * copies
+
+
 def main() -> None:
     examples = {}
     with tempfile.TemporaryDirectory() as folder:
         for name, method in METHODS.items():
             path = Path(folder) / (name + method.ext)
-            method.encode(SAMPLE, path)
-            if method.decode(path) != SAMPLE:
+            data = sample(name)
+            method.encode(data, path)
+            if method.decode(path) != data:
                 raise SystemExit(f"{name}: the sample did not come back")
             files = [path] if path.is_file() else sorted(path.iterdir())
             size = sum(f.stat().st_size for f in files)
             page = MAKERS[name](path)
-            examples[name] = {"html": page, "bytes": size, "files": len(files)}
+            examples[name] = {
+                "html": page,
+                "bytes": size,
+                "files": len(files),
+                "text_bytes": len(data),
+            }
             print(name, size, len(page), flush=True)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(examples, ensure_ascii=False))

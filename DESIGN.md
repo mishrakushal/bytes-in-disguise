@@ -40,7 +40,17 @@ The page does not depend on them for identity:
 
 ## Themes
 
-The page follows the system setting. A button overrides it, and the page remembers the choice.
+The page follows the system setting. A switch with the name "Dark theme" overrides it, and the page remembers the choice. The knob slides and its sun turns into a moon.
+
+## Icons
+
+Buttons use Lucide icons, drawn inline from `dashboard/icons/`. An icon always has a text label or an accessible name. The build stops if the page names an icon that is not in the folder.
+
+The seven marker shapes of the media are not Lucide icons, because the charts draw them too. Text symbols and emoji are never used as icons.
+
+## Motion
+
+The large view grows out of the example that you open. The other movements are short: the theme switch, and the words that light up when the page reads itself. If the system asks for reduced motion, none of them move.
 
 ## Type and layout
 
