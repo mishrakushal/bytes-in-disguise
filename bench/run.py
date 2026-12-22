@@ -81,6 +81,11 @@ def main() -> int:
         r["method"] for r in raw["eligibility"] if r["status"] != "pass"
     }
     raw["speed"] = []
+    RAW.parent.mkdir(exist_ok=True)
+    RAW.write_text(json.dumps(raw, indent=1) + "\n")  # keep this part if a later step crashes
+    if faults := [r for r in raw["survival"] if r["status"] == "harness_error"]:
+        print(f"The benchmark itself failed, so there is no result:\n{faults}", file=sys.stderr)
+        return 1
     for name in METHODS:
         if name not in ok:
             continue
@@ -88,7 +93,6 @@ def main() -> int:
             for trial in range(spec.SPEED_TRIALS):
                 raw["speed"].append(measure.speed(name, size, seed) | {"trial": trial})
         print(f"speed: {name}", flush=True)
-    RAW.parent.mkdir(exist_ok=True)
     RAW.write_text(json.dumps(raw, indent=1) + "\n")
     print(f"wrote {RAW}")
     return 0

@@ -83,15 +83,21 @@ def protect(data: bytes, parity: float = 0.25) -> bytes:
     return head.tobytes() + _rs_encode(rows, p).T.tobytes()
 
 
-def stream_length(coded: bytes, parity: float = 0.25) -> int:
-    """Total length that protect() produced, read from the first STREAM_HEADER bytes."""
+def _frame_size(coded: bytes, erased: Sequence[int]) -> int:
     if len(coded) < STREAM_HEADER:
         raise DecodeError("no data found")
+    lost = np.zeros((1, STREAM_HEADER), bool)
+    lost[0, [i for i in erased if 0 <= i < STREAM_HEADER]] = True
     head = np.frombuffer(coded[:STREAM_HEADER], np.uint8)[None]
-    size = int.from_bytes(_rs_correct(head, 20, np.zeros((1, 24), bool)).tobytes(), "big")
+    size = int.from_bytes(_rs_correct(head, STREAM_HEADER - 4, lost).tobytes(), "big")
     if size > 1 << 28:
         raise DecodeError("length header is damaged")
-    m, k, p = _shape(size, parity)
+    return size
+
+
+def stream_length(coded: bytes, parity: float = 0.25, erased: Sequence[int] = ()) -> int:
+    """Total length that protect() produced, read from the first STREAM_HEADER bytes."""
+    m, k, p = _shape(_frame_size(coded, erased), parity)
     return STREAM_HEADER + m * (k + p)
 
 
@@ -101,13 +107,8 @@ def recover(coded: bytes, parity: float = 0.25, erased: Sequence[int] = ()) -> b
     erased lists byte positions known to be unreliable. An erasure costs half as much
     parity as an unknown error, so pass the positions whenever the carrier shows them.
     """
-    total = stream_length(coded, parity)
-    size = int.from_bytes(
-        _rs_correct(
-            np.frombuffer(coded[:24], np.uint8)[None], 20, np.zeros((1, 24), bool)
-        ).tobytes(),
-        "big",
-    )
+    size = _frame_size(coded, erased)
+    total = stream_length(coded, parity, erased)
     if total > 2 * len(coded) + 1024:
         raise DecodeError("too much of the carrier is missing")
     m, k, p = _shape(size, parity)

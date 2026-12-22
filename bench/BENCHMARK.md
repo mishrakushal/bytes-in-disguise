@@ -32,7 +32,8 @@ payloads exactly. Only the random payloads are scored, because random data canno
 
 Each test starts from an undamaged carrier with random data. The decoder gets only the damaged
 carrier. A decode that takes more than 300 seconds is a failure. A decoder that returns wrong
-data, instead of an error, is recorded as `wrong` and also counts as a failure.
+data, instead of an error, is recorded as `wrong` and also counts as a failure. If an encoder
+fails, the method is not eligible. If the damage code itself fails, there is no official result.
 
 If a test changes nothing in a carrier (for example, lowercase on a file without letters), it is
 a normal test and it still counts. A test that cannot be applied makes survival not comparable,
@@ -51,7 +52,7 @@ method in its medium.
 Details:
 
 - Sound: after MP3 or AAC, the test converts the file back to WAV with the original format. A
-  sound carrier must not use 22.05 kHz itself.
+  sound carrier must use at least 32 kHz, so that the 22.05 kHz test really removes something.
 - Video: a video carrier must run at 30 frames per second, so that the 24 fps test is real.
 - Image: the test damages every image in the folder.
 - "Copy as plain text" keeps the visible text of an HTML page. For all files it also removes

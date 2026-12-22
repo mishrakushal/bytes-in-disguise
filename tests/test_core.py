@@ -33,6 +33,10 @@ def test_stream_corrects_errors_and_erasures(size: int) -> None:
         coded[i] ^= 0x55
     assert ecc.recover(bytes(coded) + b"xx") == data
     assert ecc.recover(bytes(coded), erased=bad) == data
+    header = range(3, 20)  # 17 lost header bytes: too many for errors, fine as erasures
+    for i in header:
+        coded[i] = 0
+    assert ecc.recover(bytes(coded), erased=[*bad, *header]) == data
 
 
 @pytest.mark.parametrize("bits", [48, 65, 225, 600])

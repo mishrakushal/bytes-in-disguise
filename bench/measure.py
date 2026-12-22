@@ -38,28 +38,32 @@ def eligibility(name: str, kind: str, size: int, seed: str) -> dict[str, Any]:
     data = spec.payload(kind, size, seed)
     with tempfile.TemporaryDirectory() as tmp:
         carrier = Path(tmp) / f"carrier{METHODS[name].ext}"
-        METHODS[name].encode(data, carrier)
+        row = {"method": name, "kind": kind, "size": size}
+        try:
+            METHODS[name].encode(data, carrier)
+        except Exception as exc:  # the method is not eligible, the run goes on
+            return row | {"status": "error", "carrier_bytes": 0, "error": type(exc).__name__}
         status = _decode_status(name, carrier, data)
-        return {
-            "method": name,
-            "kind": kind,
-            "size": size,
-            "status": status,
-            "carrier_bytes": damage.carrier_size(carrier),
-        }
+        return row | {"status": status, "carrier_bytes": damage.carrier_size(carrier)}
 
 
 def survival(name: str, test: str, size: int, seed: str) -> dict[str, Any]:
     """Encode random data, damage the carrier, decode it."""
-    row = {"method": name, "test": test, "size": size}
+    row: dict[str, Any] = {"method": name, "test": test, "size": size}
     if (name, test) in spec.INAPPLICABLE:
         return row | {"status": "inapplicable"}
     data = spec.payload("random", size, seed)
     ext = METHODS[name].ext
     with tempfile.TemporaryDirectory() as tmp:
         carrier, damaged = Path(tmp) / f"carrier{ext}", Path(tmp) / f"damaged{ext}"
-        METHODS[name].encode(data, carrier)
-        damage.apply(METHODS[name], test, carrier, damaged, f"{seed}/{size}")
+        try:
+            METHODS[name].encode(data, carrier)
+        except Exception as exc:
+            return row | {"status": "error", "error": type(exc).__name__}
+        try:
+            damage.apply(METHODS[name], test, carrier, damaged, f"{seed}/{size}")
+        except Exception as exc:  # a fault in the benchmark, never a result of the method
+            return row | {"status": "harness_error", "error": f"{type(exc).__name__}: {exc}"}
         return row | {"status": _decode_status(name, damaged, data)}
 
 

@@ -16,7 +16,7 @@ def main() -> int:
     parser.add_argument("methods", nargs="+", choices=METHODS)
     parser.add_argument("--seeds", type=int, default=1)
     parser.add_argument("--sizes", type=int, nargs="+", default=list(spec.SIZES.values()))
-    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
     problems = 0
     with ProcessPoolExecutor(args.workers) as pool:
@@ -42,8 +42,11 @@ def main() -> int:
                     ratio = row["carrier_bytes"] / row["size"]
                     print(f"  {row['size']:>7} {row['kind']:7}{row['status']:8}ratio {ratio:.2f}")
             for (test, size), futures in jobs.items():
-                states = [f.result()["status"] for f in futures]
-                problems += "wrong" in states
+                rows = [f.result() for f in futures]
+                states = [r["status"] for r in rows]
+                problems += bool({"wrong", "error", "harness_error"} & set(states))
+                for error in {r["error"] for r in rows if "error" in r}:
+                    print(f"  ! {error}")
                 bad = [s for s in states if s != "pass"]
                 print(
                     f"  {size:>7} {test:24}{len(states) - len(bad)}/{len(states)} {set(bad) or ''}"

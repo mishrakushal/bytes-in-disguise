@@ -35,6 +35,8 @@ def _wav_info(path: Path) -> tuple[int, int, int]:
 
 def _sound(test: str, src: Path, dst: Path, rng: random.Random) -> None:
     rate, channels, width = _wav_info(src)
+    if rate < 32_000:
+        raise ValueError("a sound carrier needs at least 32 kHz, see BENCHMARK.md")
     back = ["-ar", str(rate), "-ac", str(channels), "-c:a", "pcm_u8" if width == 1 else "pcm_s16le"]
     if test in ("mp3_128", "aac_96", "resample_22050"):
         mid = dst.with_name("mid" + {"mp3_128": ".mp3", "aac_96": ".m4a"}.get(test, ".wav"))
@@ -87,8 +89,10 @@ def _video(test: str, src: Path, dst: Path, rng: random.Random) -> None:
         count = int(shown.strip().strip(","))
         gone = sorted(rng.sample(range(count), max(1, count // 100)))
         script = dst.with_name("filter.txt")
-        picks = "+".join(f"eq(n,{n})" for n in gone)
-        script.write_text(f"select='not({picks})',setpts=N/FRAME_RATE/TB")
+        terms = [f"eq(n,{n})" for n in gone]
+        while len(terms) > 1:  # a balanced tree: ffmpeg rejects a long flat sum as too deep
+            terms = [f"({'+'.join(terms[i : i + 2])})" for i in range(0, len(terms), 2)]
+        script.write_text(f"select='not({terms[0]})',setpts=N/FRAME_RATE/TB")
         _ffmpeg("-i", src, "-an", "-/filter:v", script, *lossless, dst)
         script.unlink()
         return
