@@ -513,14 +513,14 @@ def weather(path: Path) -> str:
         f"{last:%H:%M}. {len(rows)} readings, one every 10 minutes.</p>"
         '<ul class="view-key tell"><li><i class="plot-line"></i>Reading in the file</li>'
         '<li><i class="plot-curve"></i>Smooth curve</li>'
-        '<li><i class="plot-gap"></i>Difference, which holds the data</li></ul>'
+        '<li><i class="plot-gap"></i>Shift that the data causes</li></ul>'
         f'<div class="tell weather-near"><h4>{next(iter(READINGS.values()))}, the first 12 '
         f"readings enlarged</h4>{near}</div>"
         f'<div class="weather">{charts}</div>'
         f'<p class="small">Rain: {dry} <span class="tell">The rain column holds no data.</span></p>'
         + tell(
-            "The writer starts from a smooth curve. The small difference between the curve and "
-            "each reading is the data."
+            "The writer starts from a smooth curve. It moves each reading a little, so that the "
+            "digits near the end hold the data. The very last digit is random."
         )
     )
 

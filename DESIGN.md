@@ -24,19 +24,20 @@ The first dark pink was `#F92672`. Its contrast was 3.93, below the minimum of 4
 The six accents are not safe as a set of categories. Green and yellow look the same to some colour-blind readers.
 The page does not depend on them for identity:
 
-- Each medium gets its own small chart, so two accents never compete inside one plot.
-- Each medium has a fixed marker shape and a written label.
+- In the density and survival charts, each medium gets its own small chart. The efficiency charts show all methods together, so each row has the name of its method, and a key above the charts gives the shape of each medium.
+- Each medium has a fixed marker shape in the charts, and an icon with a written label in the tables and the headings.
+- In a list that mixes media, such as the tabs, the name and the icon identify the method. The accent is only a hint of the medium.
 - A damage result is a filled or an empty mark with a word, not only a colour.
 
-| Medium | Accent | Marker |
-|---|---|---|
-| Sound | cyan | circle |
-| Video | purple | triangle |
-| Image | pink | square |
-| Text | orange | diamond |
-| Games | green | cross |
-| Physical | yellow | hexagon |
-| Structured files | text colour | bar |
+| Medium | Accent | Marker | Icon |
+|---|---|---|---|
+| Sound | cyan | circle | volume-2 |
+| Video | purple | triangle | video |
+| Image | pink | square | image |
+| Text | orange | diamond | text-align-start |
+| Games | green | cross | gamepad-2 |
+| Physical | yellow | hexagon | hand |
+| Structured files | text colour | bar | braces |
 
 ## Themes
 
@@ -46,7 +47,9 @@ The page follows the system setting. A switch with the name "Dark theme" overrid
 
 Buttons use Lucide icons, drawn inline from `dashboard/icons/`. An icon always has a text label or an accessible name. The build stops if the page names an icon that is not in the folder.
 
-The seven marker shapes of the media are not Lucide icons, because the charts draw them too. Text symbols and emoji are never used as icons.
+Each method has an icon that shows its subject, such as a bird for the bird song. The name of the icon is in `dashboard/methods.json`, and the icon has the accent of the medium. The page shows it beside the name of the method in the tabs, the gallery, and the tables of scores, damage, blind check and efficiency.
+
+The charts keep the seven marker shapes, because an icon is not clear at the size of a data point. Text symbols and emoji are never used as icons.
 
 ## Drawn views
 

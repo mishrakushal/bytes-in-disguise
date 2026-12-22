@@ -282,9 +282,16 @@ def python_file(path: Path) -> str:
 
 
 def _story(path: Path) -> str:
-    words = {w.lower() for group in _words._LISTS.values() for w in group}
+    def chosen(sentence: re.Match[str]) -> str:
+        # A fixed word such as "described" is also in a word list, so the pattern finds the slots.
+        text, out, at = sentence[0], "", 0
+        found = next(f for *_, p in _words._PATTERNS if (f := p.fullmatch(text.lower())))
+        for start, end in sorted(found.span(slot) for slot in found.groupdict()):
+            out, at = out + text[at:start] + mark(text[start:end]), end
+        return out + text[at:]
+
     text = "\n\n".join(path.read_text().split("\n\n")[:5])
-    return re.sub(r"[A-Za-z]+", lambda m: mark(m[0]) if m[0].lower() in words else m[0], text)
+    return re.sub(r"[A-Za-z][^.]*", chosen, text)
 
 
 def _invisible(path: Path) -> str:
@@ -561,6 +568,11 @@ def listing(path: Path) -> str:
     return pre("\n".join(rows))
 
 
+# The last digit is random. The wind direction has two decimals, and its data is 7 bits in steps
+# of 0.1 degree, so its whole degrees hold data too.
+WEATHER_DATA = r"(?<=,)(?:\d+\.(\d\d)|(\d+\.\d))(?=\d,)"
+
+
 def _short(count: int, wrap: bool = False) -> Callable[[Path], str]:
     return lambda p: pre(esc("\n".join(p.read_text().splitlines()[:count])), wrap)
 
@@ -607,7 +619,7 @@ MAKERS: dict[str, Callable[[Path], str]] = {
     "mesh": terrain,
     "star_map": sky,
     "file_metadata": drawn(views.files, listing, "Show the list that tar prints"),
-    "weather_log": drawn(views.weather, _lines(28, r"(?<=,)\d+\.(\d+)(?=\d(?:,|$))")),
+    "weather_log": drawn(views.weather, _lines(28, WEATHER_DATA)),
 }
 
 

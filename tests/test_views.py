@@ -21,7 +21,7 @@ import chess
 import chess.pgn
 import pytest
 
-from cds.methods import gpx, weather_log
+from cds.methods import _words, gpx, weather_log, zero_width
 from cds.registry import METHODS
 from dashboard import build, examples
 
@@ -78,6 +78,24 @@ def _points(path: ET.Element | None) -> list[tuple[float, float]]:
     assert path is not None
     pairs = [p.split() for p in path.get("d", "")[1:].split("L")]
     return [(float(x), float(y)) for x, y in pairs]
+
+
+def _check_axis(plot: ET.Element) -> None:
+    """The labels at the left and below stand at their values."""
+    svg = plot.find("svg")
+    assert svg is not None
+    start, _, width, height = (float(n) for n in svg.attrib["viewBox"].split())
+    top = float(svg.attrib["data-top"])
+    left = plot.findall("*[@class='plot-y']/span")
+    assert len(left) >= 2
+    for label in left:
+        share = float(label.attrib["style"].removeprefix("top:").removesuffix("%")) / 100
+        value = float(_text(label).replace(",", ""))
+        assert value == pytest.approx(top - share * height, abs=height / 1000)
+    for label in plot.findall("*[@class='plot-x']/span"):
+        if found := re.fullmatch(r"(\d+) km", _text(label)):
+            share = float(label.attrib["style"].removeprefix("left:").removesuffix("%")) / 100
+            assert start + share * width == pytest.approx(1000 * int(found[1]), abs=2)
 
 
 @pytest.mark.parametrize("name", VIEWS)
@@ -173,7 +191,10 @@ def test_gpx(folder: Path) -> None:
         assert x - left == pytest.approx((b - west) * lon, abs=2)
         assert low - y == pytest.approx((a - south) * lat, abs=0.2)
 
-    chart = view.find(".//*[@class='plot']/svg")
+    plot = view.find(".//*[@class='plot']")
+    assert plot is not None
+    _check_axis(plot)
+    chart = plot.find("svg")
     assert chart is not None
     top = float(chart.attrib["data-top"])
     profile = _points(chart.find("path[@class='plot-line']"))
@@ -204,12 +225,12 @@ def test_gpx(folder: Path) -> None:
     assert (float(ring.attrib["cx"]), float(ring.attrib["cy"])) == dots[far]
     digits = [float(n) for n in re.findall(r"[\d.]{6,}", _text(view.find(".//pre")))]
     assert tuple(digits) == file[far]
-    # Each number is marked up to the digit before its last one, which is random.
-    text = _text(raw.find(".//pre"))
-    numbers = re.findall(r'(?:lat="|lon="|<ele>)([\d.]+)', text)
-    marks = _marks(raw)
-    assert len(marks) == len(numbers) > 50
-    assert all(number[:-1].endswith(m) for number, m in zip(numbers, marks, strict=True))
+    # The marks start after 3 decimals, or after the point of the height. The last digit is random.
+    for source in (view, raw):
+        text = _text(source.find(".//pre"))
+        numbers = re.findall(r'(?:lat="|lon="|<ele>)[\d-]+\.(\d+)("?)', text)
+        assert _marks(source) == [n[3:-1] if quote else n[:-1] for n, quote in numbers]
+        assert len(numbers) >= 3
 
 
 def test_chess(folder: Path) -> None:
@@ -289,6 +310,11 @@ def test_chess_script(folder: Path) -> None:
         marks = re.findall(r'<circle class="chess-(end|take)" cx="([\d.]+)" cy="([\d.]+)"', drawing)
         found = {square(x, y): kind for kind, x, y in marks}
         assert found == {s: "take" if s in shown else "end" for s in ends if s != end}
+        goal = re.findall(r'class="chess-goal" cx="([\d.]+)" cy="([\d.]+)"', drawing)
+        assert [square(*p) for p in goal] == ([] if end in shown else [end])
+        fields = re.findall(r'class="chess-(light|dark)" x="(\d+)" y="(\d+)"', drawing)
+        dark = {square(x, y) for kind, x, y in fields if kind == "dark"}
+        assert len(fields) == 64 and dark == set(chess.SquareSet(chess.BB_DARK_SQUARES))
         played = re.findall(r'<rect class="chess-played" x="(\d+)" y="(\d+)"', drawing)
         assert [square(*p) for p in played] == [start, end]
 
@@ -318,6 +344,9 @@ def test_knitting(folder: Path) -> None:
             right -= width
             purls = int(name[1]) if name[0] == "P" else 0
             assert len(stitch.findall(".//circle[@class='knit-dot']")) == purls
+            cells_drawn = [g.get("transform") for g in stitch.findall("g")]
+            if purls:
+                assert cells_drawn == [f"translate({20 * n} 0)" for n in range(purls)]
         assert right == 0
         heights.append(int(re.findall(r"\d+", group.attrib["transform"])[1]))
     assert heights == [20 * n for n in reversed(range(14))]
@@ -342,6 +371,9 @@ def test_knitting_symbols(folder: Path) -> None:
             over = next(e for e in key[f"Cable of {size}, {side}"] if e.get("class") == "knit-over")
             x0, y0, x1, y1 = (int(n) for n in re.findall(r"\d+", over.attrib["d"])[:4])
             assert y0 > y1 and (x1 - x0) * lean > 0  # from the bottom to the top
+            under = next(e for e in key[f"Cable of {size}, {side}"] if e is not over)
+            x0, y0, x1, y1 = (int(n) for n in re.findall(r"\d+", under.attrib["d"])[:4])
+            assert y0 > y1 and (x1 - x0) * lean < 0  # it crosses the other strand
 
     # The chart uses the symbols of the legend.
     names = {"K2tog": "Knit two together", "SSK": "Slip, slip, knit", "YO": "Yarn over"}
@@ -375,6 +407,19 @@ def test_sudoku(folder: Path) -> None:
             for t in svg.findall("text")
         }
         assert "".join(cells[x, y] or "" for y in range(9) for x in range(9)) == grid
+
+
+def test_weather_marks(folder: Path) -> None:
+    """Every marked part has enough digits for its bits, and leaves out the random last digit."""
+    _, raw = _tree(folder, "weather_log")
+    rows = [line.split(",") for line in _text(raw.find(".//pre")).splitlines()[2:]]
+    marks = iter(_marks(raw))
+    for _, *cells, _rain in rows:
+        for cell, (_, _, bits, _) in zip(cells, weather_log.FIELDS, strict=True):
+            mark = next(marks)
+            assert cell[:-1].endswith(mark)
+            assert 10 ** len(mark.replace(".", "")) >= 2**bits
+    assert next(marks, None) is None
 
 
 def test_weather(folder: Path) -> None:
@@ -415,6 +460,14 @@ def test_weather(folder: Path) -> None:
         assert [top - y for _, y in curve] == pytest.approx([c[i] for c in smooth], abs=0.002)
         off = [abs(a[1] - b[1]) for a, b in zip(readings, curve, strict=True)]
         assert 0 < max(off) < (max(shown) - min(shown)) / 5
+    plots = view.findall(".//*[@class='plot']")
+    assert len(plots) == 8
+    for plot in plots:
+        _check_axis(plot)
+    hours = view.findall("./*[@class='tell weather-near']//*[@class='plot-x']/span")
+    assert [_text(h) for h in hours] == ["00:00", "00:30", "01:00", "01:30"]
+    places = [float(h.attrib["style"].removeprefix("left:").removesuffix("%")) for h in hours]
+    assert places == pytest.approx([100 * n / 11 for n in (0, 3, 6, 9)], abs=0.01)
     near = view.find("./*[@class='tell weather-near']//svg")
     assert near is not None
     top = float(near.attrib["data-top"])
@@ -423,6 +476,11 @@ def test_weather(folder: Path) -> None:
     drawn = [[float(n) for n in g] for g in re.findall(r"M(\S+) (\S+?)V([\d.]+)", gaps.attrib["d"])]
     assert [x for x, _, _ in drawn] == list(range(12))
     assert [top - y for _, y, _ in drawn] == pytest.approx([c[0] for c in smooth[:12]], abs=0.002)
+    spots = near.find("path[@class='plot-spot']")
+    assert spots is not None
+    dots = [(float(x), float(y)) for x, y in re.findall(r"M(\S+) (\S+?)h0", spots.attrib["d"])]
+    assert dots == _points(near.find("path[@class='plot-line']")) == [(x, y) for x, _, y in drawn]
+    assert _points(near.find("path[@class='tell plot-curve']")) == [(x, y) for x, y, _ in drawn]
     shown = [top - y for _, _, y in drawn]
     assert shown == pytest.approx([float(r["temperature_c"]) for r in rows[:12]], abs=0.002)
     assert {float(r["rain_mm"]) for r in rows} == {0.0} and "It did not rain." in _text(view)
@@ -464,6 +522,22 @@ def test_reading_pages(name: str, folder: Path) -> None:
     assert _marks(view) and _marks(view) == _marks(raw)
     if name == "zero_width":
         assert shown == file.rstrip("\n")
+        hidden = f"[{zero_width.MARK}{''.join(zero_width.SELECTORS)}]+"
+        assert _marks(view) == re.findall(r"\w" + hidden, file)
+        return
+    # The words that change when the encoder gets another digit for every word are the data.
+    for paragraph, drawn in zip(shown.split("\n\n"), view.iter("p"), strict=True):
+        digits = []
+        for sentence in paragraph.lower().rstrip(".").split(". "):
+            found = _words.read(sentence)
+            assert found
+            kind, (phrasing, *slots) = found
+            digits += [
+                phrasing,
+                *((d + 1) % b for d, b in zip(slots, _words.BASES[kind][1:], strict=True)),
+            ]
+        pairs = zip(paragraph.split(), _words.write(digits).split(), strict=True)
+        assert _marks(drawn) == [a.strip(",.") for a, b in pairs if a.lower() != b.lower()]
 
 
 def test_dna(folder: Path) -> None:

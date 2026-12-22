@@ -9,6 +9,7 @@ import html
 import json
 import re
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 from cds import frame
@@ -66,12 +67,12 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def icons(template: str) -> str:
-    """One hidden SVG with every icon that the template uses."""
+def icons(template: str, more: Iterable[str] = ()) -> str:
+    """One hidden SVG with every icon that the template or a method uses."""
     names = set(re.findall(r'#i-([a-z0-9-]+)"', template))
     names |= set(re.findall(r'\bic\("([a-z0-9-]+)"\)', template))
     symbols = []
-    for name in sorted(names):
+    for name in sorted(names.union(more)):
         path = HERE / f"icons/{name}.svg"
         if not path.exists():
             raise SystemExit(f"the icon {name} is not in dashboard/icons")
@@ -183,7 +184,7 @@ def build(results_path: Path) -> str:
         "__TRACES__": script_json(traces),
         "__KEY__": base64.b64encode(scramble).decode(),
         "__READER__": read(HERE / "reader.js"),
-        "__ICONS__": icons(template),
+        "__ICONS__": icons(template, (t["icon"] for t in texts.values())),
         "__PIECES__": read(HERE / "pieces.svg"),
         "__ICON_LICENSE__": html.escape(read(HERE / "icons/LICENSE")),
         "__TABLE_DNA__": puzzles.dna_table(),

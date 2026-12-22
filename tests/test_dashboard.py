@@ -171,6 +171,13 @@ def test_build_stops_on_a_missing_icon() -> None:
         build.icons('<use href="#i-no-such-icon"/>')
 
 
+def test_each_method_has_its_own_icon() -> None:
+    names = [m["icon"] for m in json.loads((ROOT / "dashboard/methods.json").read_text()).values()]
+    assert len(names) == len(METHODS) == len(set(names))
+    drawn = build.icons("", names)
+    assert all(f'id="i-{name}"' in drawn for name in names)
+
+
 def test_build_stops_on_a_missing_key() -> None:
     assert build.fill("<p>__KEY__</p>", {"__KEY__": "a"}) == "<p>a</p>"
     with pytest.raises(SystemExit, match="__KEY__"):
