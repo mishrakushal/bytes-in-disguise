@@ -1,0 +1,98 @@
+# Creative data storage
+
+Any medium with states that you can tell apart can store a file. This project stores files in 36 of them, such as bird song, chess games, knitting patterns and sudoku grids. Every method gives back every byte.
+
+A benchmark compares the methods. Its rules were fixed before the official run. `dashboard/index.html` shows the results and a small example of each method. It is one file, and you can open it without a server or a network connection.
+
+## Results
+
+| Medium | Methods | Balanced winner | Score |
+|---|---|---|---|
+| Sound | 3 | Multi-tone modem | 74.6 |
+| Video | 4 | Pixel-grid video | 85.8 |
+| Image | 5 | Pixel-grid PNG | 91.3 |
+| Text | 7 | Emoji | 89.2 |
+| Games | 5 | Card decks | 83.3 |
+| Physical | 5 | Bead strings | 93.3 |
+| Structured files | 7 | 3D mesh | 81.7 |
+
+The score is 45% density, 45% survival after damage and 10% speed. The damage tests are different in each medium, so do not compare scores between media.
+
+Density decided almost everything, because 537 of 540 damage tests passed. The three failures are all from the typography method: a copy as plain text removes its data. The "Most creative" award is a person's choice, and nobody has made it yet.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/) and `ffmpeg`. The official run used ffmpeg 9.1.
+
+```bash
+uv sync
+uv run cds list
+uv run cds encode chess_games samples/jingle_bells.txt games.pgn
+uv run cds decode chess_games games.pgn copy.txt
+uv run cds roundtrip samples/jingle_bells.txt
+```
+
+`roundtrip` encodes and decodes a file with every method and compares the bytes. To test only some methods, add their names after the file.
+
+## How it works
+
+Every method uses the same frame: the length of the data, the first 8 bytes of its SHA-256 checksum, and the data. It then adds error correction. A decoder reads only the carrier (the file that holds the data). It returns the original bytes or raises `DecodeError`.
+
+Seventeen of the methods try to look like ordinary files. Before the data goes into the carrier, it is mixed with a fixed public sequence, so zeros and repeated text leave no visible pattern. This is not encryption. Anyone with this code can read the data.
+
+Each method is one module in `src/cds/methods/` with an `encode` and a `decode` function.
+
+## Run the benchmark
+
+[`bench/BENCHMARK.md`](bench/BENCHMARK.md) has the full rules.
+
+```bash
+uv run python -m bench.run
+uv run python -m bench.score
+```
+
+The first command stops if a file in `bench/` or `src/` has uncommitted changes. It writes `results/raw.json`, and the second command turns that file into `results/results.json`.
+
+To rebuild the dashboard:
+
+```bash
+uv run python dashboard/examples.py
+uv run python dashboard/build.py
+```
+
+To run the checks:
+
+```bash
+uv run pytest -n auto
+uv run ruff check
+uv run mypy src bench dashboard/build.py dashboard/examples.py
+```
+
+## Limits
+
+The error correction was tuned against the same types of damage that the benchmark uses, with different random seeds. A survival score of 100 means that a method passed these tests at this strength. It says nothing about other damage. Speeds come from one computer.
+
+Nobody listened to the sounds or watched the videos in motion. No real phone, scanner, loom or needle was used.
+
+Most of the 17 hidden methods do not hide well. One AI agent looked at them without knowing the methods, next to 17 similar files without data. At first look it called 9 of the 17 carriers suspicious, and 15 after a closer look. For the harmless files, the numbers were 1 and 3. Only the bookshelf and the sudoku book looked ordinary both times.
+
+Some methods have limits of their own:
+
+- The modem sounds like a hiss, and the MIDI file has no tune. For 100 KB of data, the melody is about 50 MB and the bird song about 32 MB. All chirps start on a constant 56 ms grid.
+- The pixel-grid, colour and Morse videos flicker fast. The Christmas lights have far more bulbs than a real house.
+- If you lose a whole sheet of QR codes or barcodes, the set cannot be repaired.
+- For 100 KB, the bookshelf needs 71 pictures. If one is missing or has a new name, the decoder cannot read the ones after it.
+- The landscape looks like a poster with a faint grain, not like a photograph.
+- The word story and the zero-width text are sentences with no connection between them. All recipes share one structure, and the source code uses eight templates.
+- The typography method uses one-letter tags that are not in the HTML standard.
+- The chess games are legal but random. The sudoku grids are already solved, and that method stops at about 170 KB.
+- Without their legends, the weaving and origami files look like lists of hexadecimal numbers. The origami rule makes each crossing fold flat, but it does not prove that the whole sheet folds.
+- The GPX digits are smaller than a GPS receiver can measure. The weather log has more decimals than a real station.
+- The calendar file is very large, and it survives only small changes to its times.
+- The file metadata method makes empty files with strange owners and permissions.
+
+## Credits
+
+The sample text is "Jingle Bells" by James Lord Pierpont, published in 1857 and in the public domain. The copy comes from [Wikisource](https://en.wikisource.org/wiki/Jingle_Bells).
+
+The dashboard typeface is Schibsted Grotesk, under the SIL Open Font License. The license is in [`dashboard/font-OFL.txt`](dashboard/font-OFL.txt).

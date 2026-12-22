@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creative data storage</title>
+<meta name="claude:search" content="A benchmark dashboard for 36 ways to store data in unusual media, such as bird song, knitting, chess games, mazes and paintings. A reader compares density, survival and speed, changes the weights with sliders, and presses a button to see where the data is in ordinary-looking files. It has charts, tables and a gallery on a beige or dark page. Also known as steganography or data encoding comparison.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { const t = localStorage.getItem("cds-theme"); if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(__FONT__) format("woff2")}
+:root{color-scheme:light dark;
+  --paper:light-dark(#F5EFE0,#272822);--ink:light-dark(#2B2A24,#F8F8F2);
+  --pink:light-dark(#B8124A,#FF4D8D);--orange:light-dark(#A84F00,#FD971F);
+  --yellow:light-dark(#7A6500,#E6DB74);--green:light-dark(#4A7300,#A6E22E);
+  --cyan:light-dark(#0B6E85,#66D9EF);--purple:light-dark(#6B3FC4,#AE81FF);
+  --muted:color-mix(in oklab,var(--ink) 78%,var(--paper));
+  --rule:color-mix(in oklab,var(--ink) 48%,var(--paper));
+  --hair:color-mix(in oklab,var(--ink) 16%,var(--paper));
+  --well:color-mix(in oklab,var(--ink) 6%,var(--paper));
+  --accent:var(--pink);
+  --out:cubic-bezier(.16,1,.3,1);
+  --f0:.875rem;--f2:1.2rem;--f3:1.44rem;--f4:2.07rem;--f5:3.58rem}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-color:var(--rule) var(--paper);scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;accent-color:var(--accent);caret-color:var(--accent)}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.22em}
+main,header,footer{max-width:77.5rem;margin:auto;padding-inline:1rem}
+section{padding-top:5.5rem}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0;font-weight:750;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,6vw,var(--f5));line-height:1.02;letter-spacing:-.03em;font-weight:800}
+h2{font-size:var(--f4)}
+h3{font-size:var(--f2)}
+p{max-width:70ch;margin:.75rem 0;text-wrap:pretty}
+h2+p{margin-bottom:1.75rem}
+.small{font-size:var(--f0);color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:.5rem 1.1rem;border:1px solid var(--rule);border-radius:6px;background:none;cursor:pointer;transition:background .18s,border-color .18s}
+button:hover{background:var(--well);border-color:var(--ink)}
+button:active{background:var(--hair)}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:650}
+button.main:hover{background:color-mix(in oklab,var(--accent) 85%,var(--ink))}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.bar{display:flex;align-items:center;gap:1.25rem;padding-block:.75rem}
+.bar nav{display:flex;gap:1.25rem;flex:1}
+.bar nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--ink);text-decoration:underline}
+.bar button{flex:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem;align-items:center;padding-top:1.5rem}
+.hero p{font-size:var(--f2);line-height:1.5}
+.hero .small{font-size:var(--f0)}
+.hero .lyrics{height:11.5rem}
+
+.stage{position:relative;width:100%;overflow:hidden;border-radius:4px;background:#272822}
+.stage>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--out)}
+.show .ov{clip-path:inset(0)}
+.line{fill:none;stroke:#ff4d8d;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.line.thick{stroke-width:2.5}
+audio{width:100%;margin-top:.75rem;height:44px}
+.carrier,.lyrics,code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82rem;line-height:1.6}
+.carrier,.lyrics{margin:0;padding:1rem;background:var(--well);border-radius:4px;overflow:auto;max-height:32rem;scrollbar-width:thin}
+.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.lyrics{white-space:pre-wrap}
+mark{background:none;color:inherit;border-radius:2px;transition:background .4s,box-shadow .4s}
+.show mark,.show .typo [c]{background:color-mix(in oklab,var(--accent) 24%,transparent);box-shadow:0 1px 0 var(--accent)}
+.typo{background:#F5EFE0;color:#2B2A24;padding:1.5rem;border-radius:4px;max-height:32rem;overflow:auto}
+
+table{border-collapse:collapse;width:100%;font-size:var(--f0)}
+th,td{text-align:left;padding:.6rem .75rem .6rem 0;border-bottom:1px solid var(--hair);vertical-align:top}
+thead th{font-weight:600;color:var(--muted);border-color:var(--rule);vertical-align:bottom}
+tbody th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.medium{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.mk{width:14px;height:14px;flex:none;overflow:visible}
+.best{font-weight:750}
+#winners table{font-size:1rem}
+#winners td:nth-child(2){font-size:var(--f2);font-weight:750;line-height:1.3}
+#winners td span{display:block;color:var(--muted);font-size:var(--f0);font-weight:400}
+
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 3rem}
+.maps h3{margin-bottom:.9rem}.maps h3 .mk{width:16px;height:16px}
+svg.chart{display:block;width:100%;overflow:visible}
+.chart text{font-size:12.5px;fill:var(--ink)}
+.chart .ax{fill:var(--muted)}
+.chart .g{stroke:var(--hair);stroke-width:1}
+.chart .lead{stroke:var(--rule);stroke-width:1}
+.chart .ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.chart .hit{fill:transparent;cursor:default}
+.chart g:focus-visible{outline:none}
+.chart g:focus-visible .hit{stroke:var(--accent);stroke-width:2}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--paper);padding:.45rem .7rem;border-radius:4px;font-size:var(--f0);line-height:1.4;max-width:17rem;white-space:pre-line;visibility:hidden}
+
+.controls{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;margin:1.5rem 0}
+#score-table table{max-width:58rem}
+.controls label{display:grid;flex:1 1 11rem;font-weight:600}
+.controls output{font-weight:400;color:var(--muted)}
+input[type=range]{width:100%;height:44px;margin:0;cursor:pointer}
+fieldset{border:0;padding:0;margin:0 0 1.75rem;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center}
+fieldset label{display:inline-flex;gap:.5rem;align-items:center;min-height:44px;cursor:pointer}
+input[type=radio]{width:18px;height:18px;margin:0}
+.group th{padding-top:1.6rem;font-size:1rem}
+
+.dots{display:inline-flex;gap:4px;margin-right:.5rem;vertical-align:-1px}
+.dots svg{width:12px;height:12px}
+.dam{display:grid;gap:2.75rem}
+.dam table{min-width:46rem;table-layout:fixed}
+.dam th:first-child{width:9.5rem}
+.fail{color:var(--accent);font-weight:650}
+
+.spot{display:grid;grid-template-columns:13.5rem minmax(0,1fr) 17rem;gap:2rem;align-items:start}
+.picks{display:grid;gap:2px}
+.picks button{display:flex;gap:.6rem;align-items:center;text-align:left;border-color:transparent;padding:.35rem .7rem;line-height:1.25}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.picks button[aria-pressed=true] .mk path{fill:var(--paper);stroke:none}
+.acts{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1rem 0}
+.found{opacity:0;transition:opacity .5s .35s;visibility:hidden}
+.show~.found,.show .found{opacity:1;visibility:visible}
+
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.5rem 1.75rem;align-items:start;margin-top:1.25rem}
+figure{margin:0}
+figcaption{margin-top:.8rem}
+figcaption p{margin:.3rem 0;font-size:.95rem;line-height:1.5}
+.gal .carrier{max-height:17rem}
+.gal .tall .stage{max-width:26rem}
+#gallery>h3{margin-top:3rem;font-size:var(--f3)}
+.deck{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:0 0 .9rem;max-width:none}
+.deck span{background:#fffdf6;border:1px solid #8d8874;border-radius:3px;aspect-ratio:4/5;padding:.1rem .15rem;overflow:hidden;font:650 clamp(.6rem,1.6vw,.82rem)/1.2 "Schibsted Grotesk",sans-serif}
+.deck .red{color:#B8124A}.deck .black{color:#2B2A24}
+
+.flow{display:block;width:100%;min-width:920px}
+.fl-box{fill:none;stroke:var(--rule);stroke-width:1}.fl-focus{stroke:var(--accent);stroke-width:2}
+.fl-name{font-size:16px;font-weight:600;fill:var(--ink)}.fl-sub{font-size:13px;fill:var(--muted)}
+.fl-lab{font-size:11px;letter-spacing:.04em;fill:var(--muted)}.fl-line{fill:none;stroke:var(--muted);stroke-width:1.2}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
+ul{max-width:70ch;padding-left:1.1rem}li{margin:.4rem 0}
+footer{padding-block:5rem 3rem}
+@media(max-width:1080px){.spot{grid-template-columns:minmax(0,1fr)}.picks{display:flex;overflow-x:auto;padding:4px}.picks button{flex:none;white-space:nowrap}}
+@media(max-width:820px){section{padding-top:4rem}.hero{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:.5rem}.hero figure{order:-1}.maps,.pair{grid-template-columns:minmax(0,1fr)}.gal figure{grid-column:1/-1!important}.hero p{font-size:1.1rem}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:.8rem;border-bottom:1px solid var(--hair)}.stack th,.stack td{display:block;border:0;padding:.15rem 0}.stack td::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400;font-size:var(--f0)}#winners td span{display:inline}#winners td:nth-child(2){font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+summary{min-height:44px;line-height:44px;cursor:pointer}
+.scroll tbody th[scope=row],.scroll thead th:first-child,.group .medium{position:sticky;left:0;background:var(--paper)}
+#v-found{position:sticky;top:1rem}
+/* Hidden text keeps its space only where it stands beside the picture. */
+@media(max-width:1080px){#v-found{position:static}#viewer:not(.show) .found,#viewer:not(.show)~.found{display:none}}
+@media(max-width:820px){#hero:not(.show) div.found{display:none}}
+@media(max-width:600px){.line{stroke-width:.75}.line.thick{stroke-width:1}.deck{gap:2px}.deck span{padding-inline:0;letter-spacing:-.06em}}
+</style>
+</head>
+<body>
+<header class="bar">
+<nav class="scroll" aria-label="Sections"><a href="#winners">Winners</a><a href="#scores">Scores</a><a href="#damage">Damage</a><a href="#spot">Spot the data</a><a href="#gallery">Gallery</a><a href="#limits">Limits</a></nav>
+<button id="theme" type="button">Dark theme</button>
+</header>
+<main>
+<div class="hero" id="hero">
+<div>
+<h1>Creative data storage</h1>
+<p>This painting holds all the words of “Jingle Bells”. It is one of 36 ways to store a file in something that is not a normal file, and to get back every byte.</p>
+<div class="acts"><button class="main" type="button" data-show="hero">Show the data</button></div>
+<div class="found"><pre class="lyrics" tabindex="0" aria-label="Decoded text">__LYRICS__</pre></div>
+</div>
+<figure>__HERO__<figcaption class="small">784 by 544 pixels, __HERO_BYTES__ bytes. <span class="found">The marked squares are the darker quarters of each block.</span></figcaption></figure>
+</div>
+
+<section id="how">
+<h2>Every method follows the same path</h2>
+<p>An encoder adds a checksum and error correction, then writes the data as a carrier: a sound, a picture, a chess game. The decoder sees only the carrier. It returns the exact data or an error, and never wrong data.</p>
+<div class="scroll" tabindex="0" role="group" aria-label="Diagram of the path">__FLOW__</div>
+</section>
+
+<section id="winners">
+<h2>Official winners</h2>
+<p>The rules and weights were fixed before the run: density 45%, survival 45%, speed 10%. Each medium has its own damage tests, so there is no winner across media.</p>
+<div id="winners-table"></div>
+</section>
+
+<section id="maps">
+<h2>Survival is almost a tie, so density decides</h2>
+<p id="maps-text"></p>
+<div class="maps" id="maps-charts"></div>
+</section>
+
+<section id="scores">
+<h2>All scores</h2>
+<p>Each score is from 0 to 100. Move the sliders to try other weights. The official score does not change.</p>
+<div class="controls">
+<label>Density <output id="o-density"></output><input id="w-density" type="range" min="0" max="100" value="45"></label>
+<label>Survival <output id="o-survival"></output><input id="w-survival" type="range" min="0" max="100" value="45"></label>
+<label>Speed <output id="o-speed"></output><input id="w-speed" type="range" min="0" max="100" value="10"></label>
+<button id="reset" type="button">Use official weights</button>
+</div>
+<p id="weights-note" class="small" role="status"></p>
+<div class="scroll" id="score-table" tabindex="0" role="group" aria-label="Table of all scores"></div>
+</section>
+
+<section id="damage">
+<h2>Every damage test</h2>
+<p id="damage-text"></p>
+<div class="dam" id="damage-tables"></div>
+</section>
+
+<section id="spot">
+<h2>Spot the data</h2>
+<p>These 17 files try to look ordinary. Choose one, look for the data, then press the button. Each example holds the same text, and long files show only their first part.</p>
+<div class="spot">
+<div class="picks" id="picks" role="group" aria-label="Carrier"></div>
+<div id="viewer"><h3 id="v-title"></h3><p id="v-sees"></p><div id="v-body"></div>
+<div class="acts"><button class="main" type="button" data-show="viewer">Show the data</button><span class="small" id="v-size"></span></div>
+<div class="found"><p id="v-how"></p><p class="small" id="v-note"></p></div></div>
+<div class="found" id="v-found"><h3>The decoded text</h3><pre class="lyrics" tabindex="0" style="margin-top:.75rem">__LYRICS__</pre></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>The other 19 methods do not hide</h2>
+<p>Each example holds the same 1,091 bytes of lyrics. Where the file is a list of codes, the picture is a drawing made from that file.</p>
+</section>
+
+<section id="blind">
+<h2>Did the hidden ones look ordinary?</h2>
+<p id="blind-text"></p>
+<div id="blind-table"></div>
+<p class="small">This is the subjective opinion of one AI agent and is not part of any score. The agent judged sound from spectrograms and video from still frames. It saw the name of the project folder, and it used statistics tools for the closer look. The harmless text files were shorter than the carriers.</p>
+</section>
+
+<section id="efficiency">
+<h2>Efficiency comparison</h2>
+<p>This compares only size and speed across all media. It is not an overall ranking, because the damage tests are different in each medium.</p>
+<fieldset><legend class="small">Amount of random data</legend>
+<label><input type="radio" name="size" id="size-1" value="1 KB">1 KB</label><label><input type="radio" name="size" id="size-10" value="10 KB">10 KB</label><label><input type="radio" name="size" id="size-100" value="100 KB" checked>100 KB</label></fieldset>
+<div class="pair"><div><h3>Carrier size for each byte of data</h3><p class="small">Smaller is better. Each step to the right is 10 times larger.</p><svg class="chart" id="c-ratio" role="group" aria-label="Carrier size for each byte of data"></svg></div>
+<div><h3>Speed, encode and decode together</h3><p class="small">Faster is better. Each step to the right is 10 times faster.</p><svg class="chart" id="c-speed" role="group" aria-label="Speed for each method"></svg></div></div>
+<details><summary>The same values as a table</summary><div class="scroll" id="eff-table" tabindex="0" role="group" aria-label="Table of size and speed"></div></details>
+</section>
+
+<section id="award">
+<h2>Most creative</h2>
+<p id="award-text"></p>
+</section>
+
+<section id="limits">
+<h2>What these results do not show</h2>
+<ul>
+<li>Speeds come from one computer (__PLATFORM__). Another computer gives other speeds.</li>
+<li>Survival counts only the listed tests, at one strength each, with one random seed. A score of 100 does not mean that a file survives everything.</li>
+<li>No person listened to the sounds or judged the videos in motion. Real phones, scanners, looms and needles were not tested.</li>
+<li>Hiding is not encryption. Anyone who has the code can read the data.</li>
+<li>Each method has one fixed amount of error correction. More of it gives a larger file and better survival.</li>
+<li>The rules were fixed at commit <code>__COMMIT__</code>, and the results are from __DATE__.</li>
+</ul>
+</section>
+</main>
+<footer class="small">Lyrics: “Jingle Bells” by James Lord Pierpont, 1857, in the public domain. Typeface: Schibsted Grotesk, SIL Open Font License.</footer>
+<div id="tip" role="tooltip"></div>
+__TEMPLATES__
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent)
+const $ = id => document.getElementById(id)
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`)
+const METRICS = ["density", "survival", "speed"]
+const SIZES = Object.keys(D.methods[0].sizes)
+const COUNTS = [1000, 10000, 100000]
+const BY = Object.fromEntries(D.methods.map(m => [m.name, m]))
+const MEDIA = [...new Set(D.methods.map(m => m.medium))]
+const NAMES = {sound: "Sound", video: "Video", image: "Image", text: "Text", games: "Games", physical: "Physical", structured: "Structured files"}
+const LOOK = {
+  sound: ["cyan", "M0-6a6 6 0 1 0 .01 0z"], video: ["purple", "M0-6.5L6.5 5.5H-6.5z"],
+  image: ["pink", "M-5.5-5.5h11v11h-11z"], text: ["orange", "M0-7L7 0 0 7-7 0z"],
+  games: ["green", "M-2.2-6.5h4.4v4.3h4.3v4.4H2.2v4.3h-4.4V2.2h-4.3v-4.4h4.3z"],
+  physical: ["yellow", "M-3.5-6h7L7 0 3.5 6h-7L-7 0z"], structured: ["ink", "M-3-7h6V7h-6z"]}
+const mark = (medium, full = true) => `<path d="${LOOK[medium][1]}" fill="${full ? `var(--${LOOK[medium][0]})` : "var(--paper)"}" stroke="${full ? "var(--paper)" : `var(--${LOOK[medium][0]})`}" stroke-width="2"/>`
+const icon = medium => `<svg class="mk" viewBox="-8 -8 16 16" aria-hidden="true">${mark(medium)}</svg>`
+const label = medium => `<span class="medium">${icon(medium)}${NAMES[medium]}</span>`
+const one = v => v == null ? "none" : v.toFixed(1)
+const count = n => Number(n.toPrecision(3)).toLocaleString("en-US")
+const inMedium = medium => D.methods.filter(m => m.medium === medium)
+
+// Winners. A tie shows every name, or the ones that are missing when that is shorter.
+const names = (medium, list) => {
+  const all = inMedium(medium), out = all.filter(m => !list.includes(m.name))
+  if (!list.length) return "No winner"
+  if (list.length < 3) return list.map(n => BY[n].title).join(" and ")
+  return out.length ? `All except ${out.map(m => m.title).join(" and ")}` : `All ${all.length} methods`
+}
+const cell = (medium, metric) => {
+  const list = D.winners[medium][metric], value = list.length ? (metric === "balanced" ? BY[list[0]].balanced : BY[list[0]].scores[metric]) : null
+  return `${esc(names(medium, list))} <span>${one(value)}${list.length > 1 ? ", a tie" : ""}</span>`
+}
+$("winners-table").innerHTML = `<table class="stack"><thead><tr><th>Medium<th>Balanced winner<th>Best density<th>Best survival<th>Best speed</thead><tbody>${MEDIA.map(m =>
+  `<tr><th scope="row">${label(m)}</th>${["balanced", ...METRICS].map((k, i) => `<td data-l="${["Balanced winner", "Best density", "Best survival", "Best speed"][i]}">${cell(m, k)}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+
+// Tooltip for every chart mark, on pointer and on focus.
+const tip = $("tip")
+const showTip = e => {
+  const g = e.target.closest?.("[data-tip]")
+  if (!g) return tip.style.visibility = "hidden"
+  tip.textContent = g.dataset.tip
+  const r = g.getBoundingClientRect(), t = tip.getBoundingClientRect()
+  tip.style.left = Math.max(8, Math.min(innerWidth - t.width - 8, r.x + r.width / 2 - t.width / 2)) + "px"
+  tip.style.top = (r.y > t.height + 12 ? r.y - t.height - 6 : r.bottom + 6) + "px"
+  tip.style.visibility = "visible"
+}
+for (const kind of ["pointerover", "focusin"]) document.addEventListener(kind, showTip)
+for (const kind of ["focusout", "scroll"]) addEventListener(kind, () => tip.style.visibility = "hidden", true)
+const point = (m, x, y, text, full) => `<g tabindex="0" role="img" aria-label="${esc(text.replaceAll("\n", ", "))}" data-tip="${esc(text)}" transform="translate(${x} ${y})"><circle class="hit" r="13"/>${mark(m.medium, full)}</g>`
+
+// Density and survival, one chart per medium.
+const eligible = D.methods.filter(m => m.scores)
+const pareto = m => !inMedium(m.medium).some(o => o.scores && o.scores.density >= m.scores.density && o.scores.survival >= m.scores.survival && (o.scores.density > m.scores.density || o.scores.survival > m.scores.survival))
+const floor = Math.min(80, Math.floor(Math.min(...eligible.map(m => m.scores.survival)) / 20) * 20)
+const perfect = eligible.filter(m => m.scores.survival === 100).length
+$("maps-text").textContent = `${perfect} of ${D.methods.length} methods passed every damage test, so most marks are on the top line. A filled mark is a best choice: no other method in its medium is at least as good on both values and better on one. The survival axis starts at ${floor}, not at 0.`
+$("maps-charts").innerHTML = MEDIA.map(m => `<div><h3>${label(m)}</h3><svg class="chart" data-medium="${m}" role="group" aria-label="Density and survival, ${NAMES[m]}"></svg></div>`).join("")
+const drawMap = svg => {
+  const w = svg.clientWidth, medium = svg.dataset.medium, left = 34, right = w - 12
+  const list = inMedium(medium).filter(m => m.scores).sort((a, b) => a.scores.density - b.scores.density)
+  const X = v => left + v / 100 * (right - left), Y = v => 24 + (100 - v) / (100 - floor) * 150
+  const h = 174 + 40, rows = []
+  let out = [floor, (floor + 100) / 2, 100].map(v => `<path class="g" d="M${left} ${Y(v)}H${right}"/><text class="ax" x="${left - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("")
+  out += [0, 25, 50, 75, 100].map(v => `<text class="ax" x="${X(v)}" y="${Y(floor) + 18}" text-anchor="middle">${v}</text>`).join("")
+  out += `<text class="ax" x="${right}" y="${Y(floor) + 36}" text-anchor="end">Density score</text><text class="ax" x="0" y="8">Survival score</text>`
+  let marks = ""
+  for (const m of list) {
+    const x = X(m.scores.density), y = Y(m.scores.survival), wide = m.title.length * 6.9 + 10
+    const from = Math.max(left + 2, Math.min(right - wide, x - wide / 2))
+    let row = 0
+    while (rows.some(r => r.y === y && r.row === row && r.from < from + wide && from < r.to)) row++
+    rows.push({y, row, from, to: from + wide})
+    // A mark on the lowest line has its name above, clear of the axis numbers.
+    const low = y === Y(floor), ty = low ? y - 14 - row * 19 : y + 30 + row * 19
+    out += `<path class="lead" d="M${x} ${y + 8}V${low ? y : ty - 11}"/>`
+    marks += `<text x="${from + wide / 2}" y="${ty}" text-anchor="middle" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${esc(m.title)}</text>` + point(m, x, y, `${m.title}\nDensity ${one(m.scores.density)}\nSurvival ${one(m.scores.survival)}${pareto(m) ? "\nBest choice" : ""}`, pareto(m))
+  }
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`)
+  svg.innerHTML = out + marks
+}
+
+// Scores with adjustable weights.
+const official = D.weights
+const drawScores = () => {
+  const raw = METRICS.map(k => +$("w-" + k).value), sum = raw.reduce((a, b) => a + b), w = raw.map(v => sum ? v / sum : 0)
+  METRICS.forEach((k, i) => $("o-" + k).textContent = Math.round(w[i] * 100) + "%")
+  const mine = m => m.scores && sum ? Math.exp(METRICS.reduce((t, k, i) => t + w[i] * Math.log(Math.max(1, m.scores[k])), 0)) : null
+  const same = METRICS.every((k, i) => Math.abs(w[i] - official[k]) < .001)
+  const changed = MEDIA.filter(medium => {
+    const list = inMedium(medium), best = Math.max(...list.map(m => mine(m) ?? 0)).toFixed(1)
+    return list.filter(m => mine(m)?.toFixed(1) === best).map(m => m.name).sort().join() !== [...D.winners[medium].balanced].sort().join()
+  })
+  $("weights-note").textContent = !sum ? "Set at least one weight above 0." : same ? "These are the official weights." : changed.length ? `With your weights, the winner changes in: ${changed.map(m => NAMES[m]).join(", ")}.` : "With your weights, every official winner still wins."
+  $("score-table").innerHTML = `<table><thead><tr><th>Method<th class="n">Official score<th class="n">Your score<th class="n">Density<th class="n">Survival<th class="n">Speed</thead>${MEDIA.map(medium => {
+    const list = inMedium(medium).sort((a, b) => (b.balanced ?? -1) - (a.balanced ?? -1)), top = Math.max(...list.map(m => mine(m) ?? 0)).toFixed(1)
+    return `<tbody><tr class="group"><th colspan="6" scope="rowgroup">${label(medium)}</th></tr>${list.map(m => `<tr><th scope="row">${esc(m.title)}</th><td class="n ${D.winners[medium].balanced.includes(m.name) ? "best" : ""}">${one(m.balanced)}</td><td class="n ${sum && mine(m)?.toFixed(1) === top ? "best" : ""}">${one(mine(m))}</td>${METRICS.map(k => `<td class="n">${one(m.scores?.[k])}</td>`).join("")}</tr>`).join("")}</tbody>`
+  }).join("")}</table>`
+}
+for (const k of METRICS) $("w-" + k).addEventListener("input", drawScores)
+$("reset").addEventListener("click", () => { for (const k of METRICS) $("w-" + k).value = official[k] * 100; drawScores() })
+
+// Damage tests.
+const statuses = D.methods.flatMap(m => Object.entries(m.tests).map(([k, v]) => [m, k, v]))
+const failed = statuses.filter(([, , v]) => v !== "pass")
+const failing = [...new Set(failed.map(([m]) => m.title))]
+$("damage-text").textContent = `Each method took five tests at 1, 10 and 100 KB. A filled mark is a pass, in that order of size. ${statuses.length - failed.length} of ${statuses.length} tests passed.${failing.length ? ` Methods with a failure: ${failing.join(", ")}.` : ""}`
+const TESTS = D.test_labels
+$("damage-tables").innerHTML = MEDIA.map(medium => `<div class="scroll" tabindex="0" role="group" aria-label="Damage tests, ${NAMES[medium]}"><table><thead><tr><th>${label(medium)}</th>${D.test_names[medium].map(t => `<th scope="col">${esc(TESTS[t])}</th>`).join("")}</tr></thead><tbody>${inMedium(medium).map(m => `<tr><th scope="row">${esc(m.title)}</th>${D.test_names[medium].map(t => {
+  const got = COUNTS.map(n => m.tests[`${t}/${n}`]), ok = got.filter(v => v === "pass").length
+  return `<td><span class="dots" role="img" aria-label="${got.map((v, i) => SIZES[i] + " " + v).join(", ")}">${got.map(v => `<svg viewBox="-6 -6 12 12"><circle r="4.8" fill="${v === "pass" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.4"/></svg>`).join("")}</span><span class="${ok < 3 ? "fail" : ""}">${ok === 3 ? "Pass" : ok ? `${ok} of 3` : "Fail"}</span></td>`
+}).join("")}</tr>`).join("")}</tbody></table></div>`).join("")
+
+// Show and hide the data.
+const setShow = (id, on) => {
+  $(id).classList.toggle("show", on)
+  document.querySelector(`[data-show=${id}]`).textContent = on ? "Hide the data" : "Show the data"
+  document.querySelector(`[data-show=${id}]`).setAttribute("aria-pressed", on)
+}
+for (const b of document.querySelectorAll("[data-show]")) b.addEventListener("click", () => setShow(b.dataset.show, !$(b.dataset.show).classList.contains("show")))
+
+// Spot the data.
+const hidden = D.methods.filter(m => m.plain_sight)
+$("picks").innerHTML = hidden.map(m => `<button type="button" data-pick="${m.name}">${icon(m.medium)}${esc(m.title)}</button>`).join("")
+const sizeText = m => `1,091 bytes of text in ${m.files > 1 ? m.files + " files" : "one file"} of ${m.bytes.toLocaleString("en-US")} bytes${m.files > 1 ? " together" : ""}.`
+const pick = name => {
+  const m = BY[name]
+  for (const b of $("picks").children) b.setAttribute("aria-pressed", b.dataset.pick === name)
+  setShow("viewer", false)
+  $("v-title").textContent = m.title
+  $("v-sees").textContent = m.sees
+  $("v-how").textContent = m.how
+  $("v-note").textContent = m.note
+  $("v-size").textContent = sizeText(m)
+  $("v-body").replaceChildren($("ex-" + name).content.cloneNode(true))
+  // Bring the chosen button into view inside its strip, without moving the page.
+  const strip = $("picks"), chosen = strip.querySelector("[aria-pressed=true]")
+  strip.scrollLeft = chosen.offsetLeft - strip.offsetLeft - (strip.clientWidth - chosen.offsetWidth) / 2
+}
+$("picks").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.pick) })
+
+// Gallery. The width of each example follows its shape.
+const SPAN = {modem: 6, melody: 6, pixel_video: 4, color_blinks: 4, morse_blinks: 4, pixel_grid: 3, qr_codes: 5, barcodes: 4, emoji: 6, dna: 6, card_decks: 7, rubiks_cube: 5, maze: 12, beads: 7, knots: 5, weaving: 5, origami: 7, midi: 7, mesh: 5}
+for (const medium of MEDIA) {
+  const list = inMedium(medium).filter(m => !m.plain_sight).sort((a, b) => Object.keys(SPAN).indexOf(a.name) - Object.keys(SPAN).indexOf(b.name))
+  if (!list.length) continue
+  const box = document.createElement("div")
+  box.className = "gal"
+  for (const m of list) {
+    const f = document.createElement("figure")
+    f.style.gridColumn = `span ${SPAN[m.name]}`
+    f.append($("ex-" + m.name).content.cloneNode(true))
+    f.insertAdjacentHTML("beforeend", `<figcaption><h3>${esc(m.title)}</h3><p>${esc(m.how)}</p><p class="small">${esc(m.note)} ${esc(sizeText(m))}</p></figcaption>`)
+    box.append(f)
+  }
+  $("gallery").insertAdjacentHTML("beforeend", `<h3>${label(medium)}</h3>`)
+  $("gallery").append(box)
+}
+
+// Blind check.
+const look = (kind, when) => D.blind.filter(r => r.kind === kind && r[when] === "suspicious").length
+const pairs = hidden.map(m => [m, ...["carrier", "control"].map(k => D.blind.find(r => r.method === m.name && r.kind === k))])
+const clean = pairs.filter(([, c]) => c.first_look === "ordinary" && c.closer_look === "ordinary").map(([m]) => m.title)
+$("blind-text").textContent = `Mostly no. An agent that did not know the methods looked at 34 files: these 17 carriers and 17 similar files with no data. At first look, ${look("carrier", "first_look")} carriers and ${look("control", "first_look")} harmless file${look("control", "first_look") === 1 ? "" : "s"} seemed suspicious. After a closer look, it was ${look("carrier", "closer_look")} carriers and ${look("control", "closer_look")} harmless files. Only these carriers looked ordinary both times: ${clean.join(" and ")}.`
+const word = v => v === "suspicious" ? `<span class="fail">Suspicious</span>` : "Ordinary"
+$("blind-table").innerHTML = `<table class="stack"><thead><tr><th>Method<th>With data, first look<th>With data, closer look<th>Without data, first look<th>Without data, closer look<th>Reason after the closer look at the file with data</thead><tbody>${pairs.map(([m, a, b]) => `<tr><th scope="row">${esc(m.title)}</th><td data-l="With data, first look">${word(a.first_look)}</td><td data-l="With data, closer look">${word(a.closer_look)}</td><td data-l="Without data, first look">${word(b.first_look)}</td><td data-l="Without data, closer look">${word(b.closer_look)}</td><td data-l="Reason">${esc(a.closer_reason)}</td></tr>`).join("")}</tbody></table>`
+
+// Efficiency.
+const REFS = {raw: "Raw", gzip: "gzip", base64: "base64", pdf: "PDF"}
+const drawDots = (svg, value, text, better, refs) => {
+  const size = document.querySelector("[name=size]:checked").value, w = svg.clientWidth, left = 136, right = w - 14, row = 24, top = 62
+  const list = D.methods.map(m => [m, value(m.sizes[size])]).sort((a, b) => better * (a[1] - b[1])), all = [...list.map(v => v[1]), ...refs.map(r => r[1])]
+  const lo = Math.floor(Math.log10(Math.min(...all)) + 1e-9), hi = Math.ceil(Math.log10(Math.max(...all))), X = v => left + (Math.log10(v) - lo) / (hi - lo) * (right - left), bottom = top + row * list.length
+  let out = ""
+  const step = (right - left) / (hi - lo) < 64 ? 2 : 1
+  for (let p = lo; p <= hi; p++) out += `<path class="g" d="M${X(10 ** p)} ${top}V${bottom}"/>` + ((p - lo) % step ? "" : `<text class="ax" x="${X(10 ** p)}" y="${bottom + 16}" text-anchor="${p === hi ? "end" : "middle"}">${text(10 ** p)}</text>`)
+  refs.forEach(([name, v], i) => out += `<path class="ref" d="M${X(v)} ${16 + i * 16}V${bottom}"/><text class="ax" x="${X(v) + 5}" y="${20 + i * 16}">${esc(name)} ${v.toFixed(2)}</text>`)
+  list.forEach(([m, v], i) => { const y = top + row * (i + .5); out += `<text x="0" y="${y + 4}">${esc(m.title)}</text>` + point(m, X(v), y, `${m.title}\n${text(v)}`, true) })
+  svg.setAttribute("viewBox", `0 0 ${w} ${bottom + 24}`)
+  svg.innerHTML = out
+}
+const rate = v => v >= 1e6 ? count(v / 1e6) + " MB/s" : v >= 1000 ? count(v / 1000) + " KB/s" : count(v) + " B/s"
+const drawEfficiency = () => {
+  const size = document.querySelector("[name=size]:checked").value, bytes = COUNTS[SIZES.indexOf(size)], r = D.references[size]
+  const refs = [[`Raw ${(r.raw / bytes).toFixed(2)}, gzip`, r.gzip / bytes], ["base64", r.base64 / bytes], ["PDF", r.pdf / bytes]]
+  drawDots($("c-ratio"), s => s.ratio, v => count(v) + "×", 1, refs)
+  drawDots($("c-speed"), s => s.bytes_per_second, rate, -1, [])
+  $("eff-table").innerHTML = `<table><thead><tr><th>Method<th class="n">Carrier bytes<th class="n">Bytes for each data byte<th class="n">Encode, seconds<th class="n">Decode, seconds<th class="n">Speed</thead><tbody>${D.methods.map(m => { const s = m.sizes[size]; return `<tr><th scope="row">${esc(m.title)}</th><td class="n">${s.carrier_bytes.toLocaleString("en-US")}</td><td class="n">${count(s.ratio)}</td><td class="n">${s.encode_s.toFixed(3)}</td><td class="n">${s.decode_s.toFixed(3)}</td><td class="n">${rate(s.bytes_per_second)}</td></tr>` }).join("")}${Object.entries(REFS).map(([k, n]) => `<tr><th scope="row">${n} (reference)</th><td class="n">${r[k].toLocaleString("en-US")}</td><td class="n">${count(r[k] / bytes)}</td><td class="n" colspan="3">not measured</td></tr>`).join("")}</tbody></table>`
+}
+for (const i of document.querySelectorAll("[name=size]")) i.addEventListener("change", drawEfficiency)
+
+$("award-text").textContent = D.award ? `The award goes to ${BY[D.award].title}. ${BY[D.award].how} This is one person's choice, not a score.` : "Not chosen yet. A person will choose this winner. No score decides it."
+
+// Theme.
+const dark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches
+const nameTheme = () => $("theme").textContent = dark() ? "Light theme" : "Dark theme"
+$("theme").addEventListener("click", () => {
+  const next = dark() ? "light" : "dark"
+  document.documentElement.dataset.theme = next
+  try { localStorage.setItem("cds-theme", next) } catch {}
+})
+new MutationObserver(nameTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]})
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", nameTheme)
+
+nameTheme()
+drawScores()
+pick("bookshelf")
+let width = 0
+const draw = () => { if (innerWidth === width) return; width = innerWidth; document.querySelectorAll("[data-medium]").forEach(drawMap); drawEfficiency() }
+addEventListener("resize", draw)
+draw()
+}
+</script>
+__RESTORE__
+</body>
+</html>
