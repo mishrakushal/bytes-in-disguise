@@ -22,7 +22,7 @@
   "card_decks": {"how": "A pack of 52 cards has about 2 to the power 225.6 possible orders. One order holds 225 bits.", "note": "The file holds card names. The faces here are drawn from it."},
   "rubiks_cube": {"how": "One scrambled cube has about 43 quintillion states. One cube holds 65 bits.", "note": "The file holds letters. The unfolded cubes here are drawn from it."},
   "maze": {"how": "Every cell has one wall, above it or to its left. That choice is one bit, and the maze always has a solution.", "note": "This rule gives the maze a visible diagonal direction."},
-  "sudoku": {"sees": "Pages of solved sudoku grids.", "how": "There are about 2 to the power 72.5 valid grids. The grid that is printed holds 71 bits.", "note": "The grids are solved, not puzzles. The method stops at about 170 KB."},
+  "sudoku": {"sees": "Pages of solved sudoku grids.", "how": "There are about 2 to the power 72.5 valid grids. The grid that is printed holds 71 bits.", "note": "The grids are solved, not puzzles. The method stops at about 168 KB."},
   "knitting": {"sees": "A written knitting pattern, one round on each line.", "how": "The choice of stitches is the data. Each panel of 10 stitches holds 14 bits, and the stitch count stays constant.", "note": "The stitches are random, so the fabric has no motif."},
   "beads": {"how": "Each bead has one of 26 colours and is opaque or frosted. The order of the beads is the data.", "note": "The file holds letters. The strings here are drawn from it."},
   "weaving": {"how": "The data is which of 256 threads lift for each row of the cloth.", "note": "Without its legend, the file looks like a list of hexadecimal numbers. The cloth here is drawn from it."},

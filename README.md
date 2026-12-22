@@ -1,6 +1,6 @@
 # Creative data storage
 
-Any medium with states that you can tell apart can store a file. This project stores files in 36 of them, such as bird song, chess games, knitting patterns and sudoku grids. Every method gives back every byte.
+Any medium with states that you can tell apart can store a file. This project stores files in 36 of them, such as bird song, chess games, knitting patterns and sudoku grids. Every method gives back every byte, up to the file sizes under [Limits](#limits).
 
 A benchmark compares the methods. Its rules were fixed before the official run. `dashboard/index.html` shows the results and a small example of each method. It is one file, and you can open it without a server or a network connection.
 
