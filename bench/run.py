@@ -63,8 +63,8 @@ def main() -> int:
     raw: dict[str, Any] = {
         "commit": _git("rev-parse", "HEAD").strip(),
         "date": datetime.date.today().isoformat(),
-        "platform": f"{platform.system()} {platform.machine()}, Python {platform.python_version()}, "
-        f"ffmpeg {_ffmpeg_version()}",
+        "platform": f"{platform.system()} {platform.machine()}, "
+        f"Python {platform.python_version()}, ffmpeg {_ffmpeg_version()}",
         "references": {label: _references(size) for label, size in spec.SIZES.items()},
     }
     sizes = sorted(spec.SIZES.values(), reverse=True)
