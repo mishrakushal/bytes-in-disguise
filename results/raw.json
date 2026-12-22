@@ -1,0 +1,10075 @@
+{
+ "commit": "09bb0a121a94ce072d6a58e683ad8848c9364773",
+ "date": "2026-12-22",
+ "platform": "Darwin arm64, Python 3.13.18, ffmpeg 9.1",
+ "references": {
+  "1 KB": {
+   "raw": 1000,
+   "base64": 1336,
+   "gzip": 1023,
+   "pdf": 12995
+  },
+  "10 KB": {
+   "raw": 10000,
+   "base64": 13336,
+   "gzip": 10023,
+   "pdf": 118429
+  },
+  "100 KB": {
+   "raw": 100000,
+   "base64": 133336,
+   "gzip": 100053,
+   "pdf": 1171804
+  }
+ },
+ "eligibility": [
+  {
+   "method": "modem",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1464492
+  },
+  {
+   "method": "modem",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1464492
+  },
+  {
+   "method": "modem",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1464492
+  },
+  {
+   "method": "modem",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1464492
+  },
+  {
+   "method": "melody",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 50298924
+  },
+  {
+   "method": "melody",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 50298924
+  },
+  {
+   "method": "melody",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 50298924
+  },
+  {
+   "method": "melody",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 50298924
+  },
+  {
+   "method": "bird_song",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 32100114
+  },
+  {
+   "method": "bird_song",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 32100114
+  },
+  {
+   "method": "bird_song",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 32100114
+  },
+  {
+   "method": "bird_song",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 32100114
+  },
+  {
+   "method": "pixel_video",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 315650
+  },
+  {
+   "method": "pixel_video",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 316134
+  },
+  {
+   "method": "pixel_video",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 316189
+  },
+  {
+   "method": "pixel_video",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 315895
+  },
+  {
+   "method": "color_blinks",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 480646
+  },
+  {
+   "method": "color_blinks",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 479138
+  },
+  {
+   "method": "color_blinks",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 478590
+  },
+  {
+   "method": "color_blinks",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 479974
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1123646
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1175997
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1124721
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1120733
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 6356421
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 6362931
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 6355691
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 6366323
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 176981
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 176956
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 176864
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 177070
+  },
+  {
+   "method": "qr_codes",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 215495
+  },
+  {
+   "method": "qr_codes",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 215092
+  },
+  {
+   "method": "qr_codes",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 215247
+  },
+  {
+   "method": "qr_codes",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 215392
+  },
+  {
+   "method": "barcodes",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 296000
+  },
+  {
+   "method": "barcodes",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 295947
+  },
+  {
+   "method": "barcodes",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 295985
+  },
+  {
+   "method": "barcodes",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 296058
+  },
+  {
+   "method": "landscape",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1023810
+  },
+  {
+   "method": "landscape",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1023914
+  },
+  {
+   "method": "landscape",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1024484
+  },
+  {
+   "method": "landscape",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1024124
+  },
+  {
+   "method": "bookshelf",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4119029
+  },
+  {
+   "method": "bookshelf",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4121195
+  },
+  {
+   "method": "bookshelf",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4122751
+  },
+  {
+   "method": "bookshelf",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4122596
+  },
+  {
+   "method": "emoji",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 372253
+  },
+  {
+   "method": "emoji",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 372220
+  },
+  {
+   "method": "emoji",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 372201
+  },
+  {
+   "method": "emoji",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 372272
+  },
+  {
+   "method": "zero_width",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 497267
+  },
+  {
+   "method": "zero_width",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 497290
+  },
+  {
+   "method": "zero_width",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 497498
+  },
+  {
+   "method": "zero_width",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 497391
+  },
+  {
+   "method": "word_story",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1078113
+  },
+  {
+   "method": "word_story",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1077231
+  },
+  {
+   "method": "word_story",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1077621
+  },
+  {
+   "method": "word_story",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1077080
+  },
+  {
+   "method": "dna",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 524200
+  },
+  {
+   "method": "dna",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 524200
+  },
+  {
+   "method": "dna",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 524200
+  },
+  {
+   "method": "dna",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 524200
+  },
+  {
+   "method": "typography",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1356894
+  },
+  {
+   "method": "typography",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1356894
+  },
+  {
+   "method": "typography",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1356894
+  },
+  {
+   "method": "typography",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1356894
+  },
+  {
+   "method": "recipes",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 3325723
+  },
+  {
+   "method": "recipes",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 3324521
+  },
+  {
+   "method": "recipes",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 3325518
+  },
+  {
+   "method": "recipes",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 3323479
+  },
+  {
+   "method": "source_code",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2509459
+  },
+  {
+   "method": "source_code",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2507763
+  },
+  {
+   "method": "source_code",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2509943
+  },
+  {
+   "method": "source_code",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2507226
+  },
+  {
+   "method": "chess_games",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1590778
+  },
+  {
+   "method": "chess_games",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1591364
+  },
+  {
+   "method": "chess_games",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1591084
+  },
+  {
+   "method": "chess_games",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1593399
+  },
+  {
+   "method": "card_decks",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 726648
+  },
+  {
+   "method": "card_decks",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 726648
+  },
+  {
+   "method": "card_decks",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 726648
+  },
+  {
+   "method": "card_decks",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 726648
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1280345
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1280345
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1280345
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1280345
+  },
+  {
+   "method": "maze",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4006398
+  },
+  {
+   "method": "maze",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4011369
+  },
+  {
+   "method": "maze",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4005368
+  },
+  {
+   "method": "maze",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 4011284
+  },
+  {
+   "method": "sudoku",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2105208
+  },
+  {
+   "method": "sudoku",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2105208
+  },
+  {
+   "method": "sudoku",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2105208
+  },
+  {
+   "method": "sudoku",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2105208
+  },
+  {
+   "method": "knitting",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2189611
+  },
+  {
+   "method": "knitting",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2189232
+  },
+  {
+   "method": "knitting",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2189752
+  },
+  {
+   "method": "knitting",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 2188357
+  },
+  {
+   "method": "beads",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 191990
+  },
+  {
+   "method": "beads",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 191990
+  },
+  {
+   "method": "beads",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 191990
+  },
+  {
+   "method": "beads",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 191990
+  },
+  {
+   "method": "weaving",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 261488
+  },
+  {
+   "method": "weaving",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 261488
+  },
+  {
+   "method": "weaving",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 261488
+  },
+  {
+   "method": "weaving",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 261488
+  },
+  {
+   "method": "knots",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 292058
+  },
+  {
+   "method": "knots",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 292058
+  },
+  {
+   "method": "knots",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 292058
+  },
+  {
+   "method": "knots",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 292058
+  },
+  {
+   "method": "origami",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 600369
+  },
+  {
+   "method": "origami",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 600369
+  },
+  {
+   "method": "origami",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 600369
+  },
+  {
+   "method": "origami",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 600369
+  },
+  {
+   "method": "midi",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 949406
+  },
+  {
+   "method": "midi",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 949406
+  },
+  {
+   "method": "midi",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 949406
+  },
+  {
+   "method": "midi",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 949406
+  },
+  {
+   "method": "gpx",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1651599
+  },
+  {
+   "method": "gpx",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1651599
+  },
+  {
+   "method": "gpx",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1651599
+  },
+  {
+   "method": "gpx",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1651599
+  },
+  {
+   "method": "calendar",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 13097586
+  },
+  {
+   "method": "calendar",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 13097597
+  },
+  {
+   "method": "calendar",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 13097641
+  },
+  {
+   "method": "calendar",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 13096632
+  },
+  {
+   "method": "mesh",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1017472
+  },
+  {
+   "method": "mesh",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1017481
+  },
+  {
+   "method": "mesh",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1017475
+  },
+  {
+   "method": "mesh",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1017460
+  },
+  {
+   "method": "star_map",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1172983
+  },
+  {
+   "method": "star_map",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1173089
+  },
+  {
+   "method": "star_map",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1172964
+  },
+  {
+   "method": "star_map",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1172980
+  },
+  {
+   "method": "file_metadata",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 9113600
+  },
+  {
+   "method": "file_metadata",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 9113600
+  },
+  {
+   "method": "file_metadata",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 9113600
+  },
+  {
+   "method": "file_metadata",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 9113600
+  },
+  {
+   "method": "weather_log",
+   "kind": "random",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1499933
+  },
+  {
+   "method": "weather_log",
+   "kind": "text",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1499922
+  },
+  {
+   "method": "weather_log",
+   "kind": "json",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1499928
+  },
+  {
+   "method": "weather_log",
+   "kind": "zeros",
+   "size": 100000,
+   "status": "pass",
+   "carrier_bytes": 1499922
+  },
+  {
+   "method": "modem",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 173100
+  },
+  {
+   "method": "modem",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 173100
+  },
+  {
+   "method": "modem",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 173100
+  },
+  {
+   "method": "modem",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 173100
+  },
+  {
+   "method": "melody",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 5073964
+  },
+  {
+   "method": "melody",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 5073964
+  },
+  {
+   "method": "melody",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 5073964
+  },
+  {
+   "method": "melody",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 5073964
+  },
+  {
+   "method": "bird_song",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 3269874
+  },
+  {
+   "method": "bird_song",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 3269874
+  },
+  {
+   "method": "bird_song",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 3269874
+  },
+  {
+   "method": "bird_song",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 3269874
+  },
+  {
+   "method": "pixel_video",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 31626
+  },
+  {
+   "method": "pixel_video",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 31523
+  },
+  {
+   "method": "pixel_video",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 31942
+  },
+  {
+   "method": "pixel_video",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 31527
+  },
+  {
+   "method": "color_blinks",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 73833
+  },
+  {
+   "method": "color_blinks",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 73682
+  },
+  {
+   "method": "color_blinks",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 74504
+  },
+  {
+   "method": "color_blinks",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 73814
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 138954
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 139225
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 139767
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 139709
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 634785
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 634201
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 634993
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 634534
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 18815
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 18796
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 18853
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 18828
+  },
+  {
+   "method": "qr_codes",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 22744
+  },
+  {
+   "method": "qr_codes",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 22752
+  },
+  {
+   "method": "qr_codes",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 22631
+  },
+  {
+   "method": "qr_codes",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 22750
+  },
+  {
+   "method": "barcodes",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29965
+  },
+  {
+   "method": "barcodes",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29994
+  },
+  {
+   "method": "barcodes",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29970
+  },
+  {
+   "method": "barcodes",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29964
+  },
+  {
+   "method": "landscape",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 111055
+  },
+  {
+   "method": "landscape",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 110958
+  },
+  {
+   "method": "landscape",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 110998
+  },
+  {
+   "method": "landscape",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 110832
+  },
+  {
+   "method": "bookshelf",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 425031
+  },
+  {
+   "method": "bookshelf",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 424643
+  },
+  {
+   "method": "bookshelf",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 424418
+  },
+  {
+   "method": "bookshelf",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 424070
+  },
+  {
+   "method": "emoji",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 37935
+  },
+  {
+   "method": "emoji",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 37960
+  },
+  {
+   "method": "emoji",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 37942
+  },
+  {
+   "method": "emoji",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 37965
+  },
+  {
+   "method": "zero_width",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 50798
+  },
+  {
+   "method": "zero_width",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 50784
+  },
+  {
+   "method": "zero_width",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 50786
+  },
+  {
+   "method": "zero_width",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 50803
+  },
+  {
+   "method": "word_story",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 108953
+  },
+  {
+   "method": "word_story",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 108923
+  },
+  {
+   "method": "word_story",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 109351
+  },
+  {
+   "method": "word_story",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 108864
+  },
+  {
+   "method": "dna",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 53400
+  },
+  {
+   "method": "dna",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 53400
+  },
+  {
+   "method": "dna",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 53400
+  },
+  {
+   "method": "dna",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 53400
+  },
+  {
+   "method": "typography",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 139108
+  },
+  {
+   "method": "typography",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 139108
+  },
+  {
+   "method": "typography",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 139108
+  },
+  {
+   "method": "typography",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 139108
+  },
+  {
+   "method": "recipes",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 335261
+  },
+  {
+   "method": "recipes",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 335186
+  },
+  {
+   "method": "recipes",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 334931
+  },
+  {
+   "method": "recipes",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 335560
+  },
+  {
+   "method": "source_code",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 252680
+  },
+  {
+   "method": "source_code",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 253186
+  },
+  {
+   "method": "source_code",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 252680
+  },
+  {
+   "method": "source_code",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 253053
+  },
+  {
+   "method": "chess_games",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 161043
+  },
+  {
+   "method": "chess_games",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 160746
+  },
+  {
+   "method": "chess_games",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 160808
+  },
+  {
+   "method": "chess_games",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 160871
+  },
+  {
+   "method": "card_decks",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 73476
+  },
+  {
+   "method": "card_decks",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 73476
+  },
+  {
+   "method": "card_decks",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 73476
+  },
+  {
+   "method": "card_decks",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 73476
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 128865
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 128865
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 128865
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 128865
+  },
+  {
+   "method": "maze",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 402813
+  },
+  {
+   "method": "maze",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 401820
+  },
+  {
+   "method": "maze",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 401806
+  },
+  {
+   "method": "maze",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 402398
+  },
+  {
+   "method": "sudoku",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 210655
+  },
+  {
+   "method": "sudoku",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 210655
+  },
+  {
+   "method": "sudoku",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 210655
+  },
+  {
+   "method": "sudoku",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 210655
+  },
+  {
+   "method": "knitting",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 220234
+  },
+  {
+   "method": "knitting",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 220417
+  },
+  {
+   "method": "knitting",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 220062
+  },
+  {
+   "method": "knitting",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 219945
+  },
+  {
+   "method": "beads",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 19536
+  },
+  {
+   "method": "beads",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 19536
+  },
+  {
+   "method": "beads",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 19536
+  },
+  {
+   "method": "beads",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 19536
+  },
+  {
+   "method": "weaving",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 26578
+  },
+  {
+   "method": "weaving",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 26578
+  },
+  {
+   "method": "weaving",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 26578
+  },
+  {
+   "method": "weaving",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 26578
+  },
+  {
+   "method": "knots",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29628
+  },
+  {
+   "method": "knots",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29628
+  },
+  {
+   "method": "knots",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29628
+  },
+  {
+   "method": "knots",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 29628
+  },
+  {
+   "method": "origami",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 60513
+  },
+  {
+   "method": "origami",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 60513
+  },
+  {
+   "method": "origami",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 60513
+  },
+  {
+   "method": "origami",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 60513
+  },
+  {
+   "method": "midi",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 95774
+  },
+  {
+   "method": "midi",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 95774
+  },
+  {
+   "method": "midi",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 95774
+  },
+  {
+   "method": "midi",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 95774
+  },
+  {
+   "method": "gpx",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 165599
+  },
+  {
+   "method": "gpx",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 165599
+  },
+  {
+   "method": "gpx",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 165599
+  },
+  {
+   "method": "gpx",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 165599
+  },
+  {
+   "method": "calendar",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 1309076
+  },
+  {
+   "method": "calendar",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 1308966
+  },
+  {
+   "method": "calendar",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 1308714
+  },
+  {
+   "method": "calendar",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 1308924
+  },
+  {
+   "method": "mesh",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 93709
+  },
+  {
+   "method": "mesh",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 93722
+  },
+  {
+   "method": "mesh",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 93717
+  },
+  {
+   "method": "mesh",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 93715
+  },
+  {
+   "method": "star_map",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 119924
+  },
+  {
+   "method": "star_map",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 119918
+  },
+  {
+   "method": "star_map",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 119936
+  },
+  {
+   "method": "star_map",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 119951
+  },
+  {
+   "method": "file_metadata",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 921600
+  },
+  {
+   "method": "file_metadata",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 921600
+  },
+  {
+   "method": "file_metadata",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 921600
+  },
+  {
+   "method": "file_metadata",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 921600
+  },
+  {
+   "method": "weather_log",
+   "kind": "random",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 147872
+  },
+  {
+   "method": "weather_log",
+   "kind": "text",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 147862
+  },
+  {
+   "method": "weather_log",
+   "kind": "json",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 147864
+  },
+  {
+   "method": "weather_log",
+   "kind": "zeros",
+   "size": 10000,
+   "status": "pass",
+   "carrier_bytes": 147872
+  },
+  {
+   "method": "modem",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 42924
+  },
+  {
+   "method": "modem",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 42924
+  },
+  {
+   "method": "modem",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 42924
+  },
+  {
+   "method": "modem",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 42924
+  },
+  {
+   "method": "melody",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 558124
+  },
+  {
+   "method": "melody",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 558124
+  },
+  {
+   "method": "melody",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 558124
+  },
+  {
+   "method": "melody",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 558124
+  },
+  {
+   "method": "bird_song",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 397011
+  },
+  {
+   "method": "bird_song",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 397011
+  },
+  {
+   "method": "bird_song",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 397011
+  },
+  {
+   "method": "bird_song",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 397011
+  },
+  {
+   "method": "pixel_video",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4246
+  },
+  {
+   "method": "pixel_video",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4112
+  },
+  {
+   "method": "pixel_video",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4142
+  },
+  {
+   "method": "pixel_video",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4249
+  },
+  {
+   "method": "color_blinks",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 22597
+  },
+  {
+   "method": "color_blinks",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 22481
+  },
+  {
+   "method": "color_blinks",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 22293
+  },
+  {
+   "method": "color_blinks",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 22458
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 45848
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 45572
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 45701
+  },
+  {
+   "method": "morse_blinks",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 45664
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 80069
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 78577
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 79389
+  },
+  {
+   "method": "christmas_lights",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 79253
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2155
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2150
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2147
+  },
+  {
+   "method": "pixel_grid",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2130
+  },
+  {
+   "method": "qr_codes",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4183
+  },
+  {
+   "method": "qr_codes",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4212
+  },
+  {
+   "method": "qr_codes",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4281
+  },
+  {
+   "method": "qr_codes",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4110
+  },
+  {
+   "method": "barcodes",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3529
+  },
+  {
+   "method": "barcodes",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3522
+  },
+  {
+   "method": "barcodes",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3521
+  },
+  {
+   "method": "barcodes",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3523
+  },
+  {
+   "method": "landscape",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18068
+  },
+  {
+   "method": "landscape",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18164
+  },
+  {
+   "method": "landscape",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18110
+  },
+  {
+   "method": "landscape",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18144
+  },
+  {
+   "method": "bookshelf",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 74940
+  },
+  {
+   "method": "bookshelf",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 75720
+  },
+  {
+   "method": "bookshelf",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 75298
+  },
+  {
+   "method": "bookshelf",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 75217
+  },
+  {
+   "method": "emoji",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4699
+  },
+  {
+   "method": "emoji",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4700
+  },
+  {
+   "method": "emoji",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4695
+  },
+  {
+   "method": "emoji",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 4689
+  },
+  {
+   "method": "zero_width",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6369
+  },
+  {
+   "method": "zero_width",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6372
+  },
+  {
+   "method": "zero_width",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6369
+  },
+  {
+   "method": "zero_width",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6358
+  },
+  {
+   "method": "word_story",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12923
+  },
+  {
+   "method": "word_story",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12793
+  },
+  {
+   "method": "word_story",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12909
+  },
+  {
+   "method": "word_story",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12887
+  },
+  {
+   "method": "dna",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6600
+  },
+  {
+   "method": "dna",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6600
+  },
+  {
+   "method": "dna",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6600
+  },
+  {
+   "method": "dna",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6600
+  },
+  {
+   "method": "typography",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 19255
+  },
+  {
+   "method": "typography",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 19255
+  },
+  {
+   "method": "typography",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 19255
+  },
+  {
+   "method": "typography",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 19255
+  },
+  {
+   "method": "recipes",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 37121
+  },
+  {
+   "method": "recipes",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 37175
+  },
+  {
+   "method": "recipes",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 36823
+  },
+  {
+   "method": "recipes",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 37456
+  },
+  {
+   "method": "source_code",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 28138
+  },
+  {
+   "method": "source_code",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 28116
+  },
+  {
+   "method": "source_code",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 28034
+  },
+  {
+   "method": "source_code",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 28149
+  },
+  {
+   "method": "chess_games",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18320
+  },
+  {
+   "method": "chess_games",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18261
+  },
+  {
+   "method": "chess_games",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18207
+  },
+  {
+   "method": "chess_games",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 18205
+  },
+  {
+   "method": "card_decks",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 7956
+  },
+  {
+   "method": "card_decks",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 7956
+  },
+  {
+   "method": "card_decks",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 7956
+  },
+  {
+   "method": "card_decks",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 7956
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 13145
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 13145
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 13145
+  },
+  {
+   "method": "rubiks_cube",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 13145
+  },
+  {
+   "method": "maze",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 43323
+  },
+  {
+   "method": "maze",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 43200
+  },
+  {
+   "method": "maze",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 43140
+  },
+  {
+   "method": "maze",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 43570
+  },
+  {
+   "method": "sudoku",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 21594
+  },
+  {
+   "method": "sudoku",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 21594
+  },
+  {
+   "method": "sudoku",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 21594
+  },
+  {
+   "method": "sudoku",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 21594
+  },
+  {
+   "method": "knitting",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 23690
+  },
+  {
+   "method": "knitting",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 23536
+  },
+  {
+   "method": "knitting",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 23565
+  },
+  {
+   "method": "knitting",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 23500
+  },
+  {
+   "method": "beads",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2378
+  },
+  {
+   "method": "beads",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2378
+  },
+  {
+   "method": "beads",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2378
+  },
+  {
+   "method": "beads",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 2378
+  },
+  {
+   "method": "weaving",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3113
+  },
+  {
+   "method": "weaving",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3113
+  },
+  {
+   "method": "weaving",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3113
+  },
+  {
+   "method": "weaving",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3113
+  },
+  {
+   "method": "knots",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3518
+  },
+  {
+   "method": "knots",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3518
+  },
+  {
+   "method": "knots",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3518
+  },
+  {
+   "method": "knots",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 3518
+  },
+  {
+   "method": "origami",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6801
+  },
+  {
+   "method": "origami",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6801
+  },
+  {
+   "method": "origami",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6801
+  },
+  {
+   "method": "origami",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 6801
+  },
+  {
+   "method": "midi",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 10886
+  },
+  {
+   "method": "midi",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 10886
+  },
+  {
+   "method": "midi",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 10886
+  },
+  {
+   "method": "midi",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 10886
+  },
+  {
+   "method": "gpx",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 17349
+  },
+  {
+   "method": "gpx",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 17349
+  },
+  {
+   "method": "gpx",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 17349
+  },
+  {
+   "method": "gpx",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 17349
+  },
+  {
+   "method": "calendar",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 133707
+  },
+  {
+   "method": "calendar",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 133695
+  },
+  {
+   "method": "calendar",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 133807
+  },
+  {
+   "method": "calendar",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 133735
+  },
+  {
+   "method": "mesh",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 8825
+  },
+  {
+   "method": "mesh",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 8825
+  },
+  {
+   "method": "mesh",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 8825
+  },
+  {
+   "method": "mesh",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 8824
+  },
+  {
+   "method": "star_map",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12567
+  },
+  {
+   "method": "star_map",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12559
+  },
+  {
+   "method": "star_map",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12576
+  },
+  {
+   "method": "star_map",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 12570
+  },
+  {
+   "method": "file_metadata",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 102400
+  },
+  {
+   "method": "file_metadata",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 102400
+  },
+  {
+   "method": "file_metadata",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 102400
+  },
+  {
+   "method": "file_metadata",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 102400
+  },
+  {
+   "method": "weather_log",
+   "kind": "random",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 15427
+  },
+  {
+   "method": "weather_log",
+   "kind": "text",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 15427
+  },
+  {
+   "method": "weather_log",
+   "kind": "json",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 15427
+  },
+  {
+   "method": "weather_log",
+   "kind": "zeros",
+   "size": 1000,
+   "status": "pass",
+   "carrier_bytes": 15427
+  }
+ ],
+ "survival": [
+  {
+   "method": "modem",
+   "test": "mp3_128",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "aac_96",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "resample_22050",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "noise_20db",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "cut_first_half_second",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "mp3_128",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "aac_96",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "resample_22050",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "noise_20db",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "cut_first_half_second",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "mp3_128",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "aac_96",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "resample_22050",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "noise_20db",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "cut_first_half_second",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "h264_crf23",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "h264_crf28_half",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "vp9_crf32",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "fps_24",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "drop_1pct_frames",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "h264_crf23",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "h264_crf28_half",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "vp9_crf32",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "fps_24",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "drop_1pct_frames",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "h264_crf23",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "h264_crf28_half",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "vp9_crf32",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "fps_24",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "drop_1pct_frames",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "h264_crf23",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "h264_crf28_half",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "vp9_crf32",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "fps_24",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "drop_1pct_frames",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "jpeg_75",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "resize_50",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "noise_8",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "contrast_85",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "crop_2pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "jpeg_75",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "resize_50",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "noise_8",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "contrast_85",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "crop_2pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "jpeg_75",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "resize_50",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "noise_8",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "contrast_85",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "crop_2pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "jpeg_75",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "resize_50",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "noise_8",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "contrast_85",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "crop_2pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "jpeg_75",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "resize_50",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "noise_8",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "contrast_85",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "crop_2pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "plain_copy",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "nfkc",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "lowercase",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "rewrap_80",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "delete_1pct_block",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "plain_copy",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "nfkc",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "lowercase",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "rewrap_80",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "delete_1pct_block",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "plain_copy",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "nfkc",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "lowercase",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "rewrap_80",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "delete_1pct_block",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "plain_copy",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "nfkc",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "lowercase",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "rewrap_80",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "delete_1pct_block",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "plain_copy",
+   "size": 100000,
+   "status": "fail"
+  },
+  {
+   "method": "typography",
+   "test": "nfkc",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "lowercase",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "rewrap_80",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "delete_1pct_block",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "plain_copy",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "nfkc",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "lowercase",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "rewrap_80",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "delete_1pct_block",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "plain_copy",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "nfkc",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "lowercase",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "rewrap_80",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "delete_1pct_block",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "change_symbol",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "remove",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "duplicate",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "swap",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "cut_last_5pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "resave",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "remove_1pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "shuffle",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "round_numbers",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "strip_names",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "resave",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "remove_1pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "shuffle",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "round_numbers",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "strip_names",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "resave",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "remove_1pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "shuffle",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "round_numbers",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "strip_names",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "resave",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "remove_1pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "shuffle",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "round_numbers",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "strip_names",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "resave",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "remove_1pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "shuffle",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "round_numbers",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "strip_names",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "resave",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "remove_1pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "shuffle",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "round_numbers",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "strip_names",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "resave",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "remove_1pct",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "shuffle",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "round_numbers",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "strip_names",
+   "size": 100000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "mp3_128",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "aac_96",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "resample_22050",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "noise_20db",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "cut_first_half_second",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "mp3_128",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "aac_96",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "resample_22050",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "noise_20db",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "cut_first_half_second",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "mp3_128",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "aac_96",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "resample_22050",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "noise_20db",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "cut_first_half_second",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "h264_crf23",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "h264_crf28_half",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "vp9_crf32",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "fps_24",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "drop_1pct_frames",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "h264_crf23",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "h264_crf28_half",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "vp9_crf32",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "fps_24",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "drop_1pct_frames",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "h264_crf23",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "h264_crf28_half",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "vp9_crf32",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "fps_24",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "drop_1pct_frames",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "h264_crf23",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "h264_crf28_half",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "vp9_crf32",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "fps_24",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "drop_1pct_frames",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "jpeg_75",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "resize_50",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "noise_8",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "contrast_85",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "crop_2pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "jpeg_75",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "resize_50",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "noise_8",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "contrast_85",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "crop_2pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "jpeg_75",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "resize_50",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "noise_8",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "contrast_85",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "crop_2pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "jpeg_75",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "resize_50",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "noise_8",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "contrast_85",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "crop_2pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "jpeg_75",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "resize_50",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "noise_8",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "contrast_85",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "crop_2pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "plain_copy",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "nfkc",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "lowercase",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "rewrap_80",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "delete_1pct_block",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "plain_copy",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "nfkc",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "lowercase",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "rewrap_80",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "delete_1pct_block",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "plain_copy",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "nfkc",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "lowercase",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "rewrap_80",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "delete_1pct_block",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "plain_copy",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "nfkc",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "lowercase",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "rewrap_80",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "delete_1pct_block",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "plain_copy",
+   "size": 10000,
+   "status": "fail"
+  },
+  {
+   "method": "typography",
+   "test": "nfkc",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "lowercase",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "rewrap_80",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "delete_1pct_block",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "plain_copy",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "nfkc",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "lowercase",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "rewrap_80",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "delete_1pct_block",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "plain_copy",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "nfkc",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "lowercase",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "rewrap_80",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "delete_1pct_block",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "change_symbol",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "remove",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "duplicate",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "swap",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "cut_last_5pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "resave",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "remove_1pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "shuffle",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "round_numbers",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "strip_names",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "resave",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "remove_1pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "shuffle",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "round_numbers",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "strip_names",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "resave",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "remove_1pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "shuffle",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "round_numbers",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "strip_names",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "resave",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "remove_1pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "shuffle",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "round_numbers",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "strip_names",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "resave",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "remove_1pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "shuffle",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "round_numbers",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "strip_names",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "resave",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "remove_1pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "shuffle",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "round_numbers",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "strip_names",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "resave",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "remove_1pct",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "shuffle",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "round_numbers",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "strip_names",
+   "size": 10000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "mp3_128",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "aac_96",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "resample_22050",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "noise_20db",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "modem",
+   "test": "cut_first_half_second",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "mp3_128",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "aac_96",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "resample_22050",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "noise_20db",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "melody",
+   "test": "cut_first_half_second",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "mp3_128",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "aac_96",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "resample_22050",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "noise_20db",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bird_song",
+   "test": "cut_first_half_second",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "h264_crf23",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "h264_crf28_half",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "vp9_crf32",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "fps_24",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_video",
+   "test": "drop_1pct_frames",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "h264_crf23",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "h264_crf28_half",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "vp9_crf32",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "fps_24",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "color_blinks",
+   "test": "drop_1pct_frames",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "h264_crf23",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "h264_crf28_half",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "vp9_crf32",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "fps_24",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "morse_blinks",
+   "test": "drop_1pct_frames",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "h264_crf23",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "h264_crf28_half",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "vp9_crf32",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "fps_24",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "christmas_lights",
+   "test": "drop_1pct_frames",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "jpeg_75",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "resize_50",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "noise_8",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "contrast_85",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "pixel_grid",
+   "test": "crop_2pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "jpeg_75",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "resize_50",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "noise_8",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "contrast_85",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "qr_codes",
+   "test": "crop_2pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "jpeg_75",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "resize_50",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "noise_8",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "contrast_85",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "barcodes",
+   "test": "crop_2pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "jpeg_75",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "resize_50",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "noise_8",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "contrast_85",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "landscape",
+   "test": "crop_2pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "jpeg_75",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "resize_50",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "noise_8",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "contrast_85",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "bookshelf",
+   "test": "crop_2pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "plain_copy",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "nfkc",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "lowercase",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "rewrap_80",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "emoji",
+   "test": "delete_1pct_block",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "plain_copy",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "nfkc",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "lowercase",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "rewrap_80",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "zero_width",
+   "test": "delete_1pct_block",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "plain_copy",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "nfkc",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "lowercase",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "rewrap_80",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "word_story",
+   "test": "delete_1pct_block",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "plain_copy",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "nfkc",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "lowercase",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "rewrap_80",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "dna",
+   "test": "delete_1pct_block",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "plain_copy",
+   "size": 1000,
+   "status": "fail"
+  },
+  {
+   "method": "typography",
+   "test": "nfkc",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "lowercase",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "rewrap_80",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "typography",
+   "test": "delete_1pct_block",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "plain_copy",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "nfkc",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "lowercase",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "rewrap_80",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "recipes",
+   "test": "delete_1pct_block",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "plain_copy",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "nfkc",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "lowercase",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "rewrap_80",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "source_code",
+   "test": "delete_1pct_block",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "chess_games",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "card_decks",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "rubiks_cube",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "maze",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "sudoku",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knitting",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "beads",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weaving",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "knots",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "change_symbol",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "remove",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "duplicate",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "swap",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "origami",
+   "test": "cut_last_5pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "resave",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "remove_1pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "shuffle",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "round_numbers",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "midi",
+   "test": "strip_names",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "resave",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "remove_1pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "shuffle",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "round_numbers",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "gpx",
+   "test": "strip_names",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "resave",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "remove_1pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "shuffle",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "round_numbers",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "calendar",
+   "test": "strip_names",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "resave",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "remove_1pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "shuffle",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "round_numbers",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "mesh",
+   "test": "strip_names",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "resave",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "remove_1pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "shuffle",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "round_numbers",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "star_map",
+   "test": "strip_names",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "resave",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "remove_1pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "shuffle",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "round_numbers",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "file_metadata",
+   "test": "strip_names",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "resave",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "remove_1pct",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "shuffle",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "round_numbers",
+   "size": 1000,
+   "status": "pass"
+  },
+  {
+   "method": "weather_log",
+   "test": "strip_names",
+   "size": 1000,
+   "status": "pass"
+  }
+ ],
+ "speed": [
+  {
+   "method": "modem",
+   "size": 1000,
+   "encode_s": 0.000808084001619136,
+   "decode_s": 0.0012398749986459734,
+   "trial": 0
+  },
+  {
+   "method": "modem",
+   "size": 1000,
+   "encode_s": 0.0007555829997727415,
+   "decode_s": 0.0011772079997172114,
+   "trial": 1
+  },
+  {
+   "method": "modem",
+   "size": 1000,
+   "encode_s": 0.0007447499992849771,
+   "decode_s": 0.0012709590009762906,
+   "trial": 2
+  },
+  {
+   "method": "modem",
+   "size": 1000,
+   "encode_s": 0.000781415999881574,
+   "decode_s": 0.0012063750000379514,
+   "trial": 3
+  },
+  {
+   "method": "modem",
+   "size": 1000,
+   "encode_s": 0.0007436249998136191,
+   "decode_s": 0.001175500001409091,
+   "trial": 4
+  },
+  {
+   "method": "modem",
+   "size": 10000,
+   "encode_s": 0.0024736659997870447,
+   "decode_s": 0.0043526670015126,
+   "trial": 0
+  },
+  {
+   "method": "modem",
+   "size": 10000,
+   "encode_s": 0.0022437089992308756,
+   "decode_s": 0.00363554099931207,
+   "trial": 1
+  },
+  {
+   "method": "modem",
+   "size": 10000,
+   "encode_s": 0.0025762499990378274,
+   "decode_s": 0.0041795830002229195,
+   "trial": 2
+  },
+  {
+   "method": "modem",
+   "size": 10000,
+   "encode_s": 0.0021812909999425756,
+   "decode_s": 0.0036862090000795433,
+   "trial": 3
+  },
+  {
+   "method": "modem",
+   "size": 10000,
+   "encode_s": 0.0022882499997649575,
+   "decode_s": 0.003968790999351768,
+   "trial": 4
+  },
+  {
+   "method": "modem",
+   "size": 100000,
+   "encode_s": 0.018755125000097905,
+   "decode_s": 0.022544707999259117,
+   "trial": 0
+  },
+  {
+   "method": "modem",
+   "size": 100000,
+   "encode_s": 0.016772792001575,
+   "decode_s": 0.022269165998295648,
+   "trial": 1
+  },
+  {
+   "method": "modem",
+   "size": 100000,
+   "encode_s": 0.01649270800044178,
+   "decode_s": 0.022582625000723056,
+   "trial": 2
+  },
+  {
+   "method": "modem",
+   "size": 100000,
+   "encode_s": 0.016350333999071154,
+   "decode_s": 0.022608040999330115,
+   "trial": 3
+  },
+  {
+   "method": "modem",
+   "size": 100000,
+   "encode_s": 0.01630562500031374,
+   "decode_s": 0.02234695799961628,
+   "trial": 4
+  },
+  {
+   "method": "melody",
+   "size": 1000,
+   "encode_s": 0.006388416999470792,
+   "decode_s": 0.006968665999011137,
+   "trial": 0
+  },
+  {
+   "method": "melody",
+   "size": 1000,
+   "encode_s": 0.005821916000058991,
+   "decode_s": 0.0068267499991634395,
+   "trial": 1
+  },
+  {
+   "method": "melody",
+   "size": 1000,
+   "encode_s": 0.005780707999292645,
+   "decode_s": 0.006872042000395595,
+   "trial": 2
+  },
+  {
+   "method": "melody",
+   "size": 1000,
+   "encode_s": 0.006282125001234817,
+   "decode_s": 0.006937207999726525,
+   "trial": 3
+  },
+  {
+   "method": "melody",
+   "size": 1000,
+   "encode_s": 0.006677749999653315,
+   "decode_s": 0.006772582999474253,
+   "trial": 4
+  },
+  {
+   "method": "melody",
+   "size": 10000,
+   "encode_s": 0.0539602909993846,
+   "decode_s": 0.009997458999350783,
+   "trial": 0
+  },
+  {
+   "method": "melody",
+   "size": 10000,
+   "encode_s": 0.047940207999999984,
+   "decode_s": 0.009853042000031564,
+   "trial": 1
+  },
+  {
+   "method": "melody",
+   "size": 10000,
+   "encode_s": 0.047661291999247624,
+   "decode_s": 0.009880791001705802,
+   "trial": 2
+  },
+  {
+   "method": "melody",
+   "size": 10000,
+   "encode_s": 0.04831837500023539,
+   "decode_s": 0.009895499999402091,
+   "trial": 3
+  },
+  {
+   "method": "melody",
+   "size": 10000,
+   "encode_s": 0.048022375000073225,
+   "decode_s": 0.010128333000466228,
+   "trial": 4
+  },
+  {
+   "method": "melody",
+   "size": 100000,
+   "encode_s": 0.5214772500003164,
+   "decode_s": 0.04085162499904982,
+   "trial": 0
+  },
+  {
+   "method": "melody",
+   "size": 100000,
+   "encode_s": 0.4746677089988225,
+   "decode_s": 0.04142450000108511,
+   "trial": 1
+  },
+  {
+   "method": "melody",
+   "size": 100000,
+   "encode_s": 0.4683986250001908,
+   "decode_s": 0.040587542000139365,
+   "trial": 2
+  },
+  {
+   "method": "melody",
+   "size": 100000,
+   "encode_s": 0.4670474579997972,
+   "decode_s": 0.041287792000730406,
+   "trial": 3
+  },
+  {
+   "method": "melody",
+   "size": 100000,
+   "encode_s": 0.4638013330004469,
+   "decode_s": 0.04103329200006556,
+   "trial": 4
+  },
+  {
+   "method": "bird_song",
+   "size": 1000,
+   "encode_s": 0.009720165999169694,
+   "decode_s": 0.0123851670014119,
+   "trial": 0
+  },
+  {
+   "method": "bird_song",
+   "size": 1000,
+   "encode_s": 0.009536375000607222,
+   "decode_s": 0.01216812500024389,
+   "trial": 1
+  },
+  {
+   "method": "bird_song",
+   "size": 1000,
+   "encode_s": 0.009803291000935133,
+   "decode_s": 0.012262709000424366,
+   "trial": 2
+  },
+  {
+   "method": "bird_song",
+   "size": 1000,
+   "encode_s": 0.009466999999858672,
+   "decode_s": 0.012234624999109656,
+   "trial": 3
+  },
+  {
+   "method": "bird_song",
+   "size": 1000,
+   "encode_s": 0.009405041999343666,
+   "decode_s": 0.012345375000222703,
+   "trial": 4
+  },
+  {
+   "method": "bird_song",
+   "size": 10000,
+   "encode_s": 0.04826425000101153,
+   "decode_s": 0.04147804099920904,
+   "trial": 0
+  },
+  {
+   "method": "bird_song",
+   "size": 10000,
+   "encode_s": 0.04062087499914924,
+   "decode_s": 0.0395939999998518,
+   "trial": 1
+  },
+  {
+   "method": "bird_song",
+   "size": 10000,
+   "encode_s": 0.04005637500085868,
+   "decode_s": 0.039872290999483084,
+   "trial": 2
+  },
+  {
+   "method": "bird_song",
+   "size": 10000,
+   "encode_s": 0.04048254199915391,
+   "decode_s": 0.03970520800066879,
+   "trial": 3
+  },
+  {
+   "method": "bird_song",
+   "size": 10000,
+   "encode_s": 0.04059266699914588,
+   "decode_s": 0.03971104199990805,
+   "trial": 4
+  },
+  {
+   "method": "bird_song",
+   "size": 100000,
+   "encode_s": 0.35633887500080164,
+   "decode_s": 0.31911420799951884,
+   "trial": 0
+  },
+  {
+   "method": "bird_song",
+   "size": 100000,
+   "encode_s": 0.34765170799983025,
+   "decode_s": 0.3186714999992546,
+   "trial": 1
+  },
+  {
+   "method": "bird_song",
+   "size": 100000,
+   "encode_s": 0.34226699999999255,
+   "decode_s": 0.3158185840002261,
+   "trial": 2
+  },
+  {
+   "method": "bird_song",
+   "size": 100000,
+   "encode_s": 0.34081029200024204,
+   "decode_s": 0.3175697080005193,
+   "trial": 3
+  },
+  {
+   "method": "bird_song",
+   "size": 100000,
+   "encode_s": 0.34327870800007076,
+   "decode_s": 0.31651349999992817,
+   "trial": 4
+  },
+  {
+   "method": "pixel_video",
+   "size": 1000,
+   "encode_s": 0.01952487500057032,
+   "decode_s": 0.019539875000191387,
+   "trial": 0
+  },
+  {
+   "method": "pixel_video",
+   "size": 1000,
+   "encode_s": 0.01930091600115702,
+   "decode_s": 0.01933029199972225,
+   "trial": 1
+  },
+  {
+   "method": "pixel_video",
+   "size": 1000,
+   "encode_s": 0.0202695420011878,
+   "decode_s": 0.019831166999210836,
+   "trial": 2
+  },
+  {
+   "method": "pixel_video",
+   "size": 1000,
+   "encode_s": 0.02041570899928047,
+   "decode_s": 0.01996516600047471,
+   "trial": 3
+  },
+  {
+   "method": "pixel_video",
+   "size": 1000,
+   "encode_s": 0.019627333000244107,
+   "decode_s": 0.019301624999570777,
+   "trial": 4
+  },
+  {
+   "method": "pixel_video",
+   "size": 10000,
+   "encode_s": 0.034190500000477186,
+   "decode_s": 0.023386959001072682,
+   "trial": 0
+  },
+  {
+   "method": "pixel_video",
+   "size": 10000,
+   "encode_s": 0.034512500000346336,
+   "decode_s": 0.02348537500074599,
+   "trial": 1
+  },
+  {
+   "method": "pixel_video",
+   "size": 10000,
+   "encode_s": 0.03400345900081447,
+   "decode_s": 0.022972458000367624,
+   "trial": 2
+  },
+  {
+   "method": "pixel_video",
+   "size": 10000,
+   "encode_s": 0.034149332999731996,
+   "decode_s": 0.02343566699892108,
+   "trial": 3
+  },
+  {
+   "method": "pixel_video",
+   "size": 10000,
+   "encode_s": 0.034329624999372754,
+   "decode_s": 0.02353949999996985,
+   "trial": 4
+  },
+  {
+   "method": "pixel_video",
+   "size": 100000,
+   "encode_s": 0.14133733400012716,
+   "decode_s": 0.05114737499934563,
+   "trial": 0
+  },
+  {
+   "method": "pixel_video",
+   "size": 100000,
+   "encode_s": 0.13942400000087218,
+   "decode_s": 0.0511627910000243,
+   "trial": 1
+  },
+  {
+   "method": "pixel_video",
+   "size": 100000,
+   "encode_s": 0.13846812500014494,
+   "decode_s": 0.050727542000458925,
+   "trial": 2
+  },
+  {
+   "method": "pixel_video",
+   "size": 100000,
+   "encode_s": 0.1381020000007993,
+   "decode_s": 0.050552708000395796,
+   "trial": 3
+  },
+  {
+   "method": "pixel_video",
+   "size": 100000,
+   "encode_s": 0.13919487500061223,
+   "decode_s": 0.051280124998811516,
+   "trial": 4
+  },
+  {
+   "method": "color_blinks",
+   "size": 1000,
+   "encode_s": 0.02232575000016368,
+   "decode_s": 0.02141158400081622,
+   "trial": 0
+  },
+  {
+   "method": "color_blinks",
+   "size": 1000,
+   "encode_s": 0.022224791000553523,
+   "decode_s": 0.021410875000583474,
+   "trial": 1
+  },
+  {
+   "method": "color_blinks",
+   "size": 1000,
+   "encode_s": 0.022167875000377535,
+   "decode_s": 0.02211679200081562,
+   "trial": 2
+  },
+  {
+   "method": "color_blinks",
+   "size": 1000,
+   "encode_s": 0.022627582999120932,
+   "decode_s": 0.02194387500094308,
+   "trial": 3
+  },
+  {
+   "method": "color_blinks",
+   "size": 1000,
+   "encode_s": 0.022320207999655395,
+   "decode_s": 0.021665000000211876,
+   "trial": 4
+  },
+  {
+   "method": "color_blinks",
+   "size": 10000,
+   "encode_s": 0.03890445900105988,
+   "decode_s": 0.025977416000387166,
+   "trial": 0
+  },
+  {
+   "method": "color_blinks",
+   "size": 10000,
+   "encode_s": 0.03883045799921092,
+   "decode_s": 0.025545042000885587,
+   "trial": 1
+  },
+  {
+   "method": "color_blinks",
+   "size": 10000,
+   "encode_s": 0.039215583999975934,
+   "decode_s": 0.0257654580000235,
+   "trial": 2
+  },
+  {
+   "method": "color_blinks",
+   "size": 10000,
+   "encode_s": 0.03869170799953281,
+   "decode_s": 0.025508542001261958,
+   "trial": 3
+  },
+  {
+   "method": "color_blinks",
+   "size": 10000,
+   "encode_s": 0.039391916998283705,
+   "decode_s": 0.0256268330012972,
+   "trial": 4
+  },
+  {
+   "method": "color_blinks",
+   "size": 100000,
+   "encode_s": 0.18652737499905925,
+   "decode_s": 0.04769708400090167,
+   "trial": 0
+  },
+  {
+   "method": "color_blinks",
+   "size": 100000,
+   "encode_s": 0.1796987919988169,
+   "decode_s": 0.04753487500056508,
+   "trial": 1
+  },
+  {
+   "method": "color_blinks",
+   "size": 100000,
+   "encode_s": 0.178958499998771,
+   "decode_s": 0.04769012500037206,
+   "trial": 2
+  },
+  {
+   "method": "color_blinks",
+   "size": 100000,
+   "encode_s": 0.17973391600025934,
+   "decode_s": 0.04748433399981877,
+   "trial": 3
+  },
+  {
+   "method": "color_blinks",
+   "size": 100000,
+   "encode_s": 0.180244708999453,
+   "decode_s": 0.05005312499997672,
+   "trial": 4
+  },
+  {
+   "method": "morse_blinks",
+   "size": 1000,
+   "encode_s": 0.08321549999891431,
+   "decode_s": 0.04064545800065389,
+   "trial": 0
+  },
+  {
+   "method": "morse_blinks",
+   "size": 1000,
+   "encode_s": 0.07565120800063596,
+   "decode_s": 0.03698962499947811,
+   "trial": 1
+  },
+  {
+   "method": "morse_blinks",
+   "size": 1000,
+   "encode_s": 0.0763887920002162,
+   "decode_s": 0.03650249999918742,
+   "trial": 2
+  },
+  {
+   "method": "morse_blinks",
+   "size": 1000,
+   "encode_s": 0.07634904099904816,
+   "decode_s": 0.037645542000973364,
+   "trial": 3
+  },
+  {
+   "method": "morse_blinks",
+   "size": 1000,
+   "encode_s": 0.0751695840008324,
+   "decode_s": 0.03707016599946655,
+   "trial": 4
+  },
+  {
+   "method": "morse_blinks",
+   "size": 10000,
+   "encode_s": 0.16697745800047414,
+   "decode_s": 0.05189879200042924,
+   "trial": 0
+  },
+  {
+   "method": "morse_blinks",
+   "size": 10000,
+   "encode_s": 0.16628541700083588,
+   "decode_s": 0.05229341700032819,
+   "trial": 1
+  },
+  {
+   "method": "morse_blinks",
+   "size": 10000,
+   "encode_s": 0.16885912500038103,
+   "decode_s": 0.05206954200002656,
+   "trial": 2
+  },
+  {
+   "method": "morse_blinks",
+   "size": 10000,
+   "encode_s": 0.1658030830003554,
+   "decode_s": 0.060251000000789645,
+   "trial": 3
+  },
+  {
+   "method": "morse_blinks",
+   "size": 10000,
+   "encode_s": 0.16672620800090954,
+   "decode_s": 0.051906833999964874,
+   "trial": 4
+  },
+  {
+   "method": "morse_blinks",
+   "size": 100000,
+   "encode_s": 1.2999206669992418,
+   "decode_s": 0.19985033299963106,
+   "trial": 0
+  },
+  {
+   "method": "morse_blinks",
+   "size": 100000,
+   "encode_s": 1.3020179159993859,
+   "decode_s": 0.20046050000019022,
+   "trial": 1
+  },
+  {
+   "method": "morse_blinks",
+   "size": 100000,
+   "encode_s": 1.3111237499997515,
+   "decode_s": 0.19993595800042385,
+   "trial": 2
+  },
+  {
+   "method": "morse_blinks",
+   "size": 100000,
+   "encode_s": 1.3235051249994285,
+   "decode_s": 0.199643959000241,
+   "trial": 3
+  },
+  {
+   "method": "morse_blinks",
+   "size": 100000,
+   "encode_s": 1.3060831250004412,
+   "decode_s": 0.19909862500026065,
+   "trial": 4
+  },
+  {
+   "method": "christmas_lights",
+   "size": 1000,
+   "encode_s": 0.10653345799983072,
+   "decode_s": 0.04852179199951934,
+   "trial": 0
+  },
+  {
+   "method": "christmas_lights",
+   "size": 1000,
+   "encode_s": 0.1096821249993809,
+   "decode_s": 0.04877062500054308,
+   "trial": 1
+  },
+  {
+   "method": "christmas_lights",
+   "size": 1000,
+   "encode_s": 0.11612045900074008,
+   "decode_s": 0.049262290998740355,
+   "trial": 2
+  },
+  {
+   "method": "christmas_lights",
+   "size": 1000,
+   "encode_s": 0.10644820800007437,
+   "decode_s": 0.04856900000049791,
+   "trial": 3
+  },
+  {
+   "method": "christmas_lights",
+   "size": 1000,
+   "encode_s": 0.10670958300033817,
+   "decode_s": 0.04903050000029907,
+   "trial": 4
+  },
+  {
+   "method": "christmas_lights",
+   "size": 10000,
+   "encode_s": 0.5537879160001467,
+   "decode_s": 0.21902991699971608,
+   "trial": 0
+  },
+  {
+   "method": "christmas_lights",
+   "size": 10000,
+   "encode_s": 0.5628196659999958,
+   "decode_s": 0.22385674999895855,
+   "trial": 1
+  },
+  {
+   "method": "christmas_lights",
+   "size": 10000,
+   "encode_s": 0.5587873750009749,
+   "decode_s": 0.22623012499934703,
+   "trial": 2
+  },
+  {
+   "method": "christmas_lights",
+   "size": 10000,
+   "encode_s": 0.5674739170008252,
+   "decode_s": 0.2202980829988519,
+   "trial": 3
+  },
+  {
+   "method": "christmas_lights",
+   "size": 10000,
+   "encode_s": 0.5703128330005711,
+   "decode_s": 0.24896624999928463,
+   "trial": 4
+  },
+  {
+   "method": "christmas_lights",
+   "size": 100000,
+   "encode_s": 5.278954082999917,
+   "decode_s": 1.9677966670005844,
+   "trial": 0
+  },
+  {
+   "method": "christmas_lights",
+   "size": 100000,
+   "encode_s": 5.162907375000941,
+   "decode_s": 1.9808051250001881,
+   "trial": 1
+  },
+  {
+   "method": "christmas_lights",
+   "size": 100000,
+   "encode_s": 5.187438875000225,
+   "decode_s": 1.9609088329998485,
+   "trial": 2
+  },
+  {
+   "method": "christmas_lights",
+   "size": 100000,
+   "encode_s": 5.1885429579997435,
+   "decode_s": 2.014211499999874,
+   "trial": 3
+  },
+  {
+   "method": "christmas_lights",
+   "size": 100000,
+   "encode_s": 5.196935042000405,
+   "decode_s": 2.034623624998858,
+   "trial": 4
+  },
+  {
+   "method": "pixel_grid",
+   "size": 1000,
+   "encode_s": 0.00213212500057125,
+   "decode_s": 0.0021084170002723113,
+   "trial": 0
+  },
+  {
+   "method": "pixel_grid",
+   "size": 1000,
+   "encode_s": 0.0019122499998047715,
+   "decode_s": 0.0018849169991881354,
+   "trial": 1
+  },
+  {
+   "method": "pixel_grid",
+   "size": 1000,
+   "encode_s": 0.0019136669998260913,
+   "decode_s": 0.0018605829991429346,
+   "trial": 2
+  },
+  {
+   "method": "pixel_grid",
+   "size": 1000,
+   "encode_s": 0.0018659159995877417,
+   "decode_s": 0.0018559170002845349,
+   "trial": 3
+  },
+  {
+   "method": "pixel_grid",
+   "size": 1000,
+   "encode_s": 0.001976457999262493,
+   "decode_s": 0.001946166999914567,
+   "trial": 4
+  },
+  {
+   "method": "pixel_grid",
+   "size": 10000,
+   "encode_s": 0.014563416998498724,
+   "decode_s": 0.014750792000995716,
+   "trial": 0
+  },
+  {
+   "method": "pixel_grid",
+   "size": 10000,
+   "encode_s": 0.0143972500009113,
+   "decode_s": 0.013580166998508503,
+   "trial": 1
+  },
+  {
+   "method": "pixel_grid",
+   "size": 10000,
+   "encode_s": 0.014395500000318862,
+   "decode_s": 0.013485334000506555,
+   "trial": 2
+  },
+  {
+   "method": "pixel_grid",
+   "size": 10000,
+   "encode_s": 0.01434670799972082,
+   "decode_s": 0.013452834000418079,
+   "trial": 3
+  },
+  {
+   "method": "pixel_grid",
+   "size": 10000,
+   "encode_s": 0.015750083000966697,
+   "decode_s": 0.01728779199947894,
+   "trial": 4
+  },
+  {
+   "method": "pixel_grid",
+   "size": 100000,
+   "encode_s": 0.14457129200127383,
+   "decode_s": 0.1401097079997271,
+   "trial": 0
+  },
+  {
+   "method": "pixel_grid",
+   "size": 100000,
+   "encode_s": 0.14063241599978937,
+   "decode_s": 0.1315985000001092,
+   "trial": 1
+  },
+  {
+   "method": "pixel_grid",
+   "size": 100000,
+   "encode_s": 0.1406400420000864,
+   "decode_s": 0.12948212499941292,
+   "trial": 2
+  },
+  {
+   "method": "pixel_grid",
+   "size": 100000,
+   "encode_s": 0.13954691599974467,
+   "decode_s": 0.13092908399994485,
+   "trial": 3
+  },
+  {
+   "method": "pixel_grid",
+   "size": 100000,
+   "encode_s": 0.13987429099870496,
+   "decode_s": 0.13187391700012085,
+   "trial": 4
+  },
+  {
+   "method": "qr_codes",
+   "size": 1000,
+   "encode_s": 0.0033735000015440164,
+   "decode_s": 0.0017025420002028113,
+   "trial": 0
+  },
+  {
+   "method": "qr_codes",
+   "size": 1000,
+   "encode_s": 0.003350625000166474,
+   "decode_s": 0.0017869159983092686,
+   "trial": 1
+  },
+  {
+   "method": "qr_codes",
+   "size": 1000,
+   "encode_s": 0.003325875000882661,
+   "decode_s": 0.0016566670001338935,
+   "trial": 2
+  },
+  {
+   "method": "qr_codes",
+   "size": 1000,
+   "encode_s": 0.0033102079996751854,
+   "decode_s": 0.0016862499996932456,
+   "trial": 3
+  },
+  {
+   "method": "qr_codes",
+   "size": 1000,
+   "encode_s": 0.003219125001123757,
+   "decode_s": 0.0016737919995648554,
+   "trial": 4
+  },
+  {
+   "method": "qr_codes",
+   "size": 10000,
+   "encode_s": 0.018281124999703025,
+   "decode_s": 0.007761791999655543,
+   "trial": 0
+  },
+  {
+   "method": "qr_codes",
+   "size": 10000,
+   "encode_s": 0.01822895899931609,
+   "decode_s": 0.007761208000374609,
+   "trial": 1
+  },
+  {
+   "method": "qr_codes",
+   "size": 10000,
+   "encode_s": 0.01814104199911526,
+   "decode_s": 0.007760292000966729,
+   "trial": 2
+  },
+  {
+   "method": "qr_codes",
+   "size": 10000,
+   "encode_s": 0.01815945899943472,
+   "decode_s": 0.00826295800106891,
+   "trial": 3
+  },
+  {
+   "method": "qr_codes",
+   "size": 10000,
+   "encode_s": 0.01814349999949627,
+   "decode_s": 0.00778020799953083,
+   "trial": 4
+  },
+  {
+   "method": "qr_codes",
+   "size": 100000,
+   "encode_s": 0.17076054199969803,
+   "decode_s": 0.07763816700025927,
+   "trial": 0
+  },
+  {
+   "method": "qr_codes",
+   "size": 100000,
+   "encode_s": 0.17820291700081725,
+   "decode_s": 0.07482166699992376,
+   "trial": 1
+  },
+  {
+   "method": "qr_codes",
+   "size": 100000,
+   "encode_s": 0.17488420799963933,
+   "decode_s": 0.07482904199969198,
+   "trial": 2
+  },
+  {
+   "method": "qr_codes",
+   "size": 100000,
+   "encode_s": 0.17334391700023843,
+   "decode_s": 0.07466679199933424,
+   "trial": 3
+  },
+  {
+   "method": "qr_codes",
+   "size": 100000,
+   "encode_s": 0.16941495799983386,
+   "decode_s": 0.07954366699959792,
+   "trial": 4
+  },
+  {
+   "method": "barcodes",
+   "size": 1000,
+   "encode_s": 0.004844625000259839,
+   "decode_s": 0.007213374999992084,
+   "trial": 0
+  },
+  {
+   "method": "barcodes",
+   "size": 1000,
+   "encode_s": 0.004832167000131449,
+   "decode_s": 0.007038416000796133,
+   "trial": 1
+  },
+  {
+   "method": "barcodes",
+   "size": 1000,
+   "encode_s": 0.004797834000783041,
+   "decode_s": 0.006997582999247243,
+   "trial": 2
+  },
+  {
+   "method": "barcodes",
+   "size": 1000,
+   "encode_s": 0.004743292000057409,
+   "decode_s": 0.007058791001327336,
+   "trial": 3
+  },
+  {
+   "method": "barcodes",
+   "size": 1000,
+   "encode_s": 0.00473654099914711,
+   "decode_s": 0.0071411669996450655,
+   "trial": 4
+  },
+  {
+   "method": "barcodes",
+   "size": 10000,
+   "encode_s": 0.04079483299938147,
+   "decode_s": 0.06025529199905577,
+   "trial": 0
+  },
+  {
+   "method": "barcodes",
+   "size": 10000,
+   "encode_s": 0.04016241599856585,
+   "decode_s": 0.05968554200080689,
+   "trial": 1
+  },
+  {
+   "method": "barcodes",
+   "size": 10000,
+   "encode_s": 0.04021566600022197,
+   "decode_s": 0.0599177089989098,
+   "trial": 2
+  },
+  {
+   "method": "barcodes",
+   "size": 10000,
+   "encode_s": 0.040058499998849584,
+   "decode_s": 0.05972683300024073,
+   "trial": 3
+  },
+  {
+   "method": "barcodes",
+   "size": 10000,
+   "encode_s": 0.04013570800088928,
+   "decode_s": 0.06160387499949138,
+   "trial": 4
+  },
+  {
+   "method": "barcodes",
+   "size": 100000,
+   "encode_s": 0.3994344170005206,
+   "decode_s": 0.6083500420008932,
+   "trial": 0
+  },
+  {
+   "method": "barcodes",
+   "size": 100000,
+   "encode_s": 0.39286462500058406,
+   "decode_s": 0.5986330409996299,
+   "trial": 1
+  },
+  {
+   "method": "barcodes",
+   "size": 100000,
+   "encode_s": 0.39151816699995834,
+   "decode_s": 0.6080121250015509,
+   "trial": 2
+  },
+  {
+   "method": "barcodes",
+   "size": 100000,
+   "encode_s": 0.3919692919989757,
+   "decode_s": 0.5986504169995897,
+   "trial": 3
+  },
+  {
+   "method": "barcodes",
+   "size": 100000,
+   "encode_s": 0.393791708000208,
+   "decode_s": 0.6016084169987153,
+   "trial": 4
+  },
+  {
+   "method": "landscape",
+   "size": 1000,
+   "encode_s": 0.009818874999837135,
+   "decode_s": 0.030423916001382167,
+   "trial": 0
+  },
+  {
+   "method": "landscape",
+   "size": 1000,
+   "encode_s": 0.009762542000316898,
+   "decode_s": 0.030633374999524676,
+   "trial": 1
+  },
+  {
+   "method": "landscape",
+   "size": 1000,
+   "encode_s": 0.009789915999135701,
+   "decode_s": 0.030252500000642613,
+   "trial": 2
+  },
+  {
+   "method": "landscape",
+   "size": 1000,
+   "encode_s": 0.009851124999840977,
+   "decode_s": 0.029954374998851563,
+   "trial": 3
+  },
+  {
+   "method": "landscape",
+   "size": 1000,
+   "encode_s": 0.009685209000963368,
+   "decode_s": 0.029952416000014637,
+   "trial": 4
+  },
+  {
+   "method": "landscape",
+   "size": 10000,
+   "encode_s": 0.07135083399953146,
+   "decode_s": 0.2412967079999362,
+   "trial": 0
+  },
+  {
+   "method": "landscape",
+   "size": 10000,
+   "encode_s": 0.07144274999882327,
+   "decode_s": 0.2404177090011217,
+   "trial": 1
+  },
+  {
+   "method": "landscape",
+   "size": 10000,
+   "encode_s": 0.07074679200013634,
+   "decode_s": 0.2394880829997419,
+   "trial": 2
+  },
+  {
+   "method": "landscape",
+   "size": 10000,
+   "encode_s": 0.07079329199950735,
+   "decode_s": 0.23985616699974344,
+   "trial": 3
+  },
+  {
+   "method": "landscape",
+   "size": 10000,
+   "encode_s": 0.07080670899995312,
+   "decode_s": 0.24081950000072538,
+   "trial": 4
+  },
+  {
+   "method": "landscape",
+   "size": 100000,
+   "encode_s": 0.6858342499999708,
+   "decode_s": 2.333144457999879,
+   "trial": 0
+  },
+  {
+   "method": "landscape",
+   "size": 100000,
+   "encode_s": 0.6821745409997675,
+   "decode_s": 2.367997999999716,
+   "trial": 1
+  },
+  {
+   "method": "landscape",
+   "size": 100000,
+   "encode_s": 0.7545635830010724,
+   "decode_s": 2.3304644170002575,
+   "trial": 2
+  },
+  {
+   "method": "landscape",
+   "size": 100000,
+   "encode_s": 0.6805651249997027,
+   "decode_s": 2.359987165998973,
+   "trial": 3
+  },
+  {
+   "method": "landscape",
+   "size": 100000,
+   "encode_s": 0.6764000410003064,
+   "decode_s": 2.308361834000607,
+   "trial": 4
+  },
+  {
+   "method": "bookshelf",
+   "size": 1000,
+   "encode_s": 0.03127479199974914,
+   "decode_s": 0.10581095799898321,
+   "trial": 0
+  },
+  {
+   "method": "bookshelf",
+   "size": 1000,
+   "encode_s": 0.03130020800017519,
+   "decode_s": 0.10342020899952331,
+   "trial": 1
+  },
+  {
+   "method": "bookshelf",
+   "size": 1000,
+   "encode_s": 0.031342249998488114,
+   "decode_s": 0.1048099160016136,
+   "trial": 2
+  },
+  {
+   "method": "bookshelf",
+   "size": 1000,
+   "encode_s": 0.031069915999978548,
+   "decode_s": 0.10416349999832164,
+   "trial": 3
+  },
+  {
+   "method": "bookshelf",
+   "size": 1000,
+   "encode_s": 0.031222167001033085,
+   "decode_s": 0.10600158299894247,
+   "trial": 4
+  },
+  {
+   "method": "bookshelf",
+   "size": 10000,
+   "encode_s": 0.17555245799849217,
+   "decode_s": 0.5869838340004208,
+   "trial": 0
+  },
+  {
+   "method": "bookshelf",
+   "size": 10000,
+   "encode_s": 0.17636591600057727,
+   "decode_s": 0.6146190419985942,
+   "trial": 1
+  },
+  {
+   "method": "bookshelf",
+   "size": 10000,
+   "encode_s": 0.17602350000015576,
+   "decode_s": 0.5912961660014844,
+   "trial": 2
+  },
+  {
+   "method": "bookshelf",
+   "size": 10000,
+   "encode_s": 0.17590033299893548,
+   "decode_s": 0.5999234589999105,
+   "trial": 3
+  },
+  {
+   "method": "bookshelf",
+   "size": 10000,
+   "encode_s": 0.17581916699964495,
+   "decode_s": 0.5876532080001198,
+   "trial": 4
+  },
+  {
+   "method": "bookshelf",
+   "size": 100000,
+   "encode_s": 1.7164393749990268,
+   "decode_s": 5.711442834000991,
+   "trial": 0
+  },
+  {
+   "method": "bookshelf",
+   "size": 100000,
+   "encode_s": 1.7147095830005128,
+   "decode_s": 5.7853271669991955,
+   "trial": 1
+  },
+  {
+   "method": "bookshelf",
+   "size": 100000,
+   "encode_s": 1.731920332998925,
+   "decode_s": 5.698724167001274,
+   "trial": 2
+  },
+  {
+   "method": "bookshelf",
+   "size": 100000,
+   "encode_s": 1.7113217919995805,
+   "decode_s": 5.679030582999985,
+   "trial": 3
+  },
+  {
+   "method": "bookshelf",
+   "size": 100000,
+   "encode_s": 1.7083267500001966,
+   "decode_s": 5.734615207999013,
+   "trial": 4
+  },
+  {
+   "method": "emoji",
+   "size": 1000,
+   "encode_s": 0.00031837499955145177,
+   "decode_s": 0.00026774999969347846,
+   "trial": 0
+  },
+  {
+   "method": "emoji",
+   "size": 1000,
+   "encode_s": 0.0002667919998202706,
+   "decode_s": 0.0002591659995232476,
+   "trial": 1
+  },
+  {
+   "method": "emoji",
+   "size": 1000,
+   "encode_s": 0.00025970800015784334,
+   "decode_s": 0.0002407079991826322,
+   "trial": 2
+  },
+  {
+   "method": "emoji",
+   "size": 1000,
+   "encode_s": 0.00025195799935318064,
+   "decode_s": 0.00022862500009068754,
+   "trial": 3
+  },
+  {
+   "method": "emoji",
+   "size": 1000,
+   "encode_s": 0.00024420800036750734,
+   "decode_s": 0.00021879199994145893,
+   "trial": 4
+  },
+  {
+   "method": "emoji",
+   "size": 10000,
+   "encode_s": 0.0011482909994811052,
+   "decode_s": 0.001450042000215035,
+   "trial": 0
+  },
+  {
+   "method": "emoji",
+   "size": 10000,
+   "encode_s": 0.0011150409991387278,
+   "decode_s": 0.0014400000000023283,
+   "trial": 1
+  },
+  {
+   "method": "emoji",
+   "size": 10000,
+   "encode_s": 0.0011049579989048652,
+   "decode_s": 0.0014736250013811514,
+   "trial": 2
+  },
+  {
+   "method": "emoji",
+   "size": 10000,
+   "encode_s": 0.0011830419989564689,
+   "decode_s": 0.001461416000893223,
+   "trial": 3
+  },
+  {
+   "method": "emoji",
+   "size": 10000,
+   "encode_s": 0.0011226660008105682,
+   "decode_s": 0.0014333749986690236,
+   "trial": 4
+  },
+  {
+   "method": "emoji",
+   "size": 100000,
+   "encode_s": 0.008816999999908148,
+   "decode_s": 0.013088666999465204,
+   "trial": 0
+  },
+  {
+   "method": "emoji",
+   "size": 100000,
+   "encode_s": 0.008748915999603923,
+   "decode_s": 0.013043291999565554,
+   "trial": 1
+  },
+  {
+   "method": "emoji",
+   "size": 100000,
+   "encode_s": 0.008811417001197697,
+   "decode_s": 0.0130439579988888,
+   "trial": 2
+  },
+  {
+   "method": "emoji",
+   "size": 100000,
+   "encode_s": 0.008721750000404427,
+   "decode_s": 0.013159582998923725,
+   "trial": 3
+  },
+  {
+   "method": "emoji",
+   "size": 100000,
+   "encode_s": 0.00884566700005962,
+   "decode_s": 0.013581166998847038,
+   "trial": 4
+  },
+  {
+   "method": "zero_width",
+   "size": 1000,
+   "encode_s": 0.0002858750012819655,
+   "decode_s": 0.00042654199933167547,
+   "trial": 0
+  },
+  {
+   "method": "zero_width",
+   "size": 1000,
+   "encode_s": 0.00026987499950337224,
+   "decode_s": 0.0004109170004085172,
+   "trial": 1
+  },
+  {
+   "method": "zero_width",
+   "size": 1000,
+   "encode_s": 0.0002612919997773133,
+   "decode_s": 0.0004093749994353857,
+   "trial": 2
+  },
+  {
+   "method": "zero_width",
+   "size": 1000,
+   "encode_s": 0.0002719169988267822,
+   "decode_s": 0.0004048749997309642,
+   "trial": 3
+  },
+  {
+   "method": "zero_width",
+   "size": 1000,
+   "encode_s": 0.00025791699954424985,
+   "decode_s": 0.000406082999688806,
+   "trial": 4
+  },
+  {
+   "method": "zero_width",
+   "size": 10000,
+   "encode_s": 0.0010839160004252335,
+   "decode_s": 0.0026533750005910406,
+   "trial": 0
+  },
+  {
+   "method": "zero_width",
+   "size": 10000,
+   "encode_s": 0.0010834580007212935,
+   "decode_s": 0.0026334579997637775,
+   "trial": 1
+  },
+  {
+   "method": "zero_width",
+   "size": 10000,
+   "encode_s": 0.0010727919998316793,
+   "decode_s": 0.002635500000906177,
+   "trial": 2
+  },
+  {
+   "method": "zero_width",
+   "size": 10000,
+   "encode_s": 0.0010661249998520361,
+   "decode_s": 0.0026256250002916204,
+   "trial": 3
+  },
+  {
+   "method": "zero_width",
+   "size": 10000,
+   "encode_s": 0.0010597499986033654,
+   "decode_s": 0.002623624999614549,
+   "trial": 4
+  },
+  {
+   "method": "zero_width",
+   "size": 100000,
+   "encode_s": 0.008321374998558895,
+   "decode_s": 0.024335375001101056,
+   "trial": 0
+  },
+  {
+   "method": "zero_width",
+   "size": 100000,
+   "encode_s": 0.008159166998666478,
+   "decode_s": 0.024269083000035607,
+   "trial": 1
+  },
+  {
+   "method": "zero_width",
+   "size": 100000,
+   "encode_s": 0.008166042000084417,
+   "decode_s": 0.024447499999951106,
+   "trial": 2
+  },
+  {
+   "method": "zero_width",
+   "size": 100000,
+   "encode_s": 0.008160916999258916,
+   "decode_s": 0.024204583000027924,
+   "trial": 3
+  },
+  {
+   "method": "zero_width",
+   "size": 100000,
+   "encode_s": 0.00847704099942348,
+   "decode_s": 0.024476583999785362,
+   "trial": 4
+  },
+  {
+   "method": "word_story",
+   "size": 1000,
+   "encode_s": 0.00039400000059686136,
+   "decode_s": 0.0005756669997936115,
+   "trial": 0
+  },
+  {
+   "method": "word_story",
+   "size": 1000,
+   "encode_s": 0.0003829589986708015,
+   "decode_s": 0.0005350000010366784,
+   "trial": 1
+  },
+  {
+   "method": "word_story",
+   "size": 1000,
+   "encode_s": 0.0003640830000222195,
+   "decode_s": 0.0005122090005897917,
+   "trial": 2
+  },
+  {
+   "method": "word_story",
+   "size": 1000,
+   "encode_s": 0.00036949999957869295,
+   "decode_s": 0.0004996250008844072,
+   "trial": 3
+  },
+  {
+   "method": "word_story",
+   "size": 1000,
+   "encode_s": 0.0003512919993227115,
+   "decode_s": 0.0004939999998896383,
+   "trial": 4
+  },
+  {
+   "method": "word_story",
+   "size": 10000,
+   "encode_s": 0.0022477080001408467,
+   "decode_s": 0.0040402089998679,
+   "trial": 0
+  },
+  {
+   "method": "word_story",
+   "size": 10000,
+   "encode_s": 0.0021140000008017523,
+   "decode_s": 0.003929040998627897,
+   "trial": 1
+  },
+  {
+   "method": "word_story",
+   "size": 10000,
+   "encode_s": 0.002114291000907542,
+   "decode_s": 0.003950916998292087,
+   "trial": 2
+  },
+  {
+   "method": "word_story",
+   "size": 10000,
+   "encode_s": 0.0021012079996580724,
+   "decode_s": 0.00393712500044785,
+   "trial": 3
+  },
+  {
+   "method": "word_story",
+   "size": 10000,
+   "encode_s": 0.0021278750009514624,
+   "decode_s": 0.0039049169990903465,
+   "trial": 4
+  },
+  {
+   "method": "word_story",
+   "size": 100000,
+   "encode_s": 0.01809941700048512,
+   "decode_s": 0.041224624999813386,
+   "trial": 0
+  },
+  {
+   "method": "word_story",
+   "size": 100000,
+   "encode_s": 0.01829133399951388,
+   "decode_s": 0.03779212500012363,
+   "trial": 1
+  },
+  {
+   "method": "word_story",
+   "size": 100000,
+   "encode_s": 0.01840933300081815,
+   "decode_s": 0.037738291999630746,
+   "trial": 2
+  },
+  {
+   "method": "word_story",
+   "size": 100000,
+   "encode_s": 0.018269041000166908,
+   "decode_s": 0.037814084000274306,
+   "trial": 3
+  },
+  {
+   "method": "word_story",
+   "size": 100000,
+   "encode_s": 0.018330999999307096,
+   "decode_s": 0.037649625000995,
+   "trial": 4
+  },
+  {
+   "method": "dna",
+   "size": 1000,
+   "encode_s": 0.0005335000005288748,
+   "decode_s": 0.00043066699981864076,
+   "trial": 0
+  },
+  {
+   "method": "dna",
+   "size": 1000,
+   "encode_s": 0.0005126659998495597,
+   "decode_s": 0.000412125000366359,
+   "trial": 1
+  },
+  {
+   "method": "dna",
+   "size": 1000,
+   "encode_s": 0.0004999169996153796,
+   "decode_s": 0.0003968330001953291,
+   "trial": 2
+  },
+  {
+   "method": "dna",
+   "size": 1000,
+   "encode_s": 0.0005047919985372573,
+   "decode_s": 0.00042508300066401716,
+   "trial": 3
+  },
+  {
+   "method": "dna",
+   "size": 1000,
+   "encode_s": 0.0004973749983037123,
+   "decode_s": 0.0003949170004489133,
+   "trial": 4
+  },
+  {
+   "method": "dna",
+   "size": 10000,
+   "encode_s": 0.0032198339995375136,
+   "decode_s": 0.002987166000821162,
+   "trial": 0
+  },
+  {
+   "method": "dna",
+   "size": 10000,
+   "encode_s": 0.00321425000038289,
+   "decode_s": 0.002956083000754006,
+   "trial": 1
+  },
+  {
+   "method": "dna",
+   "size": 10000,
+   "encode_s": 0.0032022499999584397,
+   "decode_s": 0.0030187919983291067,
+   "trial": 2
+  },
+  {
+   "method": "dna",
+   "size": 10000,
+   "encode_s": 0.0032106670005305205,
+   "decode_s": 0.0030090000000200234,
+   "trial": 3
+  },
+  {
+   "method": "dna",
+   "size": 10000,
+   "encode_s": 0.0031753749990457436,
+   "decode_s": 0.002988583000842482,
+   "trial": 4
+  },
+  {
+   "method": "dna",
+   "size": 100000,
+   "encode_s": 0.029420250000839587,
+   "decode_s": 0.028254749999177875,
+   "trial": 0
+  },
+  {
+   "method": "dna",
+   "size": 100000,
+   "encode_s": 0.029539707998992526,
+   "decode_s": 0.028166833000796032,
+   "trial": 1
+  },
+  {
+   "method": "dna",
+   "size": 100000,
+   "encode_s": 0.029291958999237977,
+   "decode_s": 0.028371791000608937,
+   "trial": 2
+  },
+  {
+   "method": "dna",
+   "size": 100000,
+   "encode_s": 0.029391416001089965,
+   "decode_s": 0.02836274999935995,
+   "trial": 3
+  },
+  {
+   "method": "dna",
+   "size": 100000,
+   "encode_s": 0.029291041999385925,
+   "decode_s": 0.028202041001350153,
+   "trial": 4
+  },
+  {
+   "method": "typography",
+   "size": 1000,
+   "encode_s": 0.0005675829997926485,
+   "decode_s": 0.00033629199970164336,
+   "trial": 0
+  },
+  {
+   "method": "typography",
+   "size": 1000,
+   "encode_s": 0.0005842919999849983,
+   "decode_s": 0.00033149999944726005,
+   "trial": 1
+  },
+  {
+   "method": "typography",
+   "size": 1000,
+   "encode_s": 0.0005460419997689314,
+   "decode_s": 0.00032491700039827265,
+   "trial": 2
+  },
+  {
+   "method": "typography",
+   "size": 1000,
+   "encode_s": 0.000542874999155174,
+   "decode_s": 0.00030920800054445863,
+   "trial": 3
+  },
+  {
+   "method": "typography",
+   "size": 1000,
+   "encode_s": 0.0005415830000856658,
+   "decode_s": 0.0003099999994446989,
+   "trial": 4
+  },
+  {
+   "method": "typography",
+   "size": 10000,
+   "encode_s": 0.003930124999897089,
+   "decode_s": 0.002465707999363076,
+   "trial": 0
+  },
+  {
+   "method": "typography",
+   "size": 10000,
+   "encode_s": 0.003930333999960567,
+   "decode_s": 0.0024831249993439997,
+   "trial": 1
+  },
+  {
+   "method": "typography",
+   "size": 10000,
+   "encode_s": 0.0038623340005869977,
+   "decode_s": 0.0024615000002086163,
+   "trial": 2
+  },
+  {
+   "method": "typography",
+   "size": 10000,
+   "encode_s": 0.0038566670009458903,
+   "decode_s": 0.0024482499993609963,
+   "trial": 3
+  },
+  {
+   "method": "typography",
+   "size": 10000,
+   "encode_s": 0.003852167001241469,
+   "decode_s": 0.0025338750001537846,
+   "trial": 4
+  },
+  {
+   "method": "typography",
+   "size": 100000,
+   "encode_s": 0.034977499999513384,
+   "decode_s": 0.022006375000273692,
+   "trial": 0
+  },
+  {
+   "method": "typography",
+   "size": 100000,
+   "encode_s": 0.034628834000614006,
+   "decode_s": 0.021952875000351924,
+   "trial": 1
+  },
+  {
+   "method": "typography",
+   "size": 100000,
+   "encode_s": 0.03461108299961779,
+   "decode_s": 0.021906417001446243,
+   "trial": 2
+  },
+  {
+   "method": "typography",
+   "size": 100000,
+   "encode_s": 0.03467329100021743,
+   "decode_s": 0.02199020900116011,
+   "trial": 3
+  },
+  {
+   "method": "typography",
+   "size": 100000,
+   "encode_s": 0.034420207999573904,
+   "decode_s": 0.02226679200066428,
+   "trial": 4
+  },
+  {
+   "method": "recipes",
+   "size": 1000,
+   "encode_s": 0.004659917000026326,
+   "decode_s": 0.0035077079992333893,
+   "trial": 0
+  },
+  {
+   "method": "recipes",
+   "size": 1000,
+   "encode_s": 0.004554207998808124,
+   "decode_s": 0.0034805420000338927,
+   "trial": 1
+  },
+  {
+   "method": "recipes",
+   "size": 1000,
+   "encode_s": 0.0046022919996175915,
+   "decode_s": 0.0033791249989008065,
+   "trial": 2
+  },
+  {
+   "method": "recipes",
+   "size": 1000,
+   "encode_s": 0.004543750001175795,
+   "decode_s": 0.003465124998911051,
+   "trial": 3
+  },
+  {
+   "method": "recipes",
+   "size": 1000,
+   "encode_s": 0.004479999999603024,
+   "decode_s": 0.0034384589998808224,
+   "trial": 4
+  },
+  {
+   "method": "recipes",
+   "size": 10000,
+   "encode_s": 0.04018216599979496,
+   "decode_s": 0.030484167000395246,
+   "trial": 0
+  },
+  {
+   "method": "recipes",
+   "size": 10000,
+   "encode_s": 0.040078584001093986,
+   "decode_s": 0.03011545799927262,
+   "trial": 1
+  },
+  {
+   "method": "recipes",
+   "size": 10000,
+   "encode_s": 0.03986958399946161,
+   "decode_s": 0.03004175000023679,
+   "trial": 2
+  },
+  {
+   "method": "recipes",
+   "size": 10000,
+   "encode_s": 0.039975208001123974,
+   "decode_s": 0.030504124999424675,
+   "trial": 3
+  },
+  {
+   "method": "recipes",
+   "size": 10000,
+   "encode_s": 0.04002708299958613,
+   "decode_s": 0.030040542000278947,
+   "trial": 4
+  },
+  {
+   "method": "recipes",
+   "size": 100000,
+   "encode_s": 0.3934735000002547,
+   "decode_s": 0.2956368340001063,
+   "trial": 0
+  },
+  {
+   "method": "recipes",
+   "size": 100000,
+   "encode_s": 0.39462025000102585,
+   "decode_s": 0.29456970899991575,
+   "trial": 1
+  },
+  {
+   "method": "recipes",
+   "size": 100000,
+   "encode_s": 0.395009707999634,
+   "decode_s": 0.2948552500001824,
+   "trial": 2
+  },
+  {
+   "method": "recipes",
+   "size": 100000,
+   "encode_s": 0.39414899999974295,
+   "decode_s": 0.295919791000415,
+   "trial": 3
+  },
+  {
+   "method": "recipes",
+   "size": 100000,
+   "encode_s": 0.3960924580005667,
+   "decode_s": 0.29627624999920954,
+   "trial": 4
+  },
+  {
+   "method": "source_code",
+   "size": 1000,
+   "encode_s": 0.0054267920004349435,
+   "decode_s": 0.0029268329999467824,
+   "trial": 0
+  },
+  {
+   "method": "source_code",
+   "size": 1000,
+   "encode_s": 0.005356166999263223,
+   "decode_s": 0.0028638330004469026,
+   "trial": 1
+  },
+  {
+   "method": "source_code",
+   "size": 1000,
+   "encode_s": 0.0054200829999899724,
+   "decode_s": 0.0029005839987803483,
+   "trial": 2
+  },
+  {
+   "method": "source_code",
+   "size": 1000,
+   "encode_s": 0.0053944170012982795,
+   "decode_s": 0.002878541999962181,
+   "trial": 3
+  },
+  {
+   "method": "source_code",
+   "size": 1000,
+   "encode_s": 0.005430208000689163,
+   "decode_s": 0.0028793330002372386,
+   "trial": 4
+  },
+  {
+   "method": "source_code",
+   "size": 10000,
+   "encode_s": 0.047822333999647526,
+   "decode_s": 0.025244750000638305,
+   "trial": 0
+  },
+  {
+   "method": "source_code",
+   "size": 10000,
+   "encode_s": 0.04787537499942118,
+   "decode_s": 0.024896082999475766,
+   "trial": 1
+  },
+  {
+   "method": "source_code",
+   "size": 10000,
+   "encode_s": 0.049349292001352296,
+   "decode_s": 0.025175416998536093,
+   "trial": 2
+  },
+  {
+   "method": "source_code",
+   "size": 10000,
+   "encode_s": 0.047733250001329,
+   "decode_s": 0.024774333998720977,
+   "trial": 3
+  },
+  {
+   "method": "source_code",
+   "size": 10000,
+   "encode_s": 0.0476583749987185,
+   "decode_s": 0.024759667001490016,
+   "trial": 4
+  },
+  {
+   "method": "source_code",
+   "size": 100000,
+   "encode_s": 0.47215958400011004,
+   "decode_s": 0.24440395800047554,
+   "trial": 0
+  },
+  {
+   "method": "source_code",
+   "size": 100000,
+   "encode_s": 0.4705587499993271,
+   "decode_s": 0.24625891700088687,
+   "trial": 1
+  },
+  {
+   "method": "source_code",
+   "size": 100000,
+   "encode_s": 0.4767463330008468,
+   "decode_s": 0.2428095420000318,
+   "trial": 2
+  },
+  {
+   "method": "source_code",
+   "size": 100000,
+   "encode_s": 0.47046641599990835,
+   "decode_s": 0.24713779199919372,
+   "trial": 3
+  },
+  {
+   "method": "source_code",
+   "size": 100000,
+   "encode_s": 0.470613792000222,
+   "decode_s": 0.24385379100021964,
+   "trial": 4
+  },
+  {
+   "method": "chess_games",
+   "size": 1000,
+   "encode_s": 0.038123917000120855,
+   "decode_s": 0.03782645799947204,
+   "trial": 0
+  },
+  {
+   "method": "chess_games",
+   "size": 1000,
+   "encode_s": 0.038767583999288036,
+   "decode_s": 0.03834495800037985,
+   "trial": 1
+  },
+  {
+   "method": "chess_games",
+   "size": 1000,
+   "encode_s": 0.03799054199953389,
+   "decode_s": 0.037410875000205124,
+   "trial": 2
+  },
+  {
+   "method": "chess_games",
+   "size": 1000,
+   "encode_s": 0.03786062499966647,
+   "decode_s": 0.037481499999557855,
+   "trial": 3
+  },
+  {
+   "method": "chess_games",
+   "size": 1000,
+   "encode_s": 0.03795170800003689,
+   "decode_s": 0.03750204199968721,
+   "trial": 4
+  },
+  {
+   "method": "chess_games",
+   "size": 10000,
+   "encode_s": 0.32415587500145193,
+   "decode_s": 0.3297832919997745,
+   "trial": 0
+  },
+  {
+   "method": "chess_games",
+   "size": 10000,
+   "encode_s": 0.32423266699879605,
+   "decode_s": 0.32956979099981254,
+   "trial": 1
+  },
+  {
+   "method": "chess_games",
+   "size": 10000,
+   "encode_s": 0.32508975000018836,
+   "decode_s": 0.33176245800132165,
+   "trial": 2
+  },
+  {
+   "method": "chess_games",
+   "size": 10000,
+   "encode_s": 0.32456083400029456,
+   "decode_s": 0.32989049999923736,
+   "trial": 3
+  },
+  {
+   "method": "chess_games",
+   "size": 10000,
+   "encode_s": 0.32360995900126,
+   "decode_s": 0.32978087499941466,
+   "trial": 4
+  },
+  {
+   "method": "chess_games",
+   "size": 100000,
+   "encode_s": 3.2963836250000895,
+   "decode_s": 3.2515991250002116,
+   "trial": 0
+  },
+  {
+   "method": "chess_games",
+   "size": 100000,
+   "encode_s": 3.1843840419987828,
+   "decode_s": 3.2397644580014457,
+   "trial": 1
+  },
+  {
+   "method": "chess_games",
+   "size": 100000,
+   "encode_s": 3.18505895799899,
+   "decode_s": 3.266892875000849,
+   "trial": 2
+  },
+  {
+   "method": "chess_games",
+   "size": 100000,
+   "encode_s": 3.196918125000593,
+   "decode_s": 3.2808012919995235,
+   "trial": 3
+  },
+  {
+   "method": "chess_games",
+   "size": 100000,
+   "encode_s": 3.2035146250000253,
+   "decode_s": 3.24960000000101,
+   "trial": 4
+  },
+  {
+   "method": "card_decks",
+   "size": 1000,
+   "encode_s": 0.0003738750001502922,
+   "decode_s": 0.0007019160002528224,
+   "trial": 0
+  },
+  {
+   "method": "card_decks",
+   "size": 1000,
+   "encode_s": 0.00035695800033863634,
+   "decode_s": 0.0007070840001688339,
+   "trial": 1
+  },
+  {
+   "method": "card_decks",
+   "size": 1000,
+   "encode_s": 0.00033674999940558337,
+   "decode_s": 0.0006944159995327936,
+   "trial": 2
+  },
+  {
+   "method": "card_decks",
+   "size": 1000,
+   "encode_s": 0.0003423329999350244,
+   "decode_s": 0.0006915829999343259,
+   "trial": 3
+  },
+  {
+   "method": "card_decks",
+   "size": 1000,
+   "encode_s": 0.00035683299938682467,
+   "decode_s": 0.0006912919998285361,
+   "trial": 4
+  },
+  {
+   "method": "card_decks",
+   "size": 10000,
+   "encode_s": 0.0021875410002394347,
+   "decode_s": 0.006380041999364039,
+   "trial": 0
+  },
+  {
+   "method": "card_decks",
+   "size": 10000,
+   "encode_s": 0.0021992919992044335,
+   "decode_s": 0.006327375000182656,
+   "trial": 1
+  },
+  {
+   "method": "card_decks",
+   "size": 10000,
+   "encode_s": 0.002170750000004773,
+   "decode_s": 0.006306833000053302,
+   "trial": 2
+  },
+  {
+   "method": "card_decks",
+   "size": 10000,
+   "encode_s": 0.0021803750005346956,
+   "decode_s": 0.006373083000653423,
+   "trial": 3
+  },
+  {
+   "method": "card_decks",
+   "size": 10000,
+   "encode_s": 0.0021510420010599773,
+   "decode_s": 0.006305124999926193,
+   "trial": 4
+  },
+  {
+   "method": "card_decks",
+   "size": 100000,
+   "encode_s": 0.018014958999629016,
+   "decode_s": 0.06106254099904618,
+   "trial": 0
+  },
+  {
+   "method": "card_decks",
+   "size": 100000,
+   "encode_s": 0.018066417000227375,
+   "decode_s": 0.060613999999986845,
+   "trial": 1
+  },
+  {
+   "method": "card_decks",
+   "size": 100000,
+   "encode_s": 0.018188166999607347,
+   "decode_s": 0.060879375001604785,
+   "trial": 2
+  },
+  {
+   "method": "card_decks",
+   "size": 100000,
+   "encode_s": 0.018458208000083687,
+   "decode_s": 0.06072916699849884,
+   "trial": 3
+  },
+  {
+   "method": "card_decks",
+   "size": 100000,
+   "encode_s": 0.01805558299929544,
+   "decode_s": 0.0611205000004702,
+   "trial": 4
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 1000,
+   "encode_s": 0.0021791249982925365,
+   "decode_s": 0.0037812090013176203,
+   "trial": 0
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 1000,
+   "encode_s": 0.0023114169998734724,
+   "decode_s": 0.003934791000574478,
+   "trial": 1
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 1000,
+   "encode_s": 0.0021636670007865177,
+   "decode_s": 0.003717790999871795,
+   "trial": 2
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 1000,
+   "encode_s": 0.0022336670008371584,
+   "decode_s": 0.0039774580000084825,
+   "trial": 3
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 1000,
+   "encode_s": 0.0021441669996420387,
+   "decode_s": 0.003724042000612826,
+   "trial": 4
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 10000,
+   "encode_s": 0.017998749999605934,
+   "decode_s": 0.035132625000187545,
+   "trial": 0
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 10000,
+   "encode_s": 0.018122958001185907,
+   "decode_s": 0.03465024999968591,
+   "trial": 1
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 10000,
+   "encode_s": 0.017652874999839696,
+   "decode_s": 0.03520766600013303,
+   "trial": 2
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 10000,
+   "encode_s": 0.018199415999333723,
+   "decode_s": 0.03520799999932933,
+   "trial": 3
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 10000,
+   "encode_s": 0.018246666999402805,
+   "decode_s": 0.03525037500003236,
+   "trial": 4
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 100000,
+   "encode_s": 0.17729754100037098,
+   "decode_s": 0.34401462499954505,
+   "trial": 0
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 100000,
+   "encode_s": 0.17555712499961373,
+   "decode_s": 0.34687729100005527,
+   "trial": 1
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 100000,
+   "encode_s": 0.17595083299966063,
+   "decode_s": 0.34704229199996917,
+   "trial": 2
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 100000,
+   "encode_s": 0.1748846249993221,
+   "decode_s": 0.3454592079997383,
+   "trial": 3
+  },
+  {
+   "method": "rubiks_cube",
+   "size": 100000,
+   "encode_s": 0.17510554100044828,
+   "decode_s": 0.3403547919988341,
+   "trial": 4
+  },
+  {
+   "method": "maze",
+   "size": 1000,
+   "encode_s": 0.0009880420002446044,
+   "decode_s": 0.0012773750004271278,
+   "trial": 0
+  },
+  {
+   "method": "maze",
+   "size": 1000,
+   "encode_s": 0.0009795829992071958,
+   "decode_s": 0.0012591670001711464,
+   "trial": 1
+  },
+  {
+   "method": "maze",
+   "size": 1000,
+   "encode_s": 0.0009816250003495952,
+   "decode_s": 0.0012396250003803289,
+   "trial": 2
+  },
+  {
+   "method": "maze",
+   "size": 1000,
+   "encode_s": 0.0009780419986782363,
+   "decode_s": 0.0012335830015217653,
+   "trial": 3
+  },
+  {
+   "method": "maze",
+   "size": 1000,
+   "encode_s": 0.0009489590011071414,
+   "decode_s": 0.001238875000126427,
+   "trial": 4
+  },
+  {
+   "method": "maze",
+   "size": 10000,
+   "encode_s": 0.008154499999363907,
+   "decode_s": 0.011067957999330247,
+   "trial": 0
+  },
+  {
+   "method": "maze",
+   "size": 10000,
+   "encode_s": 0.008116125000015018,
+   "decode_s": 0.011064541999076027,
+   "trial": 1
+  },
+  {
+   "method": "maze",
+   "size": 10000,
+   "encode_s": 0.008276500000647502,
+   "decode_s": 0.01095408299988776,
+   "trial": 2
+  },
+  {
+   "method": "maze",
+   "size": 10000,
+   "encode_s": 0.00815912500002014,
+   "decode_s": 0.011071999999330728,
+   "trial": 3
+  },
+  {
+   "method": "maze",
+   "size": 10000,
+   "encode_s": 0.008063792000029935,
+   "decode_s": 0.010987665998982266,
+   "trial": 4
+  },
+  {
+   "method": "maze",
+   "size": 100000,
+   "encode_s": 0.08103658399886626,
+   "decode_s": 0.10944316600034654,
+   "trial": 0
+  },
+  {
+   "method": "maze",
+   "size": 100000,
+   "encode_s": 0.07944800000041141,
+   "decode_s": 0.11032383299971116,
+   "trial": 1
+  },
+  {
+   "method": "maze",
+   "size": 100000,
+   "encode_s": 0.07959608300006948,
+   "decode_s": 0.10935633400004008,
+   "trial": 2
+  },
+  {
+   "method": "maze",
+   "size": 100000,
+   "encode_s": 0.07976704199973028,
+   "decode_s": 0.10944179200123472,
+   "trial": 3
+  },
+  {
+   "method": "maze",
+   "size": 100000,
+   "encode_s": 0.07954141699883621,
+   "decode_s": 0.10959033300059673,
+   "trial": 4
+  },
+  {
+   "method": "sudoku",
+   "size": 1000,
+   "encode_s": 0.067304583000805,
+   "decode_s": 0.07166258299912442,
+   "trial": 0
+  },
+  {
+   "method": "sudoku",
+   "size": 1000,
+   "encode_s": 0.06650895799975842,
+   "decode_s": 0.06986024999969231,
+   "trial": 1
+  },
+  {
+   "method": "sudoku",
+   "size": 1000,
+   "encode_s": 0.06576708399916242,
+   "decode_s": 0.07537733299977845,
+   "trial": 2
+  },
+  {
+   "method": "sudoku",
+   "size": 1000,
+   "encode_s": 0.06887074999940523,
+   "decode_s": 0.07138387499981036,
+   "trial": 3
+  },
+  {
+   "method": "sudoku",
+   "size": 1000,
+   "encode_s": 0.06807583299996622,
+   "decode_s": 0.07218129200009571,
+   "trial": 4
+  },
+  {
+   "method": "sudoku",
+   "size": 10000,
+   "encode_s": 0.6562808750004478,
+   "decode_s": 0.6913103749993752,
+   "trial": 0
+  },
+  {
+   "method": "sudoku",
+   "size": 10000,
+   "encode_s": 0.6659616670003743,
+   "decode_s": 0.680544374999954,
+   "trial": 1
+  },
+  {
+   "method": "sudoku",
+   "size": 10000,
+   "encode_s": 0.6479613339997741,
+   "decode_s": 0.6943283330001577,
+   "trial": 2
+  },
+  {
+   "method": "sudoku",
+   "size": 10000,
+   "encode_s": 0.6459753749986703,
+   "decode_s": 0.6904972500014992,
+   "trial": 3
+  },
+  {
+   "method": "sudoku",
+   "size": 10000,
+   "encode_s": 0.6446807499996794,
+   "decode_s": 0.7066477080006734,
+   "trial": 4
+  },
+  {
+   "method": "sudoku",
+   "size": 100000,
+   "encode_s": 6.546156291999068,
+   "decode_s": 6.799666500000967,
+   "trial": 0
+  },
+  {
+   "method": "sudoku",
+   "size": 100000,
+   "encode_s": 6.496579125001517,
+   "decode_s": 6.884687499999927,
+   "trial": 1
+  },
+  {
+   "method": "sudoku",
+   "size": 100000,
+   "encode_s": 6.4573712080000405,
+   "decode_s": 6.841330249999373,
+   "trial": 2
+  },
+  {
+   "method": "sudoku",
+   "size": 100000,
+   "encode_s": 6.541564915998606,
+   "decode_s": 6.866401709001366,
+   "trial": 3
+  },
+  {
+   "method": "sudoku",
+   "size": 100000,
+   "encode_s": 6.44031562499913,
+   "decode_s": 6.820449124999868,
+   "trial": 4
+  },
+  {
+   "method": "knitting",
+   "size": 1000,
+   "encode_s": 0.00032258300052490085,
+   "decode_s": 0.0007079999995767139,
+   "trial": 0
+  },
+  {
+   "method": "knitting",
+   "size": 1000,
+   "encode_s": 0.00027295899963064585,
+   "decode_s": 0.0006732080000801943,
+   "trial": 1
+  },
+  {
+   "method": "knitting",
+   "size": 1000,
+   "encode_s": 0.0002545830011513317,
+   "decode_s": 0.000662791999275214,
+   "trial": 2
+  },
+  {
+   "method": "knitting",
+   "size": 1000,
+   "encode_s": 0.0002580420004960615,
+   "decode_s": 0.0006620000003749738,
+   "trial": 3
+  },
+  {
+   "method": "knitting",
+   "size": 1000,
+   "encode_s": 0.00025720799931150395,
+   "decode_s": 0.0006612920005863998,
+   "trial": 4
+  },
+  {
+   "method": "knitting",
+   "size": 10000,
+   "encode_s": 0.001556749999508611,
+   "decode_s": 0.006001708001349471,
+   "trial": 0
+  },
+  {
+   "method": "knitting",
+   "size": 10000,
+   "encode_s": 0.001524332999906619,
+   "decode_s": 0.0057895419995475095,
+   "trial": 1
+  },
+  {
+   "method": "knitting",
+   "size": 10000,
+   "encode_s": 0.001504166999438894,
+   "decode_s": 0.005900083000597078,
+   "trial": 2
+  },
+  {
+   "method": "knitting",
+   "size": 10000,
+   "encode_s": 0.0015116249996935949,
+   "decode_s": 0.0058849590004683705,
+   "trial": 3
+  },
+  {
+   "method": "knitting",
+   "size": 10000,
+   "encode_s": 0.0015059580000524875,
+   "decode_s": 0.005778000000645989,
+   "trial": 4
+  },
+  {
+   "method": "knitting",
+   "size": 100000,
+   "encode_s": 0.012229542000568472,
+   "decode_s": 0.05683179199877486,
+   "trial": 0
+  },
+  {
+   "method": "knitting",
+   "size": 100000,
+   "encode_s": 0.011974500001088018,
+   "decode_s": 0.057446832999630715,
+   "trial": 1
+  },
+  {
+   "method": "knitting",
+   "size": 100000,
+   "encode_s": 0.012114375000237487,
+   "decode_s": 0.057138291998853674,
+   "trial": 2
+  },
+  {
+   "method": "knitting",
+   "size": 100000,
+   "encode_s": 0.01194687499992142,
+   "decode_s": 0.05687087499973131,
+   "trial": 3
+  },
+  {
+   "method": "knitting",
+   "size": 100000,
+   "encode_s": 0.01200425000024552,
+   "decode_s": 0.05694141700041655,
+   "trial": 4
+  },
+  {
+   "method": "beads",
+   "size": 1000,
+   "encode_s": 0.00027550000049814116,
+   "decode_s": 0.000398000000132015,
+   "trial": 0
+  },
+  {
+   "method": "beads",
+   "size": 1000,
+   "encode_s": 0.0002598749997559935,
+   "decode_s": 0.0003443749992584344,
+   "trial": 1
+  },
+  {
+   "method": "beads",
+   "size": 1000,
+   "encode_s": 0.00025445800019952003,
+   "decode_s": 0.00031312499959312845,
+   "trial": 2
+  },
+  {
+   "method": "beads",
+   "size": 1000,
+   "encode_s": 0.00026337499912187923,
+   "decode_s": 0.00030833299933874514,
+   "trial": 3
+  },
+  {
+   "method": "beads",
+   "size": 1000,
+   "encode_s": 0.00025512499996693805,
+   "decode_s": 0.0003189999988535419,
+   "trial": 4
+  },
+  {
+   "method": "beads",
+   "size": 10000,
+   "encode_s": 0.0017946659991139313,
+   "decode_s": 0.0029538750004576286,
+   "trial": 0
+  },
+  {
+   "method": "beads",
+   "size": 10000,
+   "encode_s": 0.0017799159995774971,
+   "decode_s": 0.0028946250004082685,
+   "trial": 1
+  },
+  {
+   "method": "beads",
+   "size": 10000,
+   "encode_s": 0.0017742500003805617,
+   "decode_s": 0.0028619999993679812,
+   "trial": 2
+  },
+  {
+   "method": "beads",
+   "size": 10000,
+   "encode_s": 0.0018016250014625257,
+   "decode_s": 0.003121082998404745,
+   "trial": 3
+  },
+  {
+   "method": "beads",
+   "size": 10000,
+   "encode_s": 0.0017926670007000212,
+   "decode_s": 0.0030978750000940636,
+   "trial": 4
+  },
+  {
+   "method": "beads",
+   "size": 100000,
+   "encode_s": 0.015038957999422564,
+   "decode_s": 0.028759834000084084,
+   "trial": 0
+  },
+  {
+   "method": "beads",
+   "size": 100000,
+   "encode_s": 0.014980750000177068,
+   "decode_s": 0.029002875000514905,
+   "trial": 1
+  },
+  {
+   "method": "beads",
+   "size": 100000,
+   "encode_s": 0.0149802500000078,
+   "decode_s": 0.02874820899887709,
+   "trial": 2
+  },
+  {
+   "method": "beads",
+   "size": 100000,
+   "encode_s": 0.015592166999340407,
+   "decode_s": 0.028932540999448975,
+   "trial": 3
+  },
+  {
+   "method": "beads",
+   "size": 100000,
+   "encode_s": 0.014969416999520035,
+   "decode_s": 0.02802479099955235,
+   "trial": 4
+  },
+  {
+   "method": "weaving",
+   "size": 1000,
+   "encode_s": 0.00018037500012724195,
+   "decode_s": 0.00014837500020803418,
+   "trial": 0
+  },
+  {
+   "method": "weaving",
+   "size": 1000,
+   "encode_s": 0.0001535419996798737,
+   "decode_s": 0.00014600000031350646,
+   "trial": 1
+  },
+  {
+   "method": "weaving",
+   "size": 1000,
+   "encode_s": 0.00015999999959603883,
+   "decode_s": 0.00014133399963611737,
+   "trial": 2
+  },
+  {
+   "method": "weaving",
+   "size": 1000,
+   "encode_s": 0.00016204100029426627,
+   "decode_s": 0.00014620900037698448,
+   "trial": 3
+  },
+  {
+   "method": "weaving",
+   "size": 1000,
+   "encode_s": 0.00015854099910939112,
+   "decode_s": 0.0001415839997207513,
+   "trial": 4
+  },
+  {
+   "method": "weaving",
+   "size": 10000,
+   "encode_s": 0.0008576670006732456,
+   "decode_s": 0.0011966249985562172,
+   "trial": 0
+  },
+  {
+   "method": "weaving",
+   "size": 10000,
+   "encode_s": 0.0008582500013289973,
+   "decode_s": 0.001180041999759851,
+   "trial": 1
+  },
+  {
+   "method": "weaving",
+   "size": 10000,
+   "encode_s": 0.0008639999996375991,
+   "decode_s": 0.0011790410007961327,
+   "trial": 2
+  },
+  {
+   "method": "weaving",
+   "size": 10000,
+   "encode_s": 0.000863582999954815,
+   "decode_s": 0.0011763339989556698,
+   "trial": 3
+  },
+  {
+   "method": "weaving",
+   "size": 10000,
+   "encode_s": 0.0008512080003129086,
+   "decode_s": 0.0011732499988283962,
+   "trial": 4
+  },
+  {
+   "method": "weaving",
+   "size": 100000,
+   "encode_s": 0.006139125000117929,
+   "decode_s": 0.011085916999945766,
+   "trial": 0
+  },
+  {
+   "method": "weaving",
+   "size": 100000,
+   "encode_s": 0.0061129579989938065,
+   "decode_s": 0.011053207999793813,
+   "trial": 1
+  },
+  {
+   "method": "weaving",
+   "size": 100000,
+   "encode_s": 0.0060907499992026715,
+   "decode_s": 0.011014833000444924,
+   "trial": 2
+  },
+  {
+   "method": "weaving",
+   "size": 100000,
+   "encode_s": 0.0060433329999796115,
+   "decode_s": 0.011050958000851097,
+   "trial": 3
+  },
+  {
+   "method": "weaving",
+   "size": 100000,
+   "encode_s": 0.006128583001554944,
+   "decode_s": 0.011011916998540983,
+   "trial": 4
+  },
+  {
+   "method": "knots",
+   "size": 1000,
+   "encode_s": 0.00031283300086215604,
+   "decode_s": 0.00043887499850825407,
+   "trial": 0
+  },
+  {
+   "method": "knots",
+   "size": 1000,
+   "encode_s": 0.00031491600020672195,
+   "decode_s": 0.00041312499888590537,
+   "trial": 1
+  },
+  {
+   "method": "knots",
+   "size": 1000,
+   "encode_s": 0.00030695900022692513,
+   "decode_s": 0.0004049159997521201,
+   "trial": 2
+  },
+  {
+   "method": "knots",
+   "size": 1000,
+   "encode_s": 0.0003096250002272427,
+   "decode_s": 0.0003941249997296836,
+   "trial": 3
+  },
+  {
+   "method": "knots",
+   "size": 1000,
+   "encode_s": 0.0003080000005866168,
+   "decode_s": 0.0004072499996254919,
+   "trial": 4
+  },
+  {
+   "method": "knots",
+   "size": 10000,
+   "encode_s": 0.002231374999610125,
+   "decode_s": 0.003627916999903391,
+   "trial": 0
+  },
+  {
+   "method": "knots",
+   "size": 10000,
+   "encode_s": 0.0022298329986369936,
+   "decode_s": 0.003666417000204092,
+   "trial": 1
+  },
+  {
+   "method": "knots",
+   "size": 10000,
+   "encode_s": 0.0022428749998653075,
+   "decode_s": 0.0037917499994364334,
+   "trial": 2
+  },
+  {
+   "method": "knots",
+   "size": 10000,
+   "encode_s": 0.0022562499998457497,
+   "decode_s": 0.003726291999555542,
+   "trial": 3
+  },
+  {
+   "method": "knots",
+   "size": 10000,
+   "encode_s": 0.002246291000119527,
+   "decode_s": 0.0037667920005333144,
+   "trial": 4
+  },
+  {
+   "method": "knots",
+   "size": 100000,
+   "encode_s": 0.019463209000605275,
+   "decode_s": 0.03549495799961733,
+   "trial": 0
+  },
+  {
+   "method": "knots",
+   "size": 100000,
+   "encode_s": 0.019475625000268337,
+   "decode_s": 0.03536212499966496,
+   "trial": 1
+  },
+  {
+   "method": "knots",
+   "size": 100000,
+   "encode_s": 0.019498624998959713,
+   "decode_s": 0.03604000000086671,
+   "trial": 2
+  },
+  {
+   "method": "knots",
+   "size": 100000,
+   "encode_s": 0.019644707999759703,
+   "decode_s": 0.036104332999457256,
+   "trial": 3
+  },
+  {
+   "method": "knots",
+   "size": 100000,
+   "encode_s": 0.019661708000057843,
+   "decode_s": 0.03556620800009114,
+   "trial": 4
+  },
+  {
+   "method": "origami",
+   "size": 1000,
+   "encode_s": 0.0018882910007960163,
+   "decode_s": 0.001982499999940046,
+   "trial": 0
+  },
+  {
+   "method": "origami",
+   "size": 1000,
+   "encode_s": 0.001877208000223618,
+   "decode_s": 0.0019568339994293638,
+   "trial": 1
+  },
+  {
+   "method": "origami",
+   "size": 1000,
+   "encode_s": 0.0019042909989366308,
+   "decode_s": 0.001960084000529605,
+   "trial": 2
+  },
+  {
+   "method": "origami",
+   "size": 1000,
+   "encode_s": 0.0019925830001739087,
+   "decode_s": 0.002194374999817228,
+   "trial": 3
+  },
+  {
+   "method": "origami",
+   "size": 1000,
+   "encode_s": 0.001990624999962165,
+   "decode_s": 0.0019900419993064133,
+   "trial": 4
+  },
+  {
+   "method": "origami",
+   "size": 10000,
+   "encode_s": 0.016733208000005106,
+   "decode_s": 0.018845583999791415,
+   "trial": 0
+  },
+  {
+   "method": "origami",
+   "size": 10000,
+   "encode_s": 0.016771459000665345,
+   "decode_s": 0.01821941599882848,
+   "trial": 1
+  },
+  {
+   "method": "origami",
+   "size": 10000,
+   "encode_s": 0.017039166999893496,
+   "decode_s": 0.01829354199981026,
+   "trial": 2
+  },
+  {
+   "method": "origami",
+   "size": 10000,
+   "encode_s": 0.016609917000096175,
+   "decode_s": 0.01860204100012197,
+   "trial": 3
+  },
+  {
+   "method": "origami",
+   "size": 10000,
+   "encode_s": 0.016992916998788132,
+   "decode_s": 0.01828195800044341,
+   "trial": 4
+  },
+  {
+   "method": "origami",
+   "size": 100000,
+   "encode_s": 0.16503520900005242,
+   "decode_s": 0.18199249999997846,
+   "trial": 0
+  },
+  {
+   "method": "origami",
+   "size": 100000,
+   "encode_s": 0.1629451250009879,
+   "decode_s": 0.18250854200050526,
+   "trial": 1
+  },
+  {
+   "method": "origami",
+   "size": 100000,
+   "encode_s": 0.1648488749997341,
+   "decode_s": 0.1794503330002044,
+   "trial": 2
+  },
+  {
+   "method": "origami",
+   "size": 100000,
+   "encode_s": 0.16209566699944844,
+   "decode_s": 0.18444316599925514,
+   "trial": 3
+  },
+  {
+   "method": "origami",
+   "size": 100000,
+   "encode_s": 0.16928466700119316,
+   "decode_s": 0.1886030829991796,
+   "trial": 4
+  },
+  {
+   "method": "midi",
+   "size": 1000,
+   "encode_s": 0.006594167000002926,
+   "decode_s": 0.006049124998753541,
+   "trial": 0
+  },
+  {
+   "method": "midi",
+   "size": 1000,
+   "encode_s": 0.006463666000854573,
+   "decode_s": 0.005824458999995841,
+   "trial": 1
+  },
+  {
+   "method": "midi",
+   "size": 1000,
+   "encode_s": 0.0064174590006587096,
+   "decode_s": 0.006114665999120916,
+   "trial": 2
+  },
+  {
+   "method": "midi",
+   "size": 1000,
+   "encode_s": 0.006729624999934458,
+   "decode_s": 0.005873666999832494,
+   "trial": 3
+  },
+  {
+   "method": "midi",
+   "size": 1000,
+   "encode_s": 0.0064603750015521655,
+   "decode_s": 0.005860082999788574,
+   "trial": 4
+  },
+  {
+   "method": "midi",
+   "size": 10000,
+   "encode_s": 0.05683641600080591,
+   "decode_s": 0.05227345899947977,
+   "trial": 0
+  },
+  {
+   "method": "midi",
+   "size": 10000,
+   "encode_s": 0.0609237500011659,
+   "decode_s": 0.050792250000085915,
+   "trial": 1
+  },
+  {
+   "method": "midi",
+   "size": 10000,
+   "encode_s": 0.054886833000637125,
+   "decode_s": 0.05042533399864624,
+   "trial": 2
+  },
+  {
+   "method": "midi",
+   "size": 10000,
+   "encode_s": 0.0578664580007171,
+   "decode_s": 0.05086937499982014,
+   "trial": 3
+  },
+  {
+   "method": "midi",
+   "size": 10000,
+   "encode_s": 0.05549475000043458,
+   "decode_s": 0.05112075000033656,
+   "trial": 4
+  },
+  {
+   "method": "midi",
+   "size": 100000,
+   "encode_s": 0.5715524589995766,
+   "decode_s": 0.5474635829996259,
+   "trial": 0
+  },
+  {
+   "method": "midi",
+   "size": 100000,
+   "encode_s": 0.5609197919984581,
+   "decode_s": 0.5402286250009638,
+   "trial": 1
+  },
+  {
+   "method": "midi",
+   "size": 100000,
+   "encode_s": 0.56098616700001,
+   "decode_s": 0.5398021249984595,
+   "trial": 2
+  },
+  {
+   "method": "midi",
+   "size": 100000,
+   "encode_s": 0.5597197500010225,
+   "decode_s": 0.5385282909992384,
+   "trial": 3
+  },
+  {
+   "method": "midi",
+   "size": 100000,
+   "encode_s": 0.5736709159991733,
+   "decode_s": 0.5382852500006265,
+   "trial": 4
+  },
+  {
+   "method": "gpx",
+   "size": 1000,
+   "encode_s": 0.0009079169994947733,
+   "decode_s": 0.0006582920013897819,
+   "trial": 0
+  },
+  {
+   "method": "gpx",
+   "size": 1000,
+   "encode_s": 0.0008289580000564456,
+   "decode_s": 0.0006087089986976935,
+   "trial": 1
+  },
+  {
+   "method": "gpx",
+   "size": 1000,
+   "encode_s": 0.0008093750002444722,
+   "decode_s": 0.0006037080001988215,
+   "trial": 2
+  },
+  {
+   "method": "gpx",
+   "size": 1000,
+   "encode_s": 0.0008097079989966005,
+   "decode_s": 0.0006402920007531065,
+   "trial": 3
+  },
+  {
+   "method": "gpx",
+   "size": 1000,
+   "encode_s": 0.0008112920004350599,
+   "decode_s": 0.0006073750009818468,
+   "trial": 4
+  },
+  {
+   "method": "gpx",
+   "size": 10000,
+   "encode_s": 0.005453792000480462,
+   "decode_s": 0.004611415999534074,
+   "trial": 0
+  },
+  {
+   "method": "gpx",
+   "size": 10000,
+   "encode_s": 0.005453750000015134,
+   "decode_s": 0.004463332999876002,
+   "trial": 1
+  },
+  {
+   "method": "gpx",
+   "size": 10000,
+   "encode_s": 0.005501874999026768,
+   "decode_s": 0.004434125001353095,
+   "trial": 2
+  },
+  {
+   "method": "gpx",
+   "size": 10000,
+   "encode_s": 0.005466083001010702,
+   "decode_s": 0.004532707998805563,
+   "trial": 3
+  },
+  {
+   "method": "gpx",
+   "size": 10000,
+   "encode_s": 0.005447249999633641,
+   "decode_s": 0.0044875000003230525,
+   "trial": 4
+  },
+  {
+   "method": "gpx",
+   "size": 100000,
+   "encode_s": 0.051794375000099535,
+   "decode_s": 0.0428650829999242,
+   "trial": 0
+  },
+  {
+   "method": "gpx",
+   "size": 100000,
+   "encode_s": 0.05132887500076322,
+   "decode_s": 0.04261295899959805,
+   "trial": 1
+  },
+  {
+   "method": "gpx",
+   "size": 100000,
+   "encode_s": 0.051611666998724104,
+   "decode_s": 0.04271991600035108,
+   "trial": 2
+  },
+  {
+   "method": "gpx",
+   "size": 100000,
+   "encode_s": 0.05224108400034311,
+   "decode_s": 0.04315912499987462,
+   "trial": 3
+  },
+  {
+   "method": "gpx",
+   "size": 100000,
+   "encode_s": 0.0520306670005084,
+   "decode_s": 0.04227112499938812,
+   "trial": 4
+  },
+  {
+   "method": "calendar",
+   "size": 1000,
+   "encode_s": 0.0032500420002179453,
+   "decode_s": 0.005774582999947597,
+   "trial": 0
+  },
+  {
+   "method": "calendar",
+   "size": 1000,
+   "encode_s": 0.003209583999705501,
+   "decode_s": 0.0058560409997880924,
+   "trial": 1
+  },
+  {
+   "method": "calendar",
+   "size": 1000,
+   "encode_s": 0.0031335000003309688,
+   "decode_s": 0.0058800829992833314,
+   "trial": 2
+  },
+  {
+   "method": "calendar",
+   "size": 1000,
+   "encode_s": 0.0031324170013249386,
+   "decode_s": 0.0057511249997332925,
+   "trial": 3
+  },
+  {
+   "method": "calendar",
+   "size": 1000,
+   "encode_s": 0.003135833998385351,
+   "decode_s": 0.005890375001399661,
+   "trial": 4
+  },
+  {
+   "method": "calendar",
+   "size": 10000,
+   "encode_s": 0.028650332998950034,
+   "decode_s": 0.05505875000017113,
+   "trial": 0
+  },
+  {
+   "method": "calendar",
+   "size": 10000,
+   "encode_s": 0.028780250000636443,
+   "decode_s": 0.055258708000110346,
+   "trial": 1
+  },
+  {
+   "method": "calendar",
+   "size": 10000,
+   "encode_s": 0.028544959001010284,
+   "decode_s": 0.055701707999105565,
+   "trial": 2
+  },
+  {
+   "method": "calendar",
+   "size": 10000,
+   "encode_s": 0.0291707079995831,
+   "decode_s": 0.05539229200076079,
+   "trial": 3
+  },
+  {
+   "method": "calendar",
+   "size": 10000,
+   "encode_s": 0.028482541998528177,
+   "decode_s": 0.05568287500136648,
+   "trial": 4
+  },
+  {
+   "method": "calendar",
+   "size": 100000,
+   "encode_s": 0.31177704199944856,
+   "decode_s": 0.555671333000646,
+   "trial": 0
+  },
+  {
+   "method": "calendar",
+   "size": 100000,
+   "encode_s": 0.30412904100012383,
+   "decode_s": 0.5484390839992557,
+   "trial": 1
+  },
+  {
+   "method": "calendar",
+   "size": 100000,
+   "encode_s": 0.3035483329986164,
+   "decode_s": 0.5510454169998411,
+   "trial": 2
+  },
+  {
+   "method": "calendar",
+   "size": 100000,
+   "encode_s": 0.3090815420000581,
+   "decode_s": 0.5522664159998385,
+   "trial": 3
+  },
+  {
+   "method": "calendar",
+   "size": 100000,
+   "encode_s": 0.3034882079991803,
+   "decode_s": 0.5513753340001131,
+   "trial": 4
+  },
+  {
+   "method": "mesh",
+   "size": 1000,
+   "encode_s": 0.0008102910014713416,
+   "decode_s": 0.0005220839993853588,
+   "trial": 0
+  },
+  {
+   "method": "mesh",
+   "size": 1000,
+   "encode_s": 0.0007826669989299262,
+   "decode_s": 0.0004913330012641381,
+   "trial": 1
+  },
+  {
+   "method": "mesh",
+   "size": 1000,
+   "encode_s": 0.0007615829999849666,
+   "decode_s": 0.00048299999980372377,
+   "trial": 2
+  },
+  {
+   "method": "mesh",
+   "size": 1000,
+   "encode_s": 0.0007787079994159285,
+   "decode_s": 0.000488499999846681,
+   "trial": 3
+  },
+  {
+   "method": "mesh",
+   "size": 1000,
+   "encode_s": 0.0007729579992883373,
+   "decode_s": 0.0004915419995086268,
+   "trial": 4
+  },
+  {
+   "method": "mesh",
+   "size": 10000,
+   "encode_s": 0.004157708001002902,
+   "decode_s": 0.0022960829992371146,
+   "trial": 0
+  },
+  {
+   "method": "mesh",
+   "size": 10000,
+   "encode_s": 0.004037124999740627,
+   "decode_s": 0.002230541000244557,
+   "trial": 1
+  },
+  {
+   "method": "mesh",
+   "size": 10000,
+   "encode_s": 0.004068000000188476,
+   "decode_s": 0.0022005419996276032,
+   "trial": 2
+  },
+  {
+   "method": "mesh",
+   "size": 10000,
+   "encode_s": 0.0040684159994270885,
+   "decode_s": 0.0022192090000316966,
+   "trial": 3
+  },
+  {
+   "method": "mesh",
+   "size": 10000,
+   "encode_s": 0.003997832998720696,
+   "decode_s": 0.0022132499998406274,
+   "trial": 4
+  },
+  {
+   "method": "mesh",
+   "size": 100000,
+   "encode_s": 0.03693087499959802,
+   "decode_s": 0.020042959000420524,
+   "trial": 0
+  },
+  {
+   "method": "mesh",
+   "size": 100000,
+   "encode_s": 0.03607679100059613,
+   "decode_s": 0.019386541998756,
+   "trial": 1
+  },
+  {
+   "method": "mesh",
+   "size": 100000,
+   "encode_s": 0.036033291999046924,
+   "decode_s": 0.01926383300087764,
+   "trial": 2
+  },
+  {
+   "method": "mesh",
+   "size": 100000,
+   "encode_s": 0.03608024999994086,
+   "decode_s": 0.019203542000468588,
+   "trial": 3
+  },
+  {
+   "method": "mesh",
+   "size": 100000,
+   "encode_s": 0.03628920800110791,
+   "decode_s": 0.01946358299937856,
+   "trial": 4
+  },
+  {
+   "method": "star_map",
+   "size": 1000,
+   "encode_s": 0.000706374999936088,
+   "decode_s": 0.0005760420008300571,
+   "trial": 0
+  },
+  {
+   "method": "star_map",
+   "size": 1000,
+   "encode_s": 0.0007049590003589401,
+   "decode_s": 0.0005540000001929002,
+   "trial": 1
+  },
+  {
+   "method": "star_map",
+   "size": 1000,
+   "encode_s": 0.00070774999949208,
+   "decode_s": 0.0005520830000023125,
+   "trial": 2
+  },
+  {
+   "method": "star_map",
+   "size": 1000,
+   "encode_s": 0.0006904579986439785,
+   "decode_s": 0.0005582500016316772,
+   "trial": 3
+  },
+  {
+   "method": "star_map",
+   "size": 1000,
+   "encode_s": 0.0007380000006378395,
+   "decode_s": 0.0005712080001103459,
+   "trial": 4
+  },
+  {
+   "method": "star_map",
+   "size": 10000,
+   "encode_s": 0.0031824170000618324,
+   "decode_s": 0.002803957999276463,
+   "trial": 0
+  },
+  {
+   "method": "star_map",
+   "size": 10000,
+   "encode_s": 0.003193582999301725,
+   "decode_s": 0.0027999590001854813,
+   "trial": 1
+  },
+  {
+   "method": "star_map",
+   "size": 10000,
+   "encode_s": 0.003185957999448874,
+   "decode_s": 0.0027957090005656937,
+   "trial": 2
+  },
+  {
+   "method": "star_map",
+   "size": 10000,
+   "encode_s": 0.003190083998561022,
+   "decode_s": 0.0028207499999552965,
+   "trial": 3
+  },
+  {
+   "method": "star_map",
+   "size": 10000,
+   "encode_s": 0.0031882500006759074,
+   "decode_s": 0.0027747910007747123,
+   "trial": 4
+  },
+  {
+   "method": "star_map",
+   "size": 100000,
+   "encode_s": 0.026903500000116765,
+   "decode_s": 0.024468583998896065,
+   "trial": 0
+  },
+  {
+   "method": "star_map",
+   "size": 100000,
+   "encode_s": 0.026895249999142834,
+   "decode_s": 0.024360625000554137,
+   "trial": 1
+  },
+  {
+   "method": "star_map",
+   "size": 100000,
+   "encode_s": 0.027357375000065076,
+   "decode_s": 0.024641459000122268,
+   "trial": 2
+  },
+  {
+   "method": "star_map",
+   "size": 100000,
+   "encode_s": 0.026793832999828737,
+   "decode_s": 0.024400416999924346,
+   "trial": 3
+  },
+  {
+   "method": "star_map",
+   "size": 100000,
+   "encode_s": 0.027079040999524295,
+   "decode_s": 0.028191000001243083,
+   "trial": 4
+  },
+  {
+   "method": "file_metadata",
+   "size": 1000,
+   "encode_s": 0.0019633749998320127,
+   "decode_s": 0.0016035419994295808,
+   "trial": 0
+  },
+  {
+   "method": "file_metadata",
+   "size": 1000,
+   "encode_s": 0.0019254170001659077,
+   "decode_s": 0.0016007920003175968,
+   "trial": 1
+  },
+  {
+   "method": "file_metadata",
+   "size": 1000,
+   "encode_s": 0.0019343330004630843,
+   "decode_s": 0.0016629169986117631,
+   "trial": 2
+  },
+  {
+   "method": "file_metadata",
+   "size": 1000,
+   "encode_s": 0.002000249998673098,
+   "decode_s": 0.001653790999625926,
+   "trial": 3
+  },
+  {
+   "method": "file_metadata",
+   "size": 1000,
+   "encode_s": 0.0020052499985467875,
+   "decode_s": 0.0016340830006811302,
+   "trial": 4
+  },
+  {
+   "method": "file_metadata",
+   "size": 10000,
+   "encode_s": 0.01647899999989022,
+   "decode_s": 0.013867666000805912,
+   "trial": 0
+  },
+  {
+   "method": "file_metadata",
+   "size": 10000,
+   "encode_s": 0.01635350000105973,
+   "decode_s": 0.014214333999916562,
+   "trial": 1
+  },
+  {
+   "method": "file_metadata",
+   "size": 10000,
+   "encode_s": 0.016296665999107063,
+   "decode_s": 0.013968792000014219,
+   "trial": 2
+  },
+  {
+   "method": "file_metadata",
+   "size": 10000,
+   "encode_s": 0.016250374999799533,
+   "decode_s": 0.01418862499849638,
+   "trial": 3
+  },
+  {
+   "method": "file_metadata",
+   "size": 10000,
+   "encode_s": 0.01636862499981362,
+   "decode_s": 0.014159291000396479,
+   "trial": 4
+  },
+  {
+   "method": "file_metadata",
+   "size": 100000,
+   "encode_s": 0.16132633300003363,
+   "decode_s": 0.13739291700039757,
+   "trial": 0
+  },
+  {
+   "method": "file_metadata",
+   "size": 100000,
+   "encode_s": 0.15679937499953667,
+   "decode_s": 0.1376732919998176,
+   "trial": 1
+  },
+  {
+   "method": "file_metadata",
+   "size": 100000,
+   "encode_s": 0.15685795900026278,
+   "decode_s": 0.13611420799861662,
+   "trial": 2
+  },
+  {
+   "method": "file_metadata",
+   "size": 100000,
+   "encode_s": 0.15665454200097884,
+   "decode_s": 0.1397915830002603,
+   "trial": 3
+  },
+  {
+   "method": "file_metadata",
+   "size": 100000,
+   "encode_s": 0.15739366600064386,
+   "decode_s": 0.1361754169993219,
+   "trial": 4
+  },
+  {
+   "method": "weather_log",
+   "size": 1000,
+   "encode_s": 0.0013474999996105907,
+   "decode_s": 0.0007141249989217613,
+   "trial": 0
+  },
+  {
+   "method": "weather_log",
+   "size": 1000,
+   "encode_s": 0.0013131249997968553,
+   "decode_s": 0.0007004580002103467,
+   "trial": 1
+  },
+  {
+   "method": "weather_log",
+   "size": 1000,
+   "encode_s": 0.0012862920011684764,
+   "decode_s": 0.0006929999999556458,
+   "trial": 2
+  },
+  {
+   "method": "weather_log",
+   "size": 1000,
+   "encode_s": 0.001290792000872898,
+   "decode_s": 0.0006886659994052025,
+   "trial": 3
+  },
+  {
+   "method": "weather_log",
+   "size": 1000,
+   "encode_s": 0.0013237080001999857,
+   "decode_s": 0.0007045000002108281,
+   "trial": 4
+  },
+  {
+   "method": "weather_log",
+   "size": 10000,
+   "encode_s": 0.008910291999200126,
+   "decode_s": 0.00406700000166893,
+   "trial": 0
+  },
+  {
+   "method": "weather_log",
+   "size": 10000,
+   "encode_s": 0.008708416999070323,
+   "decode_s": 0.004005917000540649,
+   "trial": 1
+  },
+  {
+   "method": "weather_log",
+   "size": 10000,
+   "encode_s": 0.008670125000207918,
+   "decode_s": 0.004017875000499771,
+   "trial": 2
+  },
+  {
+   "method": "weather_log",
+   "size": 10000,
+   "encode_s": 0.00867570799891837,
+   "decode_s": 0.004118542001378955,
+   "trial": 3
+  },
+  {
+   "method": "weather_log",
+   "size": 10000,
+   "encode_s": 0.008657042000777437,
+   "decode_s": 0.004101165999600198,
+   "trial": 4
+  },
+  {
+   "method": "weather_log",
+   "size": 100000,
+   "encode_s": 0.08353054200051702,
+   "decode_s": 0.038414874999944004,
+   "trial": 0
+  },
+  {
+   "method": "weather_log",
+   "size": 100000,
+   "encode_s": 0.0827179169991723,
+   "decode_s": 0.03822420799951942,
+   "trial": 1
+  },
+  {
+   "method": "weather_log",
+   "size": 100000,
+   "encode_s": 0.08338566699967487,
+   "decode_s": 0.03852562499923806,
+   "trial": 2
+  },
+  {
+   "method": "weather_log",
+   "size": 100000,
+   "encode_s": 0.08266237499992712,
+   "decode_s": 0.03818762499940931,
+   "trial": 3
+  },
+  {
+   "method": "weather_log",
+   "size": 100000,
+   "encode_s": 0.08286304200009909,
+   "decode_s": 0.038566125000215834,
+   "trial": 4
+  }
+ ]
+}

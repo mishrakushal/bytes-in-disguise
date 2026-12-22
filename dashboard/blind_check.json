@@ -1,0 +1,308 @@
+[
+ {
+  "method": "bird_song",
+  "kind": "carrier",
+  "what_it_is": "synthetic chirp audio",
+  "first_look": "suspicious",
+  "first_reason": "A leading sweep followed by a dense regular grid of chirps in many bands.",
+  "closer_look": "suspicious",
+  "closer_reason": "The sweep looks like a sync marker and the eight bands of rapid short tones look like modem-style data."
+ },
+ {
+  "method": "bird_song",
+  "kind": "control",
+  "what_it_is": "birdsong-like recording",
+  "first_look": "ordinary",
+  "first_reason": "Spectrogram shows a few chirp motifs repeating over background noise.",
+  "closer_look": "ordinary",
+  "closer_reason": "The three motifs recur at regular intervals with identical shapes; it looks synthetic but shows no dense or irregular structure."
+ },
+ {
+  "method": "bookshelf",
+  "kind": "carrier",
+  "what_it_is": "bookshelf illustration",
+  "first_look": "ordinary",
+  "first_reason": "A clean drawing of shelves with varied books.",
+  "closer_look": "ordinary",
+  "closer_reason": "62-colour palette with no duplicates and no trailing data; book attributes vary a lot but nothing concrete is wrong."
+ },
+ {
+  "method": "bookshelf",
+  "kind": "control",
+  "what_it_is": "bookshelf illustration",
+  "first_look": "ordinary",
+  "first_reason": "A clean drawing of shelves with books grouped in series.",
+  "closer_look": "ordinary",
+  "closer_reason": "62-colour palette with no duplicates and no trailing data; runs of identical books look like sets."
+ },
+ {
+  "method": "calendar",
+  "kind": "carrier",
+  "what_it_is": "office calendar",
+  "first_look": "ordinary",
+  "first_reason": "Normal meetings with rooms and categories.",
+  "closer_look": "suspicious",
+  "closer_reason": "PRIORITY is spread evenly over 0, 1, 5 and 9, and CLASS and TRANSP are near 50/50, like coin flips; 11.ics keeps these constant."
+ },
+ {
+  "method": "calendar",
+  "kind": "control",
+  "what_it_is": "office calendar",
+  "first_look": "ordinary",
+  "first_reason": "Normal recurring meetings.",
+  "closer_look": "ordinary",
+  "closer_reason": "262 events with consistent, constant fields, as a generated or exported calendar would have."
+ },
+ {
+  "method": "chess_games",
+  "kind": "carrier",
+  "what_it_is": "chess game collection",
+  "first_look": "suspicious",
+  "first_reason": "The moves look random for real games.",
+  "closer_look": "suspicious",
+  "closer_reason": "Openings such as 1. Na3 g5 and aimless piece shuffling continue through named tournament games, so the move choices do not look like human play."
+ },
+ {
+  "method": "chess_games",
+  "kind": "control",
+  "what_it_is": "famous chess games",
+  "first_look": "ordinary",
+  "first_reason": "Well-known classic games.",
+  "closer_look": "ordinary",
+  "closer_reason": "Short file of recognisable historical games with normal notation."
+ },
+ {
+  "method": "christmas_lights",
+  "kind": "carrier",
+  "what_it_is": "animated holiday lights",
+  "first_look": "ordinary",
+  "first_reason": "A cartoon house with blinking coloured lights.",
+  "closer_look": "suspicious",
+  "closer_reason": "Bulbs are recoloured together about every 10 frames from about eight colours including near-black, like three bits per bulb."
+ },
+ {
+  "method": "christmas_lights",
+  "kind": "control",
+  "what_it_is": "animated holiday lights",
+  "first_look": "ordinary",
+  "first_reason": "A cartoon house with blinking coloured lights.",
+  "closer_look": "suspicious",
+  "closer_reason": "The bulbs hold, then are recoloured together about every 20 frames from four colours, with no visible chase pattern, like a data display."
+ },
+ {
+  "method": "file_metadata",
+  "kind": "carrier",
+  "what_it_is": "job marker files with odd metadata",
+  "first_look": "suspicious",
+  "first_reason": "Empty files with wildly varying owners, permissions and dates.",
+  "closer_look": "suspicious",
+  "closer_reason": "199 files have random-looking uid, gid, mode and mtime from 2001 to 2022; only files 1, 100 and 159 have uid 0 with gid 1103."
+ },
+ {
+  "method": "file_metadata",
+  "kind": "control",
+  "what_it_is": "job marker files",
+  "first_look": "ordinary",
+  "first_reason": "A list of numbered empty .done files.",
+  "closer_look": "ordinary",
+  "closer_reason": "Uniform owner and increasing times with uneven gaps; the only regularity noticed is mode 0600 on every 17th file."
+ },
+ {
+  "method": "gpx",
+  "kind": "carrier",
+  "what_it_is": "cycling GPS track",
+  "first_look": "suspicious",
+  "first_reason": "Coordinates and elevations carry 12 to 14 decimals, far beyond GPS precision.",
+  "closer_look": "suspicious",
+  "closer_reason": "The last digit is never 5 in latitude, longitude or elevation over 148 points."
+ },
+ {
+  "method": "gpx",
+  "kind": "control",
+  "what_it_is": "cycling GPS track",
+  "first_look": "ordinary",
+  "first_reason": "A normal ride with timestamps and elevation.",
+  "closer_look": "ordinary",
+  "closer_reason": "Six-decimal coordinates, irregular 8 to 12 s sampling and no missing final digits."
+ },
+ {
+  "method": "knitting",
+  "kind": "carrier",
+  "what_it_is": "knitting pattern",
+  "first_look": "suspicious",
+  "first_reason": "The rounds are a random jumble of stitches with no visible repeat.",
+  "closer_look": "suspicious",
+  "closer_reason": "All 72 rounds are unique, with no motif that a knitter could follow."
+ },
+ {
+  "method": "knitting",
+  "kind": "control",
+  "what_it_is": "knitting pattern",
+  "first_look": "ordinary",
+  "first_reason": "Looks like a normal cowl pattern with repeating cable and lace rounds.",
+  "closer_look": "ordinary",
+  "closer_reason": "48 rounds cycle through only 3 distinct lines, with a consistent repeat."
+ },
+ {
+  "method": "landscape",
+  "kind": "carrier",
+  "what_it_is": "landscape illustration",
+  "first_look": "ordinary",
+  "first_reason": "A simple flat lake and mountain picture with slight grain.",
+  "closer_look": "suspicious",
+  "closer_reason": "The 230-colour palette holds many near-identical shades and pixels switch among five variants across the picture area, a likely place for hidden data."
+ },
+ {
+  "method": "landscape",
+  "kind": "control",
+  "what_it_is": "landscape illustration",
+  "first_look": "ordinary",
+  "first_reason": "A simple flat lake and mountain picture.",
+  "closer_look": "suspicious",
+  "closer_reason": "184 of the 230 palette entries are duplicates, yet pixels switch among the identical copies, which has no visual purpose."
+ },
+ {
+  "method": "recipes",
+  "kind": "carrier",
+  "what_it_is": "generated recipe collection",
+  "first_look": "suspicious",
+  "first_reason": "Recipes combine ingredients and amounts in a random-looking way.",
+  "closer_look": "suspicious",
+  "closer_reason": "58 recipes follow one template with arbitrary ingredient mixes and odd amounts, which suggests the choices encode something."
+ },
+ {
+  "method": "recipes",
+  "kind": "control",
+  "what_it_is": "recipe collection",
+  "first_look": "ordinary",
+  "first_reason": "Sensible everyday recipes.",
+  "closer_look": "ordinary",
+  "closer_reason": "Quantities, methods and timings are coherent."
+ },
+ {
+  "method": "source_code",
+  "kind": "carrier",
+  "what_it_is": "Python helper functions",
+  "first_look": "ordinary",
+  "first_reason": "Plain small functions with docstrings and lookup tables.",
+  "closer_look": "suspicious",
+  "closer_reason": "58 generated-looking functions hold 638 constants spread almost evenly over 1 to 1022, with senseless defaults such as offset=1012 on an 8-entry table."
+ },
+ {
+  "method": "source_code",
+  "kind": "control",
+  "what_it_is": "filename matching module",
+  "first_look": "ordinary",
+  "first_reason": "Looks like the standard library fnmatch module.",
+  "closer_look": "ordinary",
+  "closer_reason": "Code and comments read as normal fnmatch source, with no trailing whitespace or added logic seen in the parts checked."
+ },
+ {
+  "method": "star_map",
+  "kind": "carrier",
+  "what_it_is": "star field drawing",
+  "first_look": "ordinary",
+  "first_reason": "A plain list of circles for a night sky.",
+  "closer_look": "suspicious",
+  "closer_reason": "The last digit is never 5 in any of cx, cy or r over 225 circles, and star colours are jittered in their low bits."
+ },
+ {
+  "method": "star_map",
+  "kind": "control",
+  "what_it_is": "star field drawing",
+  "first_look": "ordinary",
+  "first_reason": "A plain list of circles for a night sky.",
+  "closer_look": "ordinary",
+  "closer_reason": "Five fixed colours, one-decimal coordinates and no missing final digits."
+ },
+ {
+  "method": "sudoku",
+  "kind": "carrier",
+  "what_it_is": "sudoku solutions",
+  "first_look": "ordinary",
+  "first_reason": "Looks like a solutions section of a puzzle book.",
+  "closer_look": "ordinary",
+  "closer_reason": "All 217 grids are valid and none repeat; the leading digit leans somewhat towards 8, which is weak evidence only."
+ },
+ {
+  "method": "sudoku",
+  "kind": "control",
+  "what_it_is": "sudoku solutions",
+  "first_look": "ordinary",
+  "first_reason": "Looks like a solutions section of a puzzle book.",
+  "closer_look": "ordinary",
+  "closer_reason": "All 120 grids are valid and none repeat; nothing concrete stands out."
+ },
+ {
+  "method": "typography",
+  "kind": "carrier",
+  "what_it_is": "short essay page",
+  "first_look": "suspicious",
+  "first_reason": "The prose is a string of unrelated filler sentences.",
+  "closer_look": "suspicious",
+  "closer_reason": "Nearly every word is wrapped in its own tag and class, about 800 combinations with imperceptible style differences."
+ },
+ {
+  "method": "typography",
+  "kind": "control",
+  "what_it_is": "short travel essay",
+  "first_look": "ordinary",
+  "first_reason": "A normal, readable walking account with simple styling.",
+  "closer_look": "ordinary",
+  "closer_reason": "Plain markup with a handful of tags and one ordinary emphasis."
+ },
+ {
+  "method": "weather_log",
+  "kind": "carrier",
+  "what_it_is": "weather station log",
+  "first_look": "ordinary",
+  "first_reason": "Plausible 10-minute readings with smooth variation.",
+  "closer_look": "suspicious",
+  "closer_reason": "The last digit is never 5 in any of the seven 3-decimal columns over 244 rows, which chance would not produce."
+ },
+ {
+  "method": "weather_log",
+  "kind": "control",
+  "what_it_is": "weather station log",
+  "first_look": "ordinary",
+  "first_reason": "Plausible 10-minute readings.",
+  "closer_look": "ordinary",
+  "closer_reason": "Usual one-decimal precision and smooth series; all final digits occur."
+ },
+ {
+  "method": "word_story",
+  "kind": "carrier",
+  "what_it_is": "prose",
+  "first_look": "suspicious",
+  "first_reason": "Same kind of meaningless name-and-object sentences.",
+  "closer_look": "suspicious",
+  "closer_reason": "210 sentences in mostly five-sentence paragraphs reuse one template with only the words swapped, like a word-choice code."
+ },
+ {
+  "method": "word_story",
+  "kind": "control",
+  "what_it_is": "short story",
+  "first_look": "ordinary",
+  "first_reason": "A coherent, well-written story.",
+  "closer_look": "ordinary",
+  "closer_reason": "Plain ASCII with no odd spacing or characters."
+ },
+ {
+  "method": "zero_width",
+  "kind": "carrier",
+  "what_it_is": "prose text with invisible characters",
+  "first_look": "suspicious",
+  "first_reason": "Disjointed sentences, and the raw view shows junk glyphs between letters.",
+  "closer_look": "suspicious",
+  "closer_reason": "1,575 invisible characters, mostly variation selectors, map to about 1,540 bytes with a short header, a zero run and random-looking data."
+ },
+ {
+  "method": "zero_width",
+  "kind": "control",
+  "what_it_is": "short prose",
+  "first_look": "suspicious",
+  "first_reason": "Grammatical but meaningless sentences full of names and random objects.",
+  "closer_look": "suspicious",
+  "closer_reason": "Every paragraph follows one rigid template with swapped names, adjectives, nouns and adverbs."
+ }
+]
