@@ -56,13 +56,17 @@ button:has(.ic){display:inline-flex;align-items:center;justify-content:center;ga
 #theme:hover{background:none}
 .track{position:relative;width:58px;height:32px;border-radius:16px;border:1px solid var(--rule);background:var(--well);transition:background .3s,border-color .18s}
 #theme:hover .track{border-color:var(--ink)}
-.knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);transition:transform .45s var(--out)}
-.knob .ic{position:absolute;inset:5px;width:16px;height:16px;transition:transform .45s var(--out),opacity .25s}
+.knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);transition:transform .25s var(--out)}
+.knob .ic{position:absolute;inset:5px;width:16px;height:16px;transition:transform .25s var(--out),opacity .2s}
 .knob .ic+.ic,[aria-checked=true] .knob .ic{opacity:0;transform:rotate(-90deg) scale(.4)}
 [aria-checked=true] .knob{transform:translateX(26px)}
 [aria-checked=true] .knob .ic+.ic{opacity:1;transform:none}
-.fade,.fade *{transition:background-color .35s,color .35s,border-color .35s,fill .35s,stroke .35s!important}
-.fade .knob,.fade .knob .ic{transition:transform .45s var(--out),opacity .25s,background-color .35s!important}
+/* A theme change crossfades one picture of the page. A colour transition on each element is slow. */
+.recolor :is(button,.track,mark){transition:none!important}
+::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+.track{view-transition-name:theme-switch}
+::view-transition-old(theme-switch){display:none}
+::view-transition-new(theme-switch){animation:none}
 
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem;align-items:center;padding-top:1.5rem}
 .hero p{font-size:var(--f2);line-height:1.5}
@@ -360,7 +364,7 @@ footer{padding-block:5rem 3rem}
 @media(max-width:1080px){.spot{grid-template-columns:minmax(0,1fr)}.picks{display:flex;overflow-x:auto;padding:4px}.picks button{flex:none;white-space:nowrap}}
 @media(max-width:820px){.puzzle{grid-template-columns:minmax(0,1fr)}dialog{padding-inline:1rem}section{padding-top:4rem}.hero{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:.5rem}.hero figure{order:-1}.maps,.pair{grid-template-columns:minmax(0,1fr)}.gal figure{grid-column:1/-1!important}.hero p{font-size:1.1rem}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:.8rem;border-bottom:1px solid var(--hair)}.stack th,.stack td{display:block;border:0;padding:.15rem 0}.stack td::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400;font-size:var(--f0)}#winners td span{display:inline}#winners td:nth-child(2){font-size:1rem}}
-@media(prefers-reduced-motion:reduce){*,.fade,.fade *,.fade .knob,.fade .knob .ic{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 summary{min-height:44px;line-height:44px;cursor:pointer}
 .scroll tbody th[scope=row],.scroll thead th:first-child,.group .medium{position:sticky;left:0;background:var(--paper)}
 #v-found{position:sticky;top:1rem}
@@ -1068,10 +1072,17 @@ $("award-text").textContent = D.award ? `The award goes to ${BY[D.award].title}.
 const dark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches
 const nameTheme = () => $("theme").setAttribute("aria-checked", dark())
 $("theme").addEventListener("click", () => {
-  const next = dark() ? "light" : "dark"
-  document.documentElement.classList.add("fade")
-  setTimeout(() => document.documentElement.classList.remove("fade"), 500)
-  document.documentElement.dataset.theme = next
+  const root = document.documentElement, next = dark() ? "light" : "dark"
+  const recolor = () => {
+    root.classList.add("recolor")
+    root.dataset.theme = next
+    nameTheme()
+    getComputedStyle(root).color // Applies the new colours before the transitions come back.
+    root.classList.remove("recolor")
+  }
+  // A second press skips the first crossfade, and the skipped one rejects its promise.
+  if (document.startViewTransition && !calm()) document.startViewTransition(recolor).ready.catch(() => {})
+  else recolor()
   try { localStorage.setItem("cds-theme", next) } catch {}
 })
 new MutationObserver(nameTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]})

@@ -41,7 +41,7 @@ The page does not depend on them for identity:
 
 ## Themes
 
-The page follows the system setting. A switch with the name "Dark theme" overrides it, and the page remembers the choice. The knob slides and its sun turns into a moon.
+The page follows the system setting. A switch with the name "Dark theme" overrides it, and the page remembers the choice. The knob slides and its sun turns into a moon. The page crossfades to the new colours as one picture in 0.2 seconds. Do not put a colour transition on each element, because the page has thousands of them and the switch becomes slow.
 
 ## Icons
 
