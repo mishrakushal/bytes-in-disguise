@@ -157,7 +157,6 @@ def build(results_path: Path) -> str:
         "methods": methods,
         "test_labels": TEST_LABELS,
         "blind": json.loads(read(HERE / "blind_check.json")),
-        "award": json.loads(read(ROOT / "awards.json"))["most_creative"],
     }
     template = read(HERE / "template.html")
     lyrics = (ROOT / "samples/jingle_bells.txt").read_bytes()

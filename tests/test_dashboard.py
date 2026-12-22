@@ -25,8 +25,6 @@ def test_page_holds_the_official_results() -> None:
     assert found
     shown = json.loads(found[1])
     results = json.loads((ROOT / "results/results.json").read_text(encoding="utf-8"))
-    award = json.loads((ROOT / "awards.json").read_text(encoding="utf-8"))["most_creative"]
-    assert shown["award"] == award and award in {None, *METHODS}
     assert {m["name"] for m in shown["methods"]} == set(METHODS)
     for key, value in results.items():
         if key != "methods":

@@ -505,11 +505,6 @@ summary{min-height:44px;line-height:44px;cursor:pointer}
 <details><summary>The same values as a table</summary><div class="scroll" id="eff-table" tabindex="0" role="group" aria-label="Table of size and speed"></div></details>
 </section>
 
-<section id="award">
-<h2>Most creative</h2>
-<p id="award-text"></p>
-</section>
-
 <section id="limits">
 <h2>What these results do not show</h2>
 <ul>
@@ -1065,8 +1060,6 @@ const drawEfficiency = () => {
   $("eff-table").innerHTML = `<table><thead><tr><th>Method<th class="n">Carrier bytes<th class="n">Bytes for each data byte<th class="n">Encode, seconds<th class="n">Decode, seconds<th class="n">Speed</thead><tbody>${D.methods.map(m => { const s = m.sizes[size]; return `<tr><th scope="row">${titled(m)}</th><td class="n">${s.carrier_bytes.toLocaleString("en-US")}</td><td class="n">${count(s.ratio)}</td><td class="n">${s.encode_s.toFixed(3)}</td><td class="n">${s.decode_s.toFixed(3)}</td><td class="n">${rate(s.bytes_per_second)}</td></tr>` }).join("")}${Object.entries(REFS).map(([k, n]) => `<tr><th scope="row">${n} (reference)</th><td class="n">${r[k].toLocaleString("en-US")}</td><td class="n">${count(r[k] / bytes)}</td><td class="n" colspan="3">not measured</td></tr>`).join("")}</tbody></table>`
 }
 for (const i of document.querySelectorAll("[name=size]")) i.addEventListener("change", drawEfficiency)
-
-$("award-text").textContent = D.award ? `The award goes to ${BY[D.award].title}. ${BY[D.award].how} This is one person's choice, not a score.` : "Not chosen yet. A person will choose this winner. No score decides it."
 
 // Theme.
 const dark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches
