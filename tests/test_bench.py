@@ -5,11 +5,13 @@ import wave
 from importlib.util import find_spec
 from pathlib import Path
 
+import mido
 import numpy as np
 import pytest
 from numpy.typing import NDArray
 
 from bench import damage, measure, score, spec
+from bench.adapters import midi as midi_adapter
 from cds.registry import METHODS
 
 
@@ -67,8 +69,26 @@ def test_damage_is_repeatable_and_real(name: str, tmp_path: Path) -> None:
         damage.apply(method, test, src, a, "x")
         damage.apply(method, test, src, b, "x")
         assert content(a) == content(b)
-        if test not in ("plain_copy", "nfkc", "lowercase"):  # these can change nothing
-            assert content(a) != content(src), test
+        if test in ("plain_copy", "nfkc", "lowercase"):  # these can change nothing
+            continue
+        if (name, test) == ("midi", "round_numbers"):  # all its numbers are multiples of 10
+            continue
+        assert content(a) != content(src), test
+
+
+def test_midi_adapter_rounds_uneven_numbers(tmp_path: Path) -> None:
+    song = mido.MidiFile()
+    song.add_track().extend(
+        [
+            mido.MetaMessage("set_tempo", tempo=545_455),
+            mido.Message("note_on", note=61, velocity=64, time=13),
+            mido.Message("note_off", note=61, time=118),
+        ]
+    )
+    song.save(tmp_path / "a.mid")
+    midi_adapter.round_numbers(tmp_path / "a.mid", tmp_path / "b.mid")
+    tempo, on, off, _ = mido.MidiFile(tmp_path / "b.mid").tracks[0]
+    assert (tempo.tempo, on.note, on.velocity, on.time, off.time) == (545_460, 61, 60, 10, 120)
 
 
 def _wav(path: Path, width: int, rate: int) -> None:
