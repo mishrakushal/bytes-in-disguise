@@ -1,4 +1,6 @@
-# Creative data storage
+# Bytes in Disguise
+
+See the dashboard: <https://mishrakushal.github.io/bytes-in-disguise/>
 
 Any medium with states that you can tell apart can store a file. This project stores files in 36 of them, such as bird song, chess games, knitting patterns and sudoku grids. Every method gives back every byte, up to the file sizes under [Limits](#limits).
 
@@ -61,7 +63,7 @@ uv run python -m dashboard.trace
 uv run python -m dashboard.build
 ```
 
-The first command makes the example files. The second one finds the symbols that hold each letter of "Jingle". The third one writes `dashboard/index.html`.
+The first command makes the example files. The second one finds the symbols that hold each letter of "Jingle". The third one writes `dashboard/index.html`. A push to `main` puts that file on GitHub Pages.
 
 The text of the dashboard also holds the full lyrics, in invisible characters after its words. To read them, copy the whole page, paste it into `page.txt`, and run this command:
 
