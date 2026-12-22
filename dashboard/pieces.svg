@@ -1,0 +1,8 @@
+<svg hidden aria-hidden="true">
+<symbol id="p-p" viewBox="0 0 45 45"><path d="M20 19h5c3 4 4 9 5 14H15c1-5 2-10 5-14z"/><circle cx="22.5" cy="14.5" r="5.5"/><path d="M11 33h23v5H11z"/></symbol>
+<symbol id="p-r" viewBox="0 0 45 45"><path d="M12 8h5v4h3V8h5v4h3V8h5v9h-4l1 16H15l1-16h-4z"/><path d="M10 33h25v5H10z"/></symbol>
+<symbol id="p-n" viewBox="0 0 45 45"><path d="M15 33c0-7 7-9 7-14l-7 3.5-4-3.5 6-8.5.5-4 4 3C29.5 10 34 17 32 33z"/><circle cx="19" cy="14" r=".8"/><path d="M11 33h24v5H11z"/></symbol>
+<symbol id="p-b" viewBox="0 0 45 45"><path d="M22.5 10.5C31 16 32 22 27.5 27l2 6h-14l2-6C13 22 14 16 22.5 10.5z"/><circle cx="22.5" cy="8.5" r="2.6"/><path d="M22.5 16v8M18.5 20h8"/><path d="M11 33h23v5H11z"/></symbol>
+<symbol id="p-q" viewBox="0 0 45 45"><path d="M9.5 14l5 13 1.5 6h13l1.5-6 5-13-7 8-1.5-12-4.5 11-4.5-11-1.5 12z"/><circle cx="9.5" cy="12.5" r="2"/><circle cx="18" cy="8.5" r="2"/><circle cx="27" cy="8.5" r="2"/><circle cx="35.5" cy="12.5" r="2"/><path d="M12 33h21v5H12z"/></symbol>
+<symbol id="p-k" viewBox="0 0 45 45"><path d="M21 4h3v3h3v3h-3v5h-3v-5h-3V7h3z"/><path d="M22.5 16c4-4 13.5-1 11 6-1 4-3.5 7-4 11h-14c-.5-4-3-7-4-11-2.5-7 7-10 11-6z"/><path d="M22.5 16v13"/><path d="M12 33h21v5H12z"/></symbol>
+</svg>

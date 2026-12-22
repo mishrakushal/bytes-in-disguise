@@ -184,6 +184,7 @@ def build(results_path: Path) -> str:
         "__KEY__": base64.b64encode(scramble).decode(),
         "__READER__": read(HERE / "reader.js"),
         "__ICONS__": icons(template),
+        "__PIECES__": read(HERE / "pieces.svg"),
         "__ICON_LICENSE__": html.escape(read(HERE / "icons/LICENSE")),
         "__TABLE_DNA__": puzzles.dna_table(),
         "__TABLE_MORSE__": puzzles.morse_table(),

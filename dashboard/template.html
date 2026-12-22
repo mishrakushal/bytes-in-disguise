@@ -82,6 +82,7 @@ audio{width:100%;margin-top:.75rem;height:44px}
 .lyrics{white-space:pre-wrap}
 mark{background:none;color:inherit;border-radius:2px;transition:background .4s,box-shadow .4s}
 .show mark,.show .typo [c]{background:color-mix(in oklab,var(--accent) 24%,transparent);box-shadow:0 1px 0 var(--accent)}
+.show mark.after{border-radius:0;background:none;box-shadow:2px 0 0 var(--accent)}
 .typo{background:#F5EFE0;color:#2B2A24;padding:1.5rem;border-radius:4px;max-height:32rem;overflow:auto}
 
 table{border-collapse:collapse;width:100%;font-size:var(--f0)}
@@ -144,6 +145,8 @@ input[type=radio]{width:18px;height:18px;margin:0}
 .ex .stage>img,.ex .stage>svg{cursor:zoom-in}
 .ex>.deck{padding-right:0;margin-top:0}
 .gal .ex:has(>.deck) .expand{position:static;margin-bottom:.5rem}
+.ex:has(>.view)>.expand{position:static;display:flex;margin:0 0 .5rem auto}
+.ex .raw .carrier{padding-right:1rem}
 .solution{fill:none;stroke:#ff4d8d;stroke-width:.55;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;visibility:hidden}
 .solution *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--out)}
 .solved .solution{visibility:visible}.solved .solution *{stroke-dashoffset:0}
@@ -232,6 +235,119 @@ figcaption p{margin:.3rem 0;font-size:.95rem;line-height:1.5}
 .deck span{background:#fffdf6;border:1px solid #8d8874;border-radius:3px;aspect-ratio:4/5;padding:.1rem .15rem;overflow:hidden;font:650 clamp(.6rem,1.6vw,.82rem)/1.2 "Schibsted Grotesk",sans-serif}
 .deck .red{color:#B8124A}.deck .black{color:#2B2A24}
 
+/* Drawn views: an ordinary file as the thing that it stands for. .tell appears with the data. */
+.tell:not(.show *){display:none}
+.view h4{margin:0 0 .5rem;font-size:1rem;line-height:1.3}
+.view .view-title{font-size:var(--f2)}
+.view .small{margin-top:0}
+.view svg{display:block}
+.view .grid{fill:none;stroke:var(--hair);stroke-width:1;vector-effect:non-scaling-stroke}
+.raw{margin-top:.75rem}
+.view-key{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;padding:0;margin:.75rem 0;max-width:none;font-size:var(--f0)}
+.view-key li{display:flex;align-items:center;gap:.5rem;margin:0}
+
+.cal{display:grid;grid-template-columns:3.2rem repeat(5,minmax(7.5rem,1fr));min-width:40.7rem;font-size:var(--f0)}
+.cal-head{display:contents}
+.cal-head>div{padding:.4rem .5rem;color:var(--muted);border-bottom:1px solid var(--rule)}
+.cal-head b{color:var(--ink);font-weight:650}
+.cal-hours,.cal-day{position:relative;height:calc(var(--hours)*4.5rem);margin-bottom:.8rem}
+.cal-hours span{position:absolute;right:.6rem;transform:translateY(-50%);color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.cal-hours span:first-child{transform:none}
+.cal-day{border-left:1px solid var(--hair);border-bottom:1px solid var(--hair);background:linear-gradient(var(--hair) 1px,transparent 1px) 0 0/100% 4.5rem}
+.cal-event{position:absolute;inset-inline:3px;min-height:0;padding:0 .35rem;border-color:var(--cyan);border-radius:4px;background:color-mix(in oklab,var(--cyan) 16%,var(--paper));font-size:.75rem;line-height:1.3;text-align:left;white-space:nowrap}
+.cal-event:hover{background:color-mix(in oklab,var(--cyan) 28%,var(--paper));border-color:var(--ink)}
+.cal-event[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink)}
+.cal-event::after{content:"";position:absolute;inset:-11px 0}
+.cal-event{display:flex;align-items:center;gap:.35rem}
+.cal-event.cal-long{flex-direction:column;align-items:flex-start;gap:0;padding-top:.25rem}
+.cal-long::after{inset:0}
+.cal-event span{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.show .cal-event{border:2px solid var(--accent)}
+.cal-details{padding:.9rem 1rem;margin-top:.5rem;background:var(--well);border-radius:4px}
+.cal-details p{margin:0}
+.cal-details dl{display:grid;gap:.3rem;margin:0;font-size:var(--f0)}
+.cal-details dl div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.75rem}
+.cal-details dt{color:var(--muted)}.cal-details dd{margin:0}
+
+.gpx-map,.gpx-near{position:relative;overflow:hidden;border-radius:4px;background:var(--well);margin-bottom:1.25rem}
+.gpx-near{max-width:26rem;aspect-ratio:8/5;margin-bottom:.75rem}
+.gpx-map svg,.gpx-near svg{width:100%;height:100%}
+.gpx-route{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.gpx-start{stroke:var(--ink);stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.gpx-dots{fill:var(--accent)}
+.gpx-ring{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.gpx-name{position:absolute;transform:translate(-50%,.7rem);padding:0 .3rem;border-radius:3px;background:var(--paper);font-size:.78rem;white-space:nowrap}
+.gpx-scale{position:absolute;inset:auto 0 .6rem;display:flex;align-items:end;gap:.4rem;font-size:.78rem;line-height:1;white-space:nowrap}
+.gpx-scale i{flex:none;box-sizing:border-box;height:.5rem;margin-left:.75rem;border:solid var(--ink);border-width:0 1.5px 1.5px}
+circle.gpx-smooth{fill:var(--paper);stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+circle.gpx-real{fill:var(--accent)}
+.gpx-move{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.view-key i{flex:none;width:1.5rem;border-top:2px solid var(--cyan)}
+.view-key i.plot-curve{border-top:2px dashed var(--ink)}
+.view-key i.gpx-smooth,.view-key i.gpx-real{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}
+.view-key i.gpx-real{background:var(--accent);border-color:var(--accent)}
+
+.plot{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:0 .5rem;margin-bottom:1rem;color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.plot svg{width:100%;height:7rem;overflow:visible}
+.plot-y,.plot-x{position:relative}
+.plot-y span{position:absolute;right:0;transform:translateY(-50%)}
+.plot-x{grid-column:2;height:1.5rem}
+.plot-x span{position:absolute;top:.25rem;transform:translateX(-50%);white-space:nowrap}
+path.plot-line,path.plot-curve{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+path.plot-curve{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+path.plot-gap{fill:none;stroke:var(--accent);stroke-width:3;vector-effect:non-scaling-stroke}
+path.plot-spot{fill:none;stroke:var(--cyan);stroke-width:8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.view-key i.plot-gap{border-top:3px solid var(--accent)}
+.weather-near{max-width:34rem}
+.weather{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.5rem 2rem}
+
+.chess{max-width:30rem}
+.chess-board{display:grid;grid-template-columns:1.2rem minmax(0,1fr);color:var(--muted);font-size:.78rem}
+.chess-board svg{width:100%;height:auto;border:1px solid #8d8874;border-radius:2px}
+.chess-ranks{display:grid;align-items:center}
+.chess-files{grid-column:2;display:grid;grid-template-columns:repeat(8,1fr);text-align:center;padding-top:.2rem}
+.chess-light{fill:#F3E9D2}.chess-dark{fill:#CDB48E}
+.chess-white{fill:#FFFDF6;stroke:#2B2A24}.chess-black{fill:#2B2A24;stroke:#F5EFE0}
+.chess-white,.chess-black{stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.chess-end{fill:#2B2A24;opacity:.6}
+.chess-take{fill:none;stroke:#2B2A24;stroke-width:2.5;opacity:.6}
+.chess-played{fill:none;stroke:#B8124A;stroke-width:4}
+.chess-goal{fill:#B8124A;stroke:#FFFDF6;stroke-width:1.5}
+.chess-controls{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:.5rem;align-items:center;margin-top:.6rem}
+.chess-controls button{width:44px;padding:0}
+.chess-controls button[aria-disabled=true]{opacity:.4;cursor:default}
+.chess-now,.chess-choice{margin:.4rem 0}
+.chess-now{font-weight:600}
+
+.knit{width:100%;min-width:34rem;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+/* The chart reads from the right, so a narrow box opens at that end. */
+.scroll:has(>.knit){direction:rtl}.knit{direction:ltr}
+.knit text{fill:var(--muted);stroke:none;font-size:12px}
+.knit-dot{fill:var(--ink)}
+.knit-over{stroke-width:2.6}.knit-under{stroke-dasharray:5 7;stroke-width:1.6}
+.knit-panels{stroke:var(--accent);stroke-width:2;fill:color-mix(in oklab,var(--accent) 14%,transparent)}
+.knit-key svg{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.knit-key rect{stroke:var(--rule);stroke-width:1}
+.sudoku{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - .75rem),11rem),1fr));gap:1.25rem 1.5rem}
+.sudoku text{font-size:7px;text-anchor:middle;fill:var(--ink)}
+.sudoku .grid{stroke:var(--rule)}
+.sudoku-box{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.sudoku rect{fill:color-mix(in oklab,var(--accent) 20%,transparent);stroke:var(--accent);stroke-width:6;vector-effect:non-scaling-stroke}
+.files{min-width:42rem;font-variant-numeric:tabular-nums}
+.files td,.files th{white-space:nowrap}
+.files .mode{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82rem}
+.recipe{padding:1.25rem 1.5rem;border:1px solid var(--rule);border-radius:4px}
+.recipe+.recipe{margin-top:1rem}
+.view .recipe h4{font-size:var(--f3)}
+.recipe-serves{color:var(--muted)}
+.recipe ul{columns:14rem;column-gap:2rem;margin:1rem 0}.recipe li{break-inside:avoid;margin:0 0 .3rem}
+.reading{font-size:1.06rem;line-height:1.75}
+.reading p{max-width:62ch;margin:0 0 1.1rem;overflow-wrap:anywhere}
+.dna{display:flex;flex-wrap:wrap;gap:2px}
+.dna i{width:1.5rem;height:1.7rem;border-radius:3px;font:650 .85rem/1.7rem "Schibsted Grotesk",sans-serif;text-align:center;color:#fff}
+.dna-A{background:#2470cb}.dna-T{background:#007d00}
+.dna i.dna-G{background:#c98500;color:#181915}.dna i.dna-C{background:#e06c9a;color:#181915}
+
 .flow{display:block;width:100%;min-width:920px}
 .fl-box{fill:none;stroke:var(--rule);stroke-width:1}.fl-focus{stroke:var(--accent);stroke-width:2}
 .fl-name{font-size:16px;font-weight:600;fill:var(--ink)}.fl-sub{font-size:13px;fill:var(--muted)}
@@ -308,7 +424,7 @@ summary{min-height:44px;line-height:44px;cursor:pointer}
 
 <section id="spot">
 <h2>Spot the data</h2>
-<p>These 17 files try to look ordinary. Choose one, look for the data, then press the button. Each example holds the same text, and long files show only their first part.</p>
+<p>These 17 files try to look ordinary. The page draws most of the text files as everyday things, and the raw file is below the drawing. Choose one, look for the data, then press the button. Each example holds the same text, and long files show only their first part.</p>
 <div class="spot">
 <div class="picks" id="picks" role="group" aria-label="Carrier"></div>
 <div id="viewer"><h3 id="v-title"></h3><p id="v-sees"></p><div id="v-body"></div>
@@ -404,6 +520,7 @@ summary{min-height:44px;line-height:44px;cursor:pointer}
 <div id="reader" role="region" aria-label="Hidden text of this page" hidden><div class="top"><p role="status"></p><button type="button" data-stop><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Close</button></div><pre class="lyrics" tabindex="0"></pre></div>
 <div id="tip" role="tooltip"></div>
 __ICONS__
+__PIECES__
 __TEMPLATES__
 <script type="application/json" id="data">__DATA__</script>
 <script type="application/json" id="traces" data-key="__KEY__">__TRACES__</script>
@@ -582,10 +699,82 @@ const letterPanel = (box, t, title = "How a letter is stored") => {
   show(0)
 }
 
+// Chess. Python wrote every position and every choice into the page, so this code only shows them.
+const SQUARE = 45
+const PIECES = {p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king"}
+let gameTimer = 0
+const stopGame = () => {
+  clearInterval(gameTimer)
+  gameTimer = 0
+  for (const b of document.querySelectorAll("[data-play]")) { b.innerHTML = ic("play"); b.setAttribute("aria-label", "Play the game") }
+  for (const p of document.querySelectorAll(".chess-now")) p.setAttribute("aria-live", "polite")
+}
+const showGame = (game, at) => {
+  const steps = JSON.parse(game.dataset.game), last = steps.length - 1
+  at = Math.max(0, Math.min(last, at))
+  game.dataset.at = at
+  const [fen, san, from, to, pick, count, ends = []] = steps[at]
+  // Square 0 is a1 and square 63 is h8.
+  const x = s => s % 8 * SQUARE, y = s => (7 - (s >> 3)) * SQUARE
+  const board = {}, said = {White: [], Black: []}
+  fen.split("/").forEach((row, r) => { let f = 0; for (const c of row) { if (c > "0" && c < "9") f += +c; else board[(7 - r) * 8 + f++] = c } })
+  let squares = "", pieces = "", tells = ""
+  for (let s = 0; s < 64; s++) {
+    squares += `<rect class="chess-${(s + (s >> 3)) % 2 ? "light" : "dark"}" x="${x(s)}" y="${y(s)}" width="${SQUARE}" height="${SQUARE}"/>`
+    const c = board[s]
+    if (!c) continue
+    const side = c < "a" ? "White" : "Black"
+    pieces += `<use href="#p-${c.toLowerCase()}" class="chess-${side.toLowerCase()}" x="${x(s)}" y="${y(s)}" width="${SQUARE}" height="${SQUARE}"/>`
+    said[side].push(`${PIECES[c.toLowerCase()]} ${"abcdefgh"[s % 8]}${(s >> 3) + 1}`)
+  }
+  for (const s of ends) if (s !== to) tells += `<circle class="chess-${board[s] ? "take" : "end"}" cx="${x(s) + SQUARE / 2}" cy="${y(s) + SQUARE / 2}" r="${board[s] ? 19 : 6}"/>`
+  if (san) {
+    for (const s of [from, to]) tells += `<rect class="chess-played" x="${x(s) + 2}" y="${y(s) + 2}" width="${SQUARE - 4}" height="${SQUARE - 4}"/>`
+    if (!board[to]) tells += `<circle class="chess-goal" cx="${x(to) + SQUARE / 2}" cy="${y(to) + SQUARE / 2}" r="9"/>`
+  }
+  const view = game.querySelector(".chess-board"), side = at % 2 ? "Black" : "White", other = at % 2 ? "White" : "Black"
+  view.innerHTML = `<div class="chess-ranks">${[8, 7, 6, 5, 4, 3, 2, 1].map(n => `<span>${n}</span>`).join("")}</div><svg viewBox="0 0 360 360">${squares}${pieces}<g class="tell">${tells}</g></svg><div class="chess-files">${[..."abcdefgh"].map(f => `<span>${f}</span>`).join("")}</div>`
+  view.setAttribute("aria-label", `Chess board. White: ${said.White.join(", ")}. Black: ${said.Black.join(", ")}.`)
+  const move = i => `${(i >> 1) + 1}${i % 2 ? "\u2026" : "."} ${steps[i][1]}`
+  game.querySelector(".chess-now").textContent = san ? `Next move: ${move(at)}, ${side}` : `End of the game. Last move: ${move(at - 1)}, ${other}`
+  game.querySelector(".chess-choice").textContent = san ? `${side} can choose from ${count} legal ${count === 1 ? "move" : "moves"} and plays choice ${pick + 1} of ${count}. ${count === 1 ? "One choice holds no data." : "The number of the choice is the data."}` : ""
+  const slider = game.querySelector("input")
+  slider.value = at
+  slider.setAttribute("aria-valuetext", `${at} of ${last} moves played`)
+  // aria-disabled and not disabled, so the button keeps the keyboard focus at each end.
+  game.querySelector("[data-step='-1']").setAttribute("aria-disabled", !at)
+  game.querySelector("[data-step='1']").setAttribute("aria-disabled", at === last)
+}
+const setUpGame = game => {
+  const last = JSON.parse(game.dataset.game).length - 1
+  game.querySelector(".chess-controls").innerHTML = `<button type="button" data-step="-1" aria-label="One move back">${ic("step-back")}</button><button type="button" data-play aria-label="Play the game">${ic("play")}</button><button type="button" data-step="1" aria-label="One move forward">${ic("step-forward")}</button><input type="range" min="0" max="${last}" aria-label="Position in the game">`
+  game.querySelector("input").addEventListener("input", e => { stopGame(); showGame(game, +e.target.value) })
+  showGame(game, +game.dataset.at)
+}
+const playGame = game => {
+  if (gameTimer) return stopGame()
+  const last = +game.querySelector("input").max, button = game.querySelector("[data-play]")
+  if (+game.dataset.at === last) showGame(game, 0)
+  gameTimer = setInterval(() => { showGame(game, +game.dataset.at + 1); if (+game.dataset.at === last) stopGame() }, 1000)
+  button.innerHTML = ic("pause")
+  button.setAttribute("aria-label", "Pause the game")
+  // A screen reader does not read every move of a game that plays.
+  game.querySelector(".chess-now").setAttribute("aria-live", "off")
+}
+// Calendar: one event shows its details at a time.
+const openEvent = button => {
+  const view = button.closest(".view"), open = button.getAttribute("aria-expanded") !== "true"
+  for (const b of view.querySelectorAll("[data-event]")) b.setAttribute("aria-expanded", open && b === button)
+  for (const d of view.querySelectorAll("[data-detail]")) d.hidden = !open || d.dataset.detail !== button.dataset.event
+  view.querySelector(".cal-hint").hidden = open
+}
+
 // Examples: the expand button, the large view and the maze solution.
 const dress = box => {
   if (!box.querySelector(".expand")) box.insertAdjacentHTML("afterbegin", `<button class="expand" type="button" aria-label="Expand: ${esc(BY[box.dataset.ex].title)}" title="Expand">${ic("maximize-2")}</button>`)
   if (box.querySelector(".solution") && !box.nextElementSibling?.matches(".solve")) box.insertAdjacentHTML("afterend", `<button class="solve" type="button" data-solve>${ic("route")}<span>Show Solution</span></button>`)
+  const game = box.querySelector(".chess")
+  if (game && !game.querySelector("button")) setUpGame(game)
   return box
 }
 const example = name => {
@@ -602,7 +791,7 @@ const solve = (button, on) => {
 const big = $("big")
 let origin = null
 const grow = back => {
-  const from = origin.querySelector(".stage, .carrier, .typo, .deck").getBoundingClientRect(), to = big.getBoundingClientRect()
+  const from = origin.querySelector(".view, .stage, .carrier, .typo, .deck").getBoundingClientRect(), to = big.getBoundingClientRect()
   const small = {transformOrigin: "0 0", transform: `translate(${from.x - to.x}px,${from.y - to.y}px) scale(${from.width / to.width},${from.height / to.height})`, opacity: .3}
   const full = {transformOrigin: "0 0", transform: "none", opacity: 1}
   return big.animate(back ? [full, small] : [small, full], {duration: calm() ? 0 : back ? 220 : 380, easing: "cubic-bezier(.16,1,.3,1)"})
@@ -610,11 +799,15 @@ const grow = back => {
 const openBig = (box, withLetter) => {
   const name = box.dataset.ex, m = BY[name], solved = box.classList.contains("solved"), gallery = box.closest(".gal")
   origin = box
+  stopGame()
   document.querySelectorAll("video, audio").forEach(v => v.pause())
   $("big-title").textContent = m.title
   const copy = example(name)
   copy.classList.toggle("show", !!box.closest(".show"))
   $("big-body").replaceChildren(copy)
+  // The large board starts at the move that is on the small one.
+  const game = copy.querySelector(".chess")
+  if (game) game.dataset.at = box.querySelector(".chess").dataset.at
   dress(copy)
   copy.querySelector(".expand").remove()
   const stage = copy.querySelector(".stage"), img = copy.querySelector(".stage>img")
@@ -630,7 +823,7 @@ const openBig = (box, withLetter) => {
   big.scrollTop = withLetter ? panel.offsetTop - 80 : 0
   grow(false)
 }
-const closeBig = () => { const a = grow(true); a.onfinish = () => { big.close(); $("big-body").replaceChildren() } }
+const closeBig = () => { stopGame(); const a = grow(true); a.onfinish = () => { big.close(); $("big-body").replaceChildren() } }
 big.addEventListener("cancel", e => { e.preventDefault(); closeBig() })
 // The padding of the dialog and a text selection that ends outside are not a click outside.
 const outside = e => { const r = big.getBoundingClientRect(); return e.target === big && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) }
@@ -639,6 +832,10 @@ document.addEventListener("pointerdown", e => downOutside = outside(e))
 document.addEventListener("click", e => {
   const t = e.target, q = s => t.closest?.(s)
   if (q("[data-close]") || downOutside && outside(e)) return closeBig()
+  const event = q("[data-event]"), step = q("[data-step]"), play = q("[data-play]")
+  if (event) return openEvent(event)
+  if (play) return playGame(play.closest(".chess"))
+  if (step) { stopGame(); const game = step.closest(".chess"); return showGame(game, +game.dataset.at + +step.dataset.step) }
   const s = q("[data-solve]")
   if (s) return solve(s, !s.previousElementSibling.classList.contains("solved"))
   const l = q("[data-how]")
@@ -662,6 +859,7 @@ const hidden = D.methods.filter(m => m.plain_sight)
 $("picks").innerHTML = hidden.map(m => `<button type="button" data-pick="${m.name}">${icon(m.medium)}${esc(m.title)}</button>`).join("")
 const sizeText = m => `${m.text_bytes.toLocaleString("en-US")} bytes of text${m.text_bytes > 1091 ? ` (${m.text_bytes / 1091} copies of the lyrics)` : ""} in ${m.files > 1 ? m.files + " files" : "one file"} of ${m.bytes.toLocaleString("en-US")} bytes${m.files > 1 ? " together" : ""}.`
 const pick = name => {
+  stopGame()
   const m = BY[name]
   for (const b of $("picks").children) b.setAttribute("aria-pressed", b.dataset.pick === name)
   setShow("viewer", false)

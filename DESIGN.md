@@ -4,7 +4,7 @@ The dashboard is a page to read and explore. The carriers are the subject, so th
 
 ## Palette
 
-One set of CSS variables holds every colour. The page uses no other accent.
+One set of CSS variables holds every colour, except the fixed colours in "Drawn views". The page uses no other accent.
 
 | Role | Light | Dark | Text contrast, light | Text contrast, dark |
 |---|---|---|---|---|
@@ -48,9 +48,22 @@ Buttons use Lucide icons, drawn inline from `dashboard/icons/`. An icon always h
 
 The seven marker shapes of the media are not Lucide icons, because the charts draw them too. Text symbols and emoji are never used as icons.
 
+## Drawn views
+
+A carrier first looks like the thing that it imitates. Many carriers are text files. For some of them, `dashboard/views.py` draws a calendar, a map, a board or a chart from the file.
+
+- Every value in a drawing comes from the file. Only the smooth curve and the smooth route come from the code of the writer. The page text says when a drawing shows only a part of it.
+- "Show the data" marks the parts of the drawing that hold data, and the text names the parts that hold nothing.
+- The raw file is below the drawing in a section that is closed at first. It has the same marks.
+- A drawing has no `id`, because the page makes copies of it.
+- The chess pieces were drawn for this page and are in `dashboard/pieces.svg`. Board squares keep the same colours in both themes, as on a real board.
+- The four DNA tiles also keep fixed colours in both themes. Each tile shows its letter, so the colour is not the only signal.
+
 ## Motion
 
 The large view grows out of the example that you open. The other movements are short: the theme switch, and the words that light up when the page reads itself. If the system asks for reduced motion, none of them move.
+
+The chess game shows one move each second, and only after you press Play. The pieces do not slide, so this stays the same with reduced motion.
 
 ## Type and layout
 

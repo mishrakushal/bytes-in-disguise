@@ -40,25 +40,17 @@ from cds.methods import (
 )
 from cds.methods import source_code as code_file
 from cds.registry import METHODS
+from dashboard import views
+from dashboard.views import drawn, esc, mark, marked, pre
 
 ROOT = Path(__file__).parent.parent
 SAMPLE = (ROOT / "samples/jingle_bells.txt").read_bytes()
 OUT = ROOT / "out/examples.json"
 PINK, CYAN, GREEN = "#ff4d8d", "#66d9ef", "#a6e22e"
-esc = html.escape
 
 
 def uri(data: bytes, kind: str) -> str:
     return f"data:{kind};base64,{base64.b64encode(data).decode()}"
-
-
-def mark(text: str) -> str:
-    return f"<mark>{esc(text)}</mark>"
-
-
-def pre(body: str, wrap: bool = False) -> str:
-    kind = "carrier wrap" if wrap else "carrier"
-    return f'<pre class="{kind}" tabindex="0">{body}</pre>'
 
 
 def picture(
@@ -246,17 +238,6 @@ def shelf(folder: Path) -> str:
 # ---------------------------------------------------------------- text
 
 
-def _marked(text: str, pattern: str) -> str:
-    """Escape the text and mark each match, or only its groups if the pattern has any."""
-    parts, at = [], 0
-    for m in re.finditer(pattern, text, re.M):
-        for i in range(1, m.re.groups + 1) if m.re.groups else [0]:
-            if m.start(i) >= 0:
-                parts += [esc(text[at : m.start(i)]), mark(m[i])]
-                at = m.end(i)
-    return "".join(parts) + esc(text[at:])
-
-
 class _Marker(recipes.Writer):
     """A writer that marks each word it chose."""
 
@@ -288,9 +269,10 @@ def _strip(text: str) -> str:
 
 def cookbook(path: Path) -> str:
     pages = _scripted(recipes, 2)
+    cards = "".join(views.recipe(title, text) for title, text in pages)
     body = "\n\n\n".join(f"{esc(title)}\n\n{text}" for title, text in pages)
     assert path.read_text().startswith(_strip(body))
-    return pre(body, wrap=True)
+    return drawn(lambda _: cards, lambda _: pre(body, wrap=True))(path)
 
 
 def python_file(path: Path) -> str:
@@ -299,22 +281,21 @@ def python_file(path: Path) -> str:
     return pre(body)
 
 
-def story(path: Path) -> str:
-    words = {w for group in _words._LISTS.values() for w in group}
+def _story(path: Path) -> str:
+    words = {w.lower() for group in _words._LISTS.values() for w in group}
     text = "\n\n".join(path.read_text().split("\n\n")[:5])
-    return pre(
-        re.sub(
-            r"[A-Za-z]+",
-            lambda m: mark(m[0]) if m[0].lower() in {w.lower() for w in words} else m[0],
-            text,
-        ),
-        wrap=True,
-    )
+    return re.sub(r"[A-Za-z]+", lambda m: mark(m[0]) if m[0].lower() in words else m[0], text)
 
 
-def invisible(path: Path) -> str:
+def _invisible(path: Path) -> str:
     """All of the file, so the hidden characters are really on the page."""
-    return pre(_marked(path.read_text(encoding="utf-8"), r"\w[^\w\s.,]+"), wrap=True)
+    body = marked(path.read_text(encoding="utf-8").rstrip("\n"), r"\w[^\w\s.,]+")
+    # The characters are after the letter, so the mark is a line there and not a shaded letter.
+    return body.replace("<mark>", '<mark class="after">')
+
+
+def _pages(body: Callable[[Path], str]) -> Callable[[Path], str]:
+    return drawn(lambda p: views.reading(body(p)), lambda p: pre(body(p), wrap=True))
 
 
 def typeset(path: Path) -> str:
@@ -333,7 +314,7 @@ def typeset(path: Path) -> str:
 
 
 def _lines(count: int, pattern: str) -> Callable[[Path], str]:
-    return lambda path: pre(_marked("\n".join(path.read_text().split("\n")[:count]), pattern))
+    return lambda path: pre(marked("\n".join(path.read_text().split("\n")[:count]), pattern))
 
 
 def chess_book(path: Path) -> str:
@@ -341,7 +322,7 @@ def chess_book(path: Path) -> str:
     move = (
         r"(?<![\w\"/-])((?:[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?|O-O(?:-O)?)[+#]?)(?![\w\"])"
     )
-    return pre(_marked(text, move), wrap=True)
+    return pre(marked(text, move), wrap=True)
 
 
 # ---------------------------------------------------------------- drawings made from the file
@@ -598,31 +579,35 @@ MAKERS: dict[str, Callable[[Path], str]] = {
     "landscape": painting,
     "bookshelf": shelf,
     "emoji": _short(8, wrap=True),
-    "zero_width": invisible,
-    "word_story": story,
-    "dna": _short(12),
+    "zero_width": _pages(_invisible),
+    "word_story": _pages(_story),
+    "dna": drawn(views.bases, _short(12)),
     "typography": typeset,
     "recipes": cookbook,
     "source_code": python_file,
-    "chess_games": chess_book,
+    "chess_games": drawn(views.game, chess_book),
     "card_decks": cards,
     "rubiks_cube": cubes,
     "maze": labyrinth,
-    "sudoku": _lines(35, r"\b[1-9]{9}\b"),
-    "knitting": _lines(9, r"(?<=[:,] )(?:P\d|K\d\b|YO|K2tog|SSK|C\d[FB])(?=[,.\n]|$)"),
+    "sudoku": drawn(views.sudoku_page, _lines(35, r"\b[1-9]{9}\b")),
+    "knitting": drawn(
+        views.knit_chart,
+        _lines(9, r"(?<=[:,] )(?:P\d|K\d\b|YO|K2tog|SSK|C\d[FB])(?=[,.\n]|$)"),
+    ),
     "beads": strings,
     "weaving": cloth,
     "knots": cords,
     "origami": creases,
     "midi": piano_roll,
-    "gpx": _lines(26, r"(?<=[.]\d{3})\d+(?=\")|(?<=\.)\d+(?=</ele>)"),
-    "calendar": _lines(
-        56, r"(?:DTSTART|DTEND|CREATED|LAST-MODIFIED|TRANSP|CLASS|STATUS|PRIORITY):(.*)"
+    "gpx": drawn(views.track, _lines(26, views.GPX_DATA)),
+    "calendar": drawn(
+        views.calendar,
+        _lines(56, r"(?:DTSTART|DTEND|CREATED|LAST-MODIFIED|TRANSP|CLASS|STATUS|PRIORITY):(.*)"),
     ),
     "mesh": terrain,
     "star_map": sky,
-    "file_metadata": listing,
-    "weather_log": _lines(28, r"(?<=,)\d+\.(\d+)(?=\d(?:,|$))"),
+    "file_metadata": drawn(views.files, listing, "Show the list that tar prints"),
+    "weather_log": drawn(views.weather, _lines(28, r"(?<=,)\d+\.(\d+)(?=\d(?:,|$))")),
 }
 
 
