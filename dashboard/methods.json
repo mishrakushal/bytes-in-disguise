@@ -30,7 +30,7 @@
   "origami": {"how": "Each crease folds up or down. That choice is one bit, limited so that each crossing can fold flat.", "note": "The rule holds at each crossing. It does not prove that the whole sheet folds."},
   "midi": {"how": "Four voices play in C major. Each note holds 6 bits: its pitch and its loudness.", "note": "It has no real tune, and the rounding test does not change this file."},
   "gpx": {"sees": "The recorded track of a bike ride.", "how": "The small digits of latitude, longitude and height hold 88 bits at each point.", "note": "A real GPS receiver cannot measure digits this small."},
-  "calendar": {"sees": "A work calendar with meetings.", "how": "Each meeting holds 48 bits in its date, times, status and priority. Titles and rooms hold nothing.", "note": "The file is very large, and half of the events are marked private or free."},
+  "calendar": {"sees": "A work calendar with meetings.", "how": "Each meeting holds 48 bits in its date, times, status and priority. Titles and rooms hold nothing.", "note": "The file is very large, and about half of the events are marked private."},
   "mesh": {"how": "The position of each point of a terrain holds 6 bytes. The faces hold nothing.", "note": "The file is a standard OBJ file. The terrain here is drawn from it."},
   "star_map": {"sees": "A night sky with many stars.", "how": "The position of each star in its own square, its radius and its colour hold 6 bytes.", "note": "The stars are spread more evenly than in a real sky."},
   "file_metadata": {"sees": "An archive of finished job markers. All files are empty.", "how": "The data is in the date, permissions, owner number and group number of each empty file.", "note": "The owner numbers and permissions are strange for a real system."},

@@ -16,7 +16,7 @@ A benchmark compares the methods. Its rules were fixed before the official run. 
 | Physical | 5 | Bead strings | 93.3 |
 | Structured files | 7 | 3D mesh | 81.7 |
 
-The score is 45% density, 45% survival after damage and 10% speed. The damage tests are different in each medium, so do not compare scores between media.
+The score is 45% density, 45% survival after damage and 10% speed. The damage tests depend on the medium, so do not compare scores between media.
 
 Density decided almost everything, because 537 of 540 damage tests passed. The three failures are all from the typography method: a copy as plain text removes its data. The "Most creative" award is a person's choice, and nobody has made it yet.
 
@@ -76,6 +76,21 @@ Nobody listened to the sounds or watched the videos in motion. No real phone, sc
 
 Most of the 17 hidden methods do not hide well. One AI agent looked at them without knowing the methods, next to 17 similar files without data. At first look it called 9 of the 17 carriers suspicious, and 15 after a closer look. For the harmless files, the numbers were 1 and 3. Only the bookshelf and the sudoku book looked ordinary both times.
 
+The benchmark stops at 100 KB. Seven methods cannot store files much larger than that:
+
+| Method | Largest file, about |
+|---|---|
+| Sudoku book | 168 KB |
+| Calendar (ICS) | 185 KB |
+| Rubik's Cube | 280 KB |
+| Recipe book, source code | 344 KB |
+| File metadata | 368 KB |
+| GPX track | 495 KB |
+
+These seven stop with an error when you encode a larger file. The pixel-grid PNG gives no error. It encodes a file of 990 KB, but the decoder then refuses the picture because it is too large. A file of 900 KB works. No other method was tested above 100 KB.
+
+If another program adds a file to a folder of pictures, such as `.DS_Store` on a Mac, the decoder stops with an error. Delete the extra file and decode again.
+
 Some methods have limits of their own:
 
 - The modem sounds like a hiss, and the MIDI file has no tune. For 100 KB of data, the melody is about 50 MB and the bird song about 32 MB. All chirps start on a constant 56 ms grid.
@@ -85,7 +100,7 @@ Some methods have limits of their own:
 - The landscape looks like a poster with a faint grain, not like a photograph.
 - The word story and the zero-width text are sentences with no connection between them. All recipes share one structure, and the source code uses eight templates.
 - The typography method uses one-letter tags that are not in the HTML standard.
-- The chess games are legal but random. The sudoku grids are already solved, and that method stops at about 170 KB.
+- The chess games are legal but random. The sudoku grids are already solved.
 - Without their legends, the weaving and origami files look like lists of hexadecimal numbers. The origami rule makes each crossing fold flat, but it does not prove that the whole sheet folds.
 - The GPX digits are smaller than a GPS receiver can measure. The weather log has more decimals than a real station.
 - The calendar file is very large, and it survives only small changes to its times.
