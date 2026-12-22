@@ -90,7 +90,7 @@ def pairs(data: bytes) -> NDArray[np.uint8]:
     return gray
 
 
-def unpairs(values: NDArray[np.float32], low: int, step: int) -> NDArray[np.uint8]:
+def unpairs(values: NDArray[np.floating], low: int, step: int) -> NDArray[np.uint8]:
     """Nearest level of each measured value, back to two bits per symbol."""
     level = np.clip(np.rint((values - low) / step), 0, 3).astype(np.uint8)
     code = level ^ (level >> 1)

@@ -35,6 +35,10 @@ carrier. A decode that takes more than 300 seconds is a failure. A decoder that 
 data, instead of an error, is recorded as `wrong` and also counts as a failure. If an encoder
 fails, the method is not eligible. If the damage code itself fails, there is no official result.
 
+The error correction of the methods was tuned against these same damage types, with development
+seeds that differ from the official seed. A high survival score therefore means that a method
+handles these tests. It does not predict how the method handles other damage.
+
 If a test changes nothing in a carrier (for example, lowercase on a file without letters), it is
 a normal test and it still counts. A test that cannot be applied makes survival not comparable,
 and the method then gets no balanced score. No such pair exists: every test applies to every

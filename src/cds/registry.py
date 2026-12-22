@@ -47,7 +47,7 @@ METHODS = {
         Method("pixel_grid", "Pixel-grid PNG", "image", ""),
         Method("qr_codes", "QR code set", "image", ""),
         Method("barcodes", "Barcode set", "image", ""),
-        Method("landscape", "Landscape photo", "image", "", True),
+        Method("landscape", "Landscape picture", "image", "", True),
         Method("bookshelf", "Bookshelf", "image", "", True),
         Method("emoji", "Emoji", "text", ".txt"),
         Method("zero_width", "Zero-width text", "text", ".txt", True),

@@ -28,6 +28,12 @@ def _git(*args: str) -> str:
     return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
 
 
+def _ffmpeg_version() -> str:
+    """Only the version: the rest of the output holds local paths."""
+    out = subprocess.run(["ffmpeg", "-version"], check=True, capture_output=True, text=True).stdout
+    return out.split()[2]
+
+
 def _references(size: int) -> dict[str, int]:
     """Ordinary storage, for comparison only. The PDF shows the data as base64 text."""
     data = spec.payload("random", size, spec.OFFICIAL_SEED)
@@ -57,7 +63,8 @@ def main() -> int:
     raw: dict[str, Any] = {
         "commit": _git("rev-parse", "HEAD").strip(),
         "date": datetime.date.today().isoformat(),
-        "platform": f"{platform.system()} {platform.machine()}, Python {platform.python_version()}",
+        "platform": f"{platform.system()} {platform.machine()}, Python {platform.python_version()}, "
+        f"ffmpeg {_ffmpeg_version()}",
         "references": {label: _references(size) for label, size in spec.SIZES.items()},
     }
     sizes = sorted(spec.SIZES.values(), reverse=True)
